@@ -172,8 +172,8 @@ Combien de pièces dans un puzzle classique pour adulte, la taille la plus vendu
 mots: {
   debut: ['Bonsoir mes chéris ! Ce soir c\'est glamour, c\'est chic, c\'est vous… enfin, presque.', 'Ma-gni-faïk ! Quel public ! Et vous, les candidats… on va y travailler.', 'Mes chéris, bienvenue ! J\'ai vu vos tenues. On va se concentrer sur les réponses.'],
   eclair: ['Le pouce, ma chérie, c\'est l\'accessoire de la saison. Plus vite, plus de points !', 'Pas de chichis : on lit, on tape, on est sublime.'],
-  grille: ['Trente réponses, comme trente robes. Tu prends les belles, tu laisses le reste !', 'Attention aux fautes de goût : une erreur et tu restes deux secondes au vestiaire.'],
-  chacun: ['Premier arrivé, premier habillé ! Après, il reste les soldes.', 'On vise la pièce forte, mes chéris, mais on se dépêche !'],
+  grille: ['Chacun son tour, mes chéris. Une réponse, une seule, et on passe le micro !', 'Attention aux fautes de goût : une erreur et tu rentres au vestiaire.'],
+  chacun: ['Chacun son tour devant le portant ! Le dernier au score choisit en premier.', 'On vise la pièce forte, mes chéris. Après, il reste les soldes !'],
   subite: ['Deux réponses, une seule vie. Le stress, ça creuse les traits, alors on respire.', 'Une erreur et c\'est le banc. Le banc, ma chérie, c\'est jamais chic.'],
   chiffres: ['Donne-moi un chiffre. Pas ton âge, je ne veux pas savoir.', 'Le plus proche rafle tout. Comme moi aux ventes privées !'],
   ordre: ['On remet tout ça dans l\'ordre, mon chéri. On dirait ton armoire.', 'Du premier au dernier, et avec élégance, je te prie.'],

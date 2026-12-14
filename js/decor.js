@@ -2,9 +2,9 @@
 import * as T from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
-import {MONDES, casesDe, CN, CC} from './mondes.js?v=5';
-import {piece} from './objets.js?v=5';
-import {U, photo, matiereSol, ciel, mer, image, tx, FEUILLES} from './rendu.js?v=5';
+import {MONDES, casesDe, CN, CC} from './mondes.js?v=6';
+import {piece} from './objets.js?v=6';
+import {U, photo, matiereSol, ciel, mer, image, tx, FEUILLES} from './rendu.js?v=6';
 export {U};
 export const PI = Math.PI, TAU = PI * 2, NB = 80, DIM = 144, G = 240, FONT = '"Titan One","Arial Black",sans-serif';
 let gr = 7; export const graine = n => { gr = n; }, al = () => { gr = (gr + 0x6D2B79F5) | 0; let t = Math.imul(gr ^ gr >>> 15, 1 | gr); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }, entre = (a, b) => a + al() * (b - a), un = a => a[Math.floor(al() * a.length)];
@@ -83,6 +83,7 @@ export function socle(k, c) {
   const RAC = []; { const L = []; for (let i = 3; i < 72; i++) for (let j = i + 6; j <= Math.min(78, i + 15); j++) { if (Object.keys(PORTES).some(p => +p > i && +p <= j) || PORTES[i]) continue; const a = PTS[i], b = PTS[j], d = Math.hypot(a.x - b.x, a.z - b.z), gain = j - i - d / PAS; if (gain < 2.6 || d < 5 || Math.abs(a.y - b.y) > d * .8) continue; let ok = true; for (let t = .18; t < .83 && ok; t += .08) { const x = mix(a.x, b.x, t), z = mix(a.z, b.z, t); if (PTS.some(p => Math.hypot(p.x - x, p.z - z) < 2.6)) ok = false; } if (ok) L.push({i, j, s: gain - d / PAS * .35}); } L.sort((a, b) => b.s - a.s); for (const r of L) if (RAC.length < (c.nbRac ?? 3) && RAC.every(q => r.j < q.i - 1 || r.i > q.j + 1)) RAC.push(r); if (c.rac) RAC.push(...c.rac.map(([i, j]) => ({i, j}))); }
   /* s'il n'y a pas assez de boucles : des souterrains, avec une trappe à chaque bout */
   for (const v of [32, 64, 16, 50, 5, 70]) if (RAC.length < (c.nbRac ?? 3)) for (let i = v; i < v + 8; i++) { const j = i + 7; if (j < 78 && !PORTES[i] && !Object.keys(PORTES).some(p => +p > i && +p <= j) && RAC.every(q => j < q.i - 1 || i > q.j + 1)) { RAC.push({i, j, sous: 1}); break; } }
+  RAC.length = 0; /* les passages secrets ne se voient plus : ils sont tirés au sort à chaque partie */
   RAC.sort((a, b) => a.i - b.i); RAC.forEach(r => { const a = PTS[r.i], b = PTS[r.j], n = new T.Vector3(b.z - a.z, 0, a.x - b.x).normalize(), L = a.distanceTo(b), w = Math.min(1.8, L * .09); r.cu = new T.CatmullRomCurve3([a, a.clone().lerp(b, .3).addScaledVector(n, w), a.clone().lerp(b, .7).addScaledVector(n, -w), b]); r.pts = r.cu.getSpacedPoints(Math.max(5, Math.round(L / 1.35))); });
   const ECH = [...Array(281).keys()].map(i => enL(long * i / 280)), ER = c.racPlat === false ? [] : RAC.filter(r => !r.sous).flatMap(r => r.cu.getSpacedPoints(Math.round(r.cu.getLength() / .8))), COUL = PTS.flatMap((p, i) => [[-6.2, 3], [-3, 2.5], [3.5, 2.3]].map(([q, r]) => [p.x + VUE[i].x * q, p.z + VUE[i].z * q, r])), libre = (x, z, m = 1) => COUL.every(q => Math.hypot(x - q[0], z - q[1]) > q[2] * m);
   const n1 = G + 1, H = new Float32Array(n1 * n1), DC = new Float32Array(n1 * n1), DR = new Float32Array(n1 * n1), niv = c.niveau ?? -99, pos = new Float32Array(n1 * n1 * 3), po = new Float32Array(n1 * n1 * 4), idx = [];

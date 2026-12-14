@@ -203,3 +203,38 @@ body.tel:not(.salon) #perso{display:none}.tel .pt{font-size:21px}.grl{display:gr
 .carte:has(.roles){width:min(1080px,94vw);max-width:none}
 /* carte de rôle sur le téléphone */
 .crole{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:pointer;border-radius:30px;min-height:330px;display:grid;margin:14px 0;box-shadow:0 10px 0 #0004,0 20px 40px #0006}.crole.pt{min-height:170px;margin-top:26px}.crole>div{border-radius:30px;display:grid;place-items:center;align-content:center;gap:8px;padding:20px;text-align:center;color:#fff;border:6px solid #fff}.crole .dos{background:repeating-linear-gradient(45deg,#2b2f6b 0 16px,#343a82 16px 32px)}.crole .dos b{font:400 84px/1 "Titan One",sans-serif;color:#ffd23d}.crole.pt .dos b{font-size:46px}.crole .dos span{font-size:20px;font-weight:900}.crole .face{background:linear-gradient(165deg,color-mix(in srgb,var(--k) 85%,#fff),color-mix(in srgb,var(--k) 72%,#000))}.crole .face .ico{width:118px;height:118px}.crole.pt .face .ico{width:64px;height:64px}.crole h2{margin:0;font-size:36px;color:#fff}.crole p{margin:0;font-size:19px;color:#fff;opacity:1}
+
+/* Épreuves à tour de rôle : tuiles toutes égales */
+.tuiles{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));grid-auto-rows:1fr;gap:12px;margin-top:14px}
+.tuiles>div{position:relative;display:grid;grid-template-rows:auto minmax(0,1fr) auto;align-items:center;justify-items:center;gap:4px;min-height:clamp(64px,10.5vh,104px);padding:9px 10px;border-radius:18px;background:#fff;color:var(--encre);box-shadow:inset 0 0 0 3px #d9ccb0,0 5px 0 #d3c5a6;text-align:center;transition:transform .15s,background .25s}
+.tuiles b{grid-row:2;font-size:clamp(16px,1.5vw,23px);line-height:1.12;overflow-wrap:anywhere;hyphens:auto;text-wrap:balance}
+.tuiles u{grid-row:1;text-decoration:none;font:400 15px "Titan One",sans-serif;letter-spacing:.02em;padding:3px 12px;border-radius:99px;background:#0002}
+.tuiles span{grid-row:3;min-height:1.25em;font-size:16px;line-height:1.25;font-weight:800;opacity:.92}
+.clic .tuiles [data-rep]{cursor:pointer}.clic .tuiles [data-rep]:hover{transform:translateY(-4px);box-shadow:inset 0 0 0 4px var(--or),0 8px 0 #d3c5a6}
+.tuiles .oui{background:var(--c);color:#fff;box-shadow:inset 0 0 0 3px #fff5,0 5px 0 color-mix(in srgb,var(--c) 65%,#000)}
+.tuiles .non{background:#fbdcdc;color:#8c1c1c;box-shadow:inset 0 0 0 3px #c62a2a,0 5px 0 #c62a2a;animation:non .35s}.tuiles .non b{text-decoration:line-through}
+.tuiles .rate{background:#dff3e2;box-shadow:inset 0 0 0 3px #2b8a3e,0 5px 0 #2b8a3e}.tuiles .pale{opacity:.4}.tuiles .parti{opacity:.22}
+.tuiles .trou{background:#0000000a;box-shadow:inset 0 0 0 3px #cbbd9c}.tuiles .trou.ici{box-shadow:inset 0 0 0 5px var(--or);background:#fff6d8}.tuiles .trou.ici b{font:400 34px "Titan One",sans-serif}
+.tuiles .vu{animation:pop .3s}.tuiles .vu u{background:var(--or);color:var(--encre)}.tuiles .vu:not(.oui){background:#ece3cf}
+@keyframes non{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.file{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:10px}.file span{display:flex;align-items:center;gap:8px;padding:4px 14px 4px 4px;border-radius:99px;background:color-mix(in srgb,var(--c) 18%,#fff);font-size:16px;transition:.25s}.file img{width:36px;height:36px;border-radius:50%;background:var(--c);object-fit:cover}.file .ici{background:var(--c);color:#fff;transform:scale(1.1);margin:0 8px}.file .out{opacity:.4;filter:grayscale(1)}.file .out b{text-decoration:line-through}
+.chrono.vide{visibility:hidden}.jtu .chrono{margin-top:16px}
+.tel .grl[style*="--n"]{grid-template-columns:repeat(var(--n),minmax(0,1fr));grid-auto-rows:1fr}
+@media(max-width:760px){.tuiles{--n:3!important;gap:8px}}
+.carte.fixe{animation:none!important}
+.conte .vis,.revele .vis{border-radius:50%;box-shadow:0 0 0 4px #fff;object-fit:cover}.conte .vis{width:92px;height:92px}
+.roles .vis{border-radius:16px;object-fit:cover;box-shadow:0 0 0 2px var(--k)}.roles:not(.qui)>div{grid-template-columns:76px 1fr}.roles:not(.qui) .ico{width:76px;height:76px}
+.roles.serre{grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}.roles.serre>div{padding:9px}.roles.serre span{font-size:15px}.roles.qui .vis{border-radius:50%}
+.crole .face img.ico{width:132px;height:132px;border-radius:28px;object-fit:cover;box-shadow:0 0 0 5px #fff}
+#dlg h4{margin:18px 0 8px;font-size:17px;color:var(--doux)}.galr{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.galr>*{position:relative;display:grid;grid-template-columns:84px 1fr;grid-template-rows:auto 1fr;gap:2px 12px;padding:8px;border:0;border-radius:18px;text-align:left;font:inherit;color:#13323c;background:color-mix(in srgb,var(--k) 11%,#fff);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--k) 30%,#fff)}
+.galr button{cursor:pointer}.galr button[aria-pressed=true]{box-shadow:inset 0 0 0 4px var(--k);background:color-mix(in srgb,var(--k) 24%,#fff)}
+.galr img,.galr i{grid-row:1/3;width:84px;height:84px;border-radius:13px;object-fit:cover;background:color-mix(in srgb,var(--k) 35%,#fff)}
+.galr b{font-size:18px;line-height:1.1;padding-top:4px}.galr small{font-size:14px;line-height:1.28;font-weight:600}.galr em{position:absolute;top:6px;right:8px;padding:1px 8px;border-radius:99px;font-style:normal;font-size:12px;font-weight:800;color:#fff;background:var(--k)}
+.galr em{top:auto;right:auto;left:14px;bottom:12px}
+.lg .jo{flex:1 1 0;min-width:0;max-width:230px}.lg .jo>*{min-width:0}.lg .jo span{overflow:hidden;text-overflow:ellipsis;display:block}
+.roles.serre>div{grid-template-columns:72px 1fr;grid-template-rows:auto 1fr;align-items:start;gap:0 12px}.roles.serre .ico{width:72px;height:72px;grid-row:1/3}.roles.serre b{font-size:19px;line-height:1.1}.roles.serre span{grid-column:2;font-size:14px;line-height:1.25}
+.carte:has(.roles.serre){padding:22px 26px}.carte:has(.roles.serre) h2{font-size:34px}
+.lg .jo{padding-right:8px}.lg #hud:has(.jo:nth-child(7)) .jo{grid-template-columns:44px 1fr;gap:0 7px}.lg #hud:has(.jo:nth-child(7)) .jo img{width:44px;height:44px}.lg #hud:has(.jo:nth-child(7)) .jo b{font-size:14px;letter-spacing:-.02em}.lg #hud:has(.jo:nth-child(7)) .jo span{font-size:12px}.lg #hud{gap:7px;padding:0 8px}
+img.ico{overflow:clip}
+.roles b{color:color-mix(in srgb,var(--k) 68%,#1a1020)}

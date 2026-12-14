@@ -1,7 +1,7 @@
 /* Animaux, véhicules et catastrophes : petits modèles fabriqués avec des formes simples, fusionnées en un seul objet. */
 import * as T from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
-import {makePerso, SKINS} from './perso.js?v=5';
+import {makePerso, SKINS} from './perso.js?v=6';
 const PI = Math.PI, MV = new T.MeshStandardMaterial({vertexColors: true, roughness: .75}), ML = new T.MeshStandardMaterial({vertexColors: true, roughness: .5, emissive: '#ffffff', emissiveIntensity: 1});
 ML.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader.replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance = vColor * 1.3;'); }; ML.customProgramCacheKey = () => 'lum';
 const FO = {
@@ -50,6 +50,26 @@ export function lila(monde = 'ile') {
   if (fant) g.traverse(o => { if (o.isMesh && !o.material.map) { o.material = o.material.clone(); o.material.transparent = true; o.material.opacity = .68; o.material.emissive = new T.Color('#5b4fd0'); o.material.emissiveIntensity = .5; o.castShadow = false; } });
   return g;
 }
+/* Lila version truie : même couverture, même caractère, beaucoup plus de boue */
+export function truie(monde = 'ile') {
+  const fant = monde === 'manoir', P = fant ? '#ffc9ee' : '#f2a0ac', S = fant ? '#eaa6dc' : '#e08090', B = '#5f4128', tap = {ile: '#12a594', manoir: '#4b2a8c', besancon: '#1f7a8c', paris: '#1f3f8f', montagne: '#c8242c', chine: '#c8101c'}[monde], bo = [[.9, 1.1, .9, .34], [-.95, 1.2, -.7, .4], [.5, 1, -1.5, .36], [-.6, .95, 1, .3], [1.05, 1.7, -1.1, .22], [-1.1, 1.9, .9, .2], [0, .8, .2, .6]];
+  const g = creature({corps: [['s', P, 0, 1.8, -.15, [1.3, 1.22, 1.85]], ['s', P, 0, 1.35, .1, [1.12, .82, 1.5]], ['s', P, 0, 2.6, 1.7, [.84, .8, .8]], ['s', P, -.4, 2.3, 1.92, [.4, .36, .42]], ['s', P, .4, 2.3, 1.92, [.4, .36, .42]], ['s', P, 0, 2.02, 1.75, [.62, .36, .6]],
+    ['c', S, 0, 2.5, 2.5, [.36, .5, .33], [PI / 2, 0, 0]], ['t', '#ff8fa4', 0, 2.5, 2.75, [.34, .31, .5]], ['s', '#ff9fb0', 0, 2.5, 2.74, [.33, .3, .07]], ['s', '#5a1f2c', -.13, 2.52, 2.8, [.065, .11, .04]], ['s', '#5a1f2c', .13, 2.52, 2.8, [.065, .11, .04]], ['s', '#8fc85a', .15, 2.36, 2.82, [.035, .12, .03]],
+    ...yeux(.36, 2.92, 2.28, .14), ...[-1, 1].flatMap(s => [0, 1, 2].map(i => ['b', '#16131c', s * (.34 + i * .08), 3.1 + i * .01, 2.4 - i * .05, [.025, .14, .025], [.5, 0, s * -(.1 + i * .3)]])), ['a', '#8a1f3a', 0, 2.2, 2.42, [.28, .16, .3], [PI, 0, 0]], ['s', '#ff6f8f', -.58, 2.42, 2.24, [.15, .1, .08]], ['s', '#ff6f8f', .58, 2.42, 2.24, [.15, .1, .08]],
+    ...[-.9, -.4, .1, .6].flatMap(z => [-1, 1].map(s => ['s', '#ff8090', s * .34, .62, z, [.09, .14, .09]])),
+    ...(fant ? [] : bo.map(([x, y, z, r]) => ['s', B, x, y, z, [r, r * .8, r]])), ...(fant ? [] : [['s', B, .4, 3.25, 1.75, [.28, .1, .24]], ['s', B, -.55, 2.75, 2.2, [.16, .13, .1]]]),
+    ['c', tap, 0, 1.92, -.25, [1.34, 1.45, 1.27], [PI / 2, 0, 0]], ['t', '#ffd23d', 0, 1.92, -.97, [1.32, 1.25, .6]], ['t', '#ffd23d', 0, 1.92, .47, [1.32, 1.25, .6]], ...(coiffes[monde] || []).filter(x => monde !== 'paris' || x[0] !== 'p').map(x => [x[0], x[1], x[2], x[3] - .14, x[4] - .05, ...x.slice(5)])],
+    pattes: quatre(.66, .85, .95, [['p', P, 0, -.3, 0, [.56, .6, .56]], ['c', S, 0, -.66, 0, [.23, .3, .23]], ['c', '#4a2c22', 0, -.86, .02, [.25, .18, .27]], ['b', '#1f120e', 0, -.86, .26, [.04, .18, .08]]]), queue: [[0, 2.2, -1.95], [['t', S, 0, 0, -.08, [.2, .2, .5], [0, PI / 2, 0]], ['t', S, .06, .12, -.24, [.15, .15, .45], [.4, PI / 2, 0]], ['s', S, .08, .28, -.32, [.07, .1, .07]]]]});
+  const c = g.children[0], or = [-1, 1].map(s => { const q = new T.Group(); q.position.set(s * .5, 3.2, 1.75); q.add(piece([['s', P, s * .16, .02, .12, [.34, .12, .42], [.5, 0, s * -.5]], ['s', S, s * .24, -.14, .42, [.24, .08, .3], [1.1, 0, s * -.4]]])); c.add(q); return q; });
+  for (const s of [-1, 1]) { const e = ecrit('LILA', '#ffd23d', tap, 1.35, .62); e.position.set(s * 1.37, 1.95, -.25); e.rotation.y = s * PI / 2; c.add(e); }
+  /* elle a ses mouches, elle aussi */
+  const mo = fant ? [] : [...Array(6)].map((_, i) => { const m = piece([['s', '#101014', 0, 0, 0, [.035, .035, .055]], ['s', '#dfeaf2', 0, .03, -.02, [.09, .006, .04]]]); m.castShadow = false; c.add(m); return m; });
+  const t0 = g.userData.tick; g.userData.tick = (t, v = .5) => { t0(t, v * .62); or.forEach((o, i) => { o.rotation.x = Math.sin(t * 9 * Math.max(.3, v) + i) * .16; }); c.rotation.z = Math.sin(t * 5.6 * Math.max(.4, v)) * .045; c.scale.y = 1 + Math.abs(Math.sin(t * 5.6 * Math.max(.4, v))) * .03; mo.forEach((m, i) => { const a = t * (2 + i * .4) + i * 2; m.position.set(Math.cos(a) * 1.5, 3 + Math.sin(a * 1.7) * .6, -.3 + Math.sin(a) * 1.9); }); };
+  if (fant) g.traverse(o => { if (o.isMesh && !o.material.map) { o.material = o.material.clone(); o.material.transparent = true; o.material.opacity = .72; o.material.emissive = new T.Color('#c04fb0'); o.material.emissiveIntensity = .4; o.castShadow = false; } });
+  return g;
+}
+/* Éléphante ou truie : tiré au sort à chaque partie */
+export const FORME = {truie: true}; export const choisirLila = () => { FORME.truie = Math.random() < .65; return FORME.truie; };
 const oiseau = (c, a, b, e = 1) => creature({corps: [['s', c, 0, .34, 0, [.17, .17, .3]], ['s', b || c, 0, .52, .24, .13], ['k', '#f0a020', 0, .51, .42, [.04, .14, .04], [PI / 2, 0, 0]], ['s', c, 0, .34, -.34, [.1, .04, .2]], ...yeux(.09, .56, .32, .03)], ailes: [[-.14, .4, 0, [['s', a, -.3, 0, -.03, [.34, .03, .16]]]], [.14, .4, 0, [['s', a, .3, 0, -.03, [.34, .03, .16]]]]], pattes: [[-.06, .2, 0, patte('#e08a2a', .2, .018)], [.06, .2, 0, patte('#e08a2a', .2, .018)]], plane: e > 1});
 const poilu = (c, v, o = {}) => creature({corps: [['p', c, 0, .62, 0, [.62, .5, .62], [PI / 2, 0, 0]], ['s', c, 0, .95, .58, .3], ['s', v, 0, .87, .82, [.16, .13, .14]], ['s', '#16131c', 0, .92, .94, .045], ...yeux(.13, 1.02, .81, .045), ['s', o.or || c, -.22, 1.2, .54, o.lo ? [.07, .3, .05] : .1], ['s', o.or || c, .22, 1.2, .54, o.lo ? [.07, .3, .05] : .1], ...(o.plus || [])], pattes: quatre(.2, .32, .45, patte(o.pa || c, .44, .09)), saute: o.saute, queue: o.q ? [[0, .72, -.5], [['s', o.qc || c, 0, .1, -.2, [.1, .1, .28]]]] : null});
 
@@ -108,5 +128,5 @@ const MOD = {
 };
 /* « p:Nom » = un personnage ; sinon un animal ou un objet */
 export function perso(nom) { const g = new T.Group(), q = makePerso({skin: Math.max(0, SKINS.findIndex(x => x.n === nom))}), t0 = q.userData.tick; g.add(q); g.userData.tick = (t, v = 0) => t0(t, 0, v > .2 ? 1 : 0); g.userData.p = q; return g; }
-export const modele = (n, monde) => n === 'lila' ? lila(monde) : n.startsWith('p:') ? perso(n.slice(2)) : (MOD[n] || MOD.tonneau)();
+export const modele = (n, monde) => n === 'lila' ? (FORME.truie ? truie : lila)(monde) : n === 'truie' ? truie(monde) : n.startsWith('p:') ? perso(n.slice(2)) : (MOD[n] || MOD.tonneau)();
 export const NOMS = Object.keys(MOD);

@@ -21,6 +21,8 @@ Jeux : Le Grand Plateau (six cartes), Le Grand Show, Quiz éclair, Blind test, C
 - `js/blind.js` : liste des morceaux (extraits officiels du catalogue Apple, rien n'est hébergé ici)
 - `img/` : vignettes des six cartes
 - `js/perso.js`, `js/skins.js` : personnages et skins
+- `js/humain.js`, `js/gens.js` : personnages réalistes sculptés (dont ceux des rôles du Loup-garou)
+- `js/roles.js` : les rôles du Loup-garou, leurs textes et leurs couleurs
 
 Musique de fond : morceaux de Kevin MacLeod (incompetech.com), licence Creative Commons BY 3.0, lus depuis Wikimedia Commons.
 

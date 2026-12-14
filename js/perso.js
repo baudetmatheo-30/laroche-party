@@ -1,7 +1,8 @@
 /* Personnages en 3D : utilisés sur l'écran de jeu ET dans l'éditeur du téléphone. */
 import * as T from 'three';
-import {SKINS} from './skins.js?v=5';
-export {SKINS};
+import {SKINS, VITRINE} from './skins.js?v=6';
+import {makeHumain} from './humain.js?v=6';
+export {SKINS, VITRINE};
 
 export const OPT = {
   skin:    {nom: 'Skins', v: SKINS.map(s => s.n)},
@@ -88,7 +89,7 @@ function visage(o, ferme) {
 }
 
 export function makePerso(look0) {
-  const choix = clean(look0), S = SKINS[choix.skin] || SKINS[0], cr = S.cr, look = choix.skin ? clean({...(cr ? {tenue: 1, acc: 0, barbe: 0} : {}), ...S.l}) : choix, g = new T.Group(), SURC = {haut: cr ? cr[0] : S.ht, bas: cr ? cr[0] : S.bs, cheveux: S.hair, peau: cr?.[0] || S.peau}, col = k => (choix.skin && SURC[k]) || OPT[k].c[look[k]];
+  const choix = clean(look0), S = SKINS[choix.skin] || SKINS[0]; if (S.o) return makeHumain(S); const cr = S.cr, look = choix.skin ? clean({...(cr ? {tenue: 1, acc: 0, barbe: 0} : {}), ...S.l}) : choix, g = new T.Group(), SURC = {haut: cr ? cr[0] : S.ht, bas: cr ? cr[0] : S.bs, cheveux: S.hair, peau: cr?.[0] || S.peau}, col = k => (choix.skin && SURC[k]) || OPT[k].c[look[k]];
   const visu = {yeux: look.yeux, iris: S.iris || col('iris'), bouche: look.bouche, sourcil: S.brow || col('cheveux'), creature: !!cr, ...(choix.skin ? S.v : {})};
   const sk = V(col('peau'), {roughness: .7, clearcoat: 0, ...(S.metal ? {metalness: .6, roughness: .35} : {})}), ht = V(col('haut')), bs = V(col('bas')), noir = V('#15161c'), blanc = V('#ffffff');
   const body = new T.Group(); g.add(body);
@@ -177,5 +178,5 @@ export function lumieres(s) {
 let pr = null;
 export function portrait(look) {
   if (!pr) { const r = new T.WebGLRenderer({antialias: true, alpha: true, preserveDrawingBuffer: true}); r.setSize(220, 220); r.toneMapping = T.ACESFilmicToneMapping; const s = new T.Scene(); lumieres(s); const c = new T.PerspectiveCamera(24, 1, .1, 30); c.position.set(.3, 2.3, 2.85); pr = {r, s, c}; }
-  const p = makePerso(look); pr.s.add(p); const h = p.userData.tete; pr.c.position.y = h + .12; pr.c.lookAt(0, h - .03, 0); pr.r.render(pr.s, pr.c); const u = pr.r.domElement.toDataURL('image/png'); dispose(p); return u;
+  const p = makePerso(look); pr.s.add(p); const h = p.userData.tete, z = p.userData.zoom || 1; p.userData.tick(.4); pr.c.position.set(.3 * z, h + .12 * z, 2.85 * z + (p.userData.humain ? .1 : 0)); pr.c.lookAt(0, h + (p.userData.humain ? .0 : -.03), 0); pr.r.render(pr.s, pr.c); const u = pr.r.domElement.toDataURL('image/png'); dispose(p); return u;
 }

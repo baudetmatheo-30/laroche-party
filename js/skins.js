@@ -1,3 +1,4 @@
+import {GENS} from './gens.js?v=6';
 /* Les skins tout faits : des personnages originaux. Chacun part d'un corps (humain ou bestiole) et ajoute ses pièces. */
 import * as T from 'three';
 const Y = 1.78, PI = Math.PI;
@@ -114,3 +115,7 @@ export const SKINS = [
   {n: 'PNJ comte', g: 'PNJ', x: 1, t: 1.1, l: {peau: 0, coupe: 1, cheveux: 0, yeux: 4, iris: 1, bouche: 2, tenue: 2}, iris: '#d8202c', peau: '#cfd6dc', ht: '#23202e', bs: '#16141f', f: a => { cape(a, '#8f0f1d'); deux(s => { const o = a.add(box(.04, .5, .34), a.V('#8f0f1d'), s * .3, 1.2, -.16); o.rotation.set(0, s * .5, s * -.3); a.ha(cone(.03, .13, 8), a.blanc, s * .08, Y - .38, .62).rotation.x = PI; a.ha(cone(.09, .34, 8), a.sk, s * .6, Y + .14, -.02).rotation.z = s * -.4; }); outil(a, 1, g => { g(cyl(.014, .014, .18, 8), '#dff3ff', 0, -.05, .08); g(sph(.13), '#8f0f1d', 0, .12, .08, 0, [1, .9, 1]); }); }},
   {n: 'PNJ pirate', g: 'PNJ', x: 1, t: 1.05, l: {peau: 2, coupe: 9, cheveux: 0, yeux: 4, iris: 1, bouche: 1, barbe: 3, tenue: 5}, ht: '#8f1d2c', bs: '#3a2416', v: {borgne: 1}, f: a => { const n = a.V('#1a1620'); a.ha(new T.SphereGeometry(.8, 30, 16, 0, PI * 2, 0, 1.3), n, 0, Y + .16, 0); a.ha(tor(.8, .12), n, 0, Y + .42, 0, [1.25, .75, 1]).rotation.x = PI / 2 - .12; a.ha(sph(.13), a.blanc, 0, Y + .68, .74, [1, .95, .4]); deux(s => a.ha(sph(.035, 8), a.noir, s * .05, Y + .69, .8)); a.ha(cyl(.17, .17, .05, 20), a.noir, -.23, Y + .03, .6).rotation.x = PI / 2; outil(a, 1, g => { g(box(.035, .9, .12), '#c9d3dc', 0, .5, .08, 1); g(box(.06, .06, .3), '#ffc83d', 0, .04, .08, 1); }); outil(a, 0, g => { g(cyl(.1, .1, .3, 16), '#5a3a1f', 0, 0, .08); g(cyl(.04, .05, .14, 12), '#5a3a1f', 0, .2, .08); g(box(.16, .12, .02), '#f3ead2', 0, 0, .18); }); }},
 ];
+/* Les personnages sculptés s'ajoutent à la fin : les anciens choix gardent leur numéro. Jean-Mi prend la place de l'ancien. */
+GENS.forEach(x => { const i = SKINS.findIndex(y => y.n === x.n); if (i >= 0) SKINS[i] = x; else SKINS.push(x); });
+/* L'ordre d'affichage : fait maison, les réalistes, le village, puis le reste */
+export const VITRINE = (() => { const G = ['Les réalistes', 'Le village', ...SKINS.map(x => x.g)]; return SKINS.map((x, i) => i).filter(i => !SKINS[i].x).sort((a, b) => (a ? 1 + G.indexOf(SKINS[a].g) : 0) - (b ? 1 + G.indexOf(SKINS[b].g) : 0) || a - b); })();

@@ -1,10 +1,10 @@
 /* Le village du Loup-garou : une place, un feu, une maison par joueur, la forêt autour.
    phase 0 = plein jour, 1 = nuit noire ; tout se fond d'un état à l'autre. */
 import * as T from 'three';
-import {U, TAU, PI, graine, al, entre, un, preparer, flore, toile, fumee, M, cyl, box, fbm} from './decor.js?v=5';
-import {photo, matiereSol, poserScan, ciel} from './rendu.js?v=5';
-import {chantier, mats} from './bati.js?v=5';
-import {icoURL} from './icones.js?v=5';
+import {U, TAU, PI, graine, al, entre, un, preparer, flore, toile, fumee, M, cyl, box, fbm} from './decor.js?v=6';
+import {photo, matiereSol, poserScan, ciel} from './rendu.js?v=6';
+import {chantier, mats} from './bati.js?v=6';
+import {icoURL} from './icones.js?v=6';
 
 const R0 = 15.5, mel = (a, b, t) => a + (b - a) * t;
 let V = null;
@@ -52,7 +52,7 @@ export function village(n = 6) {
   const E = {nuit: 0, vN: 0, loups: 0, vL: 0, emb: 0, vE: 0, c: new T.Color('#ff6a14')}, FJ = new T.Color('#b9d0dc'), FN = new T.Color('#0d1230'), LJ = new T.Color('#ffe2b4'), LN = new T.Color('#7f97e8'), c0 = new T.Color();
   let tP = 0;
   V = {n, g, portes, E, k: 'village', rac: [], fog: ['#b9d0dc', 40, 170], env: ['kloofendal_48d_partly_cloudy_puresky', .5], img: {expo: 1, sat: 1.12, con: 1.06}, hauteur: () => 0, niv: 0, ht: U.uH.value,
-    nuit(v) { E.nuit = v; }, loups(v) { E.loups = v; }, sortilege(k, c) { E.emb = k ? 1 : 0; E.c.set(c || '#ff6a14'); if (k && k !== emK) { emK = k; emb.material.map = new T.TextureLoader().load(icoURL(k)); emb.material.map.colorSpace = T.SRGBColorSpace; emb.material.needsUpdate = true; } },
+    nuit(v) { E.nuit = v; }, loups(v) { E.loups = v; }, sortilege(k, c, u) { E.emb = k ? 1 : 0; E.c.set(c || '#ff6a14'); if (k && k !== emK) { emK = k; const m = new Image(), q = toile(256, 256, () => {}); emb.material.map = q; emb.material.needsUpdate = true; m.onload = () => { const g = q.image.getContext('2d'); g.save(); g.beginPath(); if (u) { g.arc(128, 128, 112, 0, 7); g.clip(); } g.drawImage(m, u ? 14 : 8, u ? 14 : 8, u ? 228 : 240, u ? 228 : 240); g.restore(); if (u) { g.lineWidth = 14; g.strokeStyle = '#fff'; g.beginPath(); g.arc(128, 128, 114, 0, 7); g.stroke(); } q.needsUpdate = true; }; m.src = u || icoURL(k); } },
     ombre() {}, tick(t, S, R) {
       const dt = Math.min(.1, t - tP); tP = t; U.uT.value = t; E.vN += (E.nuit - E.vN) * Math.min(1, dt * 1.1); E.vL += (E.loups - E.vL) * Math.min(1, dt * 1.5); E.vE += (E.emb - E.vE) * Math.min(1, dt * 2.2); uF.uC.value.lerp(E.c, Math.min(1, dt * 2)); const k = E.vN, fv = .86 + Math.sin(t * 11) * .06 + Math.sin(t * 17.3 + 1) * .05 + Math.sin(t * 5.1) * .05;
       cj.material.uniforms.uAl.value = 1 - k; cj.visible = k < .995; const q = Math.sin(k * PI); so.color.copy(LJ).lerp(LN, k).lerp(c0.set('#ff7a3a'), q * .45); so.intensity = mel(3.1, .85, k) * (1 - q * .5); so.position.copy(k < .5 ? SJ : SN).multiplyScalar(80); if (k > .5) so.position.y += 25; so.target.position.set(0, 0, 0); he.intensity = mel(.6, .28, k); he.color.set('#cfe2ff').lerp(c0.set('#5a6ad0'), k); lum.intensity = mel(22, 190, k) * fv; lum.color.copy(uF.uC.value).lerp(c0.set('#ffc890'), .35); uF.uF.value = mel(.75, 1.15, k);

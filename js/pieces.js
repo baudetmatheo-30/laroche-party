@@ -1,10 +1,10 @@
 /* Pièces de décor communes aux cartes */
 import * as T from 'three';
-import {socle, flore, fumee, feu, crete, toile, al, entre, un, graine, ss, mix, fbm, bruit, hs, M, cyl, box, U, PI, TAU, FONT} from './decor.js?v=5';
-import {photo, poserScan, semerScan, image} from './rendu.js?v=5';
-import {chantier, tourEiffel, mats} from './bati.js?v=5';
-import {ligne, panneau, gens, place, enseigne, danseurs, habiller} from './vie.js?v=5';
-import {piece, ecrit, modele, perso} from './objets.js?v=5';
+import {socle, flore, fumee, feu, crete, toile, al, entre, un, graine, ss, mix, fbm, bruit, hs, M, cyl, box, U, PI, TAU, FONT} from './decor.js?v=6';
+import {photo, poserScan, semerScan, image} from './rendu.js?v=6';
+import {chantier, tourEiffel, mats} from './bati.js?v=6';
+import {ligne, panneau, gens, place, enseigne, danseurs, habiller} from './vie.js?v=6';
+import {piece, ecrit, modele, perso} from './objets.js?v=6';
 export const C = h => new T.Color(h), BP = () => photo('raw_plank_wall', {k: .45}), BS = () => photo('wood_plank_wall', {k: .5, clair: 1.7}), ROC = (n, o = {}) => photo(n, {mode: 'tri', k: .3, ...o});
 export const maille = (g, geo, m, x, y, z, s = 1, r = [0, 0, 0]) => { const o = new T.Mesh(geo, m); o.position.set(x, y, z); o.rotation.set(...r); Array.isArray(s) ? o.scale.set(...s) : o.scale.setScalar(s); o.castShadow = o.receiveShadow = true; g.add(o); return o; };
 /* Un ruban posé sur le relief : lave, ruisseau */

@@ -2,8 +2,8 @@
    Un événement : [texte, cases, mouvement, objet, effet]. Mouvements : percute, porte, trou, poursuite, ecrase, catapulte, tornade, danse, bulle.
    Effets : pique (perd un objet), des (gagne un dé bonus), objet, lent (dé divisé par deux), turbo (dé doublé), ivre (un dé avance, un dé recule), geant (écrase ceux qu'il double), prison. « p:Nom » = un personnage.
    Les responsables politiques sont des caricatures : leurs répliques sont inventées, et la carte affiche « Parodie ». */
-const M = ['q', 'bon', 'son', '?', 'q', 'duel', 'coffre', 'mal', 'q', 'swap', 'secret', 'q', 'lila', 'mini', 'bon', 'q', '?', 'mal', 'tous', 'son'];
-export const casesDe = P => { let c = 0; return [...Array(80).keys()].map(i => { if (!i) return 'dep'; if (P[i]) return 'porte'; const m = M[(i - 1) % M.length]; return m === 'q' ? (c++ * 5) % 6 : m; }); };
+const M = ['q', 'bon', 'tous', '?', 'q', 'duel', 'coffre', 'mal', 'q', 'swap', 'bon', 'q', 'lila', 'mini', '?', 'q', 'bon', 'mal', 'tous', 'q'];
+export const casesDe = P => { let c = 0; return [...Array(80).keys()].map(i => { if (!i) return 'dep'; if (P[i]) return 'porte'; if (i === 33 || i === 66) return 'son'; const m = M[(i - 1) % M.length]; return m === 'q' ? (c++ * 5) % 6 : m; }); };
 export const CN = {0: 'GÉO', 1: 'SPECT', 2: 'HISTOIRE', 3: 'ARTS', 4: 'SCIENCES', 5: 'SPORT', bon: 'CHANCE', mal: 'AÏE', duel: 'DUEL', '?': 'LA ROUE', tous: 'TOUS', swap: 'ÉCHANGE', secret: 'SECRET', lila: 'LILA', mini: 'MINI-JEU', son: 'BLIND TEST', coffre: 'COFFRES', porte: 'ÉPREUVE', dep: 'DÉPART'};
 export const CC = {0: '#1c8dff', 1: '#ff2f92', 2: '#ffb400', 3: '#b4562a', 4: '#1fc24d', 5: '#ff6a13', bon: '#00c9a7', mal: '#f01f36', duel: '#1b1d2a', '?': '#7b2dff', tous: '#00a8e0', swap: '#e84fd0', secret: '#3a2390', lila: '#a678ff', mini: '#ff8a00', son: '#e0317f', coffre: '#b0641c', porte: '#ffa200', dep: '#22303a'};
 
@@ -61,5 +61,22 @@ export const LILA = {
   pousse: ['Lila charge {x} sans même le voir', 'Lila éternue : {x} part en arrière', 'Lila danse. {x} était derrière', 'Lila fait demi-tour sans regarder et balaie {x}'],
   porte: ['Lila a un faible pour {x} : tour gratuit sur son dos', 'Lila attrape {x} avec sa trompe et file', 'Lila prend {x} pour une cacahuète et file au loin'],
   danse: ['Lila invite {x} à danser. On ne refuse pas', 'Lila met de la musique et fait tourner {x}', 'Slow avec Lila : {x} ne touche plus le sol'],
+  groin: ['Lila attrape {x} avec son groin et file', 'Lila prend {x} pour une truffe et part au galop', 'Lila a un faible pour {x} : tour gratuit sur son dos, boue comprise'],
+  boue: ['Lila sort de sa flaque et charge {x} sans regarder', 'Lila se secoue : {x} reçoit douze kilos de boue', 'GROUIIIK ! Lila a vu un gland derrière {x}'],
   assoit: ['Lila s\'assoit sur {x}. Ça fait un bruit de ballon', 'Lila cherche un pouf. Elle a trouvé {x}', 'Lila fait une sieste. Sur {x}']
 };
+
+/* Trois barrières suffisent : deux en route, et celle de l'arrivée */
+for (const k in MONDES) Object.keys(MONDES[k].portes).forEach((i, n) => { if (n === 0 || n === 2) delete MONDES[k].portes[i]; });
+/* Jean-Mi squatte toutes les cartes */
+for (const k in MONDES) {
+  MONDES[k].mal.push(['JEAN-MI ! Il hurle, il pue, et il fonce droit sur {p}', -5, 'poursuite', 'p:Jean-Mi'], ['Jean-Mi fait un gros câlin à {p}. L\'odeur restera au moins deux tours', -1, 'tornade', 'p:Jean-Mi', 'lent'], ['Jean-Mi HURLE dans l\'oreille de {p}. Les mouches changent de propriétaire', 0, 'danse', 'p:Jean-Mi', 'ivre']);
+  MONDES[k].bon.push(['Jean-Mi prend {p} sur ses genoux. Ça colle, ça sent le munster, mais ça roule', 6, 'porte', 'p:Jean-Mi']);
+}
+export const JEANMI = {
+  cri: ['AAAAAAAAH !', 'VIENS LÀÀÀÀ !', 'J\'AI RIEN FAAAIT !', 'QUI A PRIS MON FROMAGE ?!', 'GROUUUAAAAH !', 'FAIS-MOI UN BISOU !'],
+  arrive: ['{x} a croisé son regard. Grosse erreur', 'Il a senti {x} de loin. {x} aussi l\'a senti', 'Il veut montrer un truc à {x}. Personne ne veut voir ce truc', 'Les mouches ont choisi leur cible : {x}', 'Il n\'a pas vu une douche depuis 2009, et il tend les bras vers {x}'],
+  rate: ['Jean-Mi percute un mur et hurle dessus', 'Jean-Mi s\'arrête net : il a perdu une mouche', 'Jean-Mi crie dans le vide, très longtemps'],
+  touche: ['{x} est couvert d\'un liquide. On ne posera pas de question', '{x} récupère trois mouches et une odeur', 'Jean-Mi essuie son nez sur {x}, puis repart en hurlant']
+};
+
