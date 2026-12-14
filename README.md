@@ -2,13 +2,16 @@
 
 Site de jeux de soirée entre adultes : l'ordinateur (ou la télé) affiche le jeu, les téléphones scannent le QR code et servent de manettes.
 
-Jeux : Le Grand Plateau (six cartes et un mode aventure), Le Grand Show, Quiz éclair, Blind test, Cartes de soirée, L'Imposteur.
+Jeux : Le Grand Plateau (six cartes), Le Grand Show, Quiz éclair, Blind test, Cartes de soirée, L'Imposteur, Loup-garou.
 
 - `index.html` : l'écran de jeu
 - `manette.html` : le téléphone
 - `js/host.js` : règles des jeux, robots, sons et musique
 - `js/mondes.js` : textes du plateau (événements, épreuves, méchants, Lila)
-- `js/cartes.js`, `js/ile.js` : décors des six cartes
+- `js/cartes.js`, `js/c_*.js` : décors des six cartes
+- `js/rendu.js`, `js/decor.js`, `js/bati.js`, `js/pieces.js`, `js/vie.js` : moteur de rendu, terrain, bâtiments, passants
+- `js/studio.js`, `js/foule.js` : plateau télé, logo en relief, écran géant, public
+- `js/village.js` : village du Loup-garou
 - `js/objets.js` : animaux, véhicules et catastrophes
 - `js/scene.js` : caméra, dé et animations
 - `js/icones.js` : icônes des objets et des cases
@@ -22,5 +25,9 @@ Jeux : Le Grand Plateau (six cartes et un mode aventure), Le Grand Show, Quiz é
 Musique de fond : morceaux de Kevin MacLeod (incompetech.com), licence Creative Commons BY 3.0, lus depuis Wikimedia Commons.
 
 Les personnalités politiques du plateau sont des parodies : leurs scènes et leurs répliques sont inventées.
+
+Crédits des décors : matières, ciels et objets scannés de Poly Haven (CC0), feuillages de EZ-Tree (MIT), three.js (MIT), police Titan One (OFL). Ils sont lus en ligne au moment de jouer.
+
+La présentatrice est elle aussi une parodie : toutes ses répliques sont inventées.
 
 Site statique, sans serveur à installer : il suffit d'activer GitHub Pages (Settings > Pages > branche `main`, dossier racine).

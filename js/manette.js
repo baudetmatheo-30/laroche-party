@@ -1,7 +1,7 @@
 /* Le téléphone : une manette. Il affiche ce que l'écran de jeu lui demande et renvoie les appuis. */
 import * as T from 'three';
-import {makePerso, dispose, lumieres, OPT, KEYS, SKINS, clean, hasard, portrait} from './perso.js?v=4';
-import {ico} from './icones.js?v=4';
+import {makePerso, dispose, lumieres, OPT, KEYS, SKINS, clean, hasard, portrait} from './perso.js?v=5';
+import {ico} from './icones.js?v=5';
 const $ = s => document.querySelector(s), m = $('#m'), esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ls = {get(k) { try { return JSON.parse(localStorage.getItem('lpm-' + k)); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem('lpm-' + k, JSON.stringify(v)); } catch (e) {} }};
 let code = location.hash.slice(1).toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4), peer, conn, moi = ls.get('moi'), salle = null, dernier = null, edit = false, vu = 0, essai = 0;
@@ -63,6 +63,7 @@ let taps = 0, fin = 0;
 function jouer(d) {
   clearInterval(fin); const rep = v => { navigator.vibrate?.(25); send({t: 'in', n: d.n, v}); }, ch = d.sec ? `<div class="chrono"><i style="animation-duration:${d.sec}s"></i></div>` : '', tt = `${d.t2 ? `<h2>${esc(d.t2)}</h2>` : ''}${d.s ? `<p>${esc(d.s)}</p>` : ''}`;
   if (d.vib) navigator.vibrate?.([60, 50, 60]);
+  if (d.k === 'role' || d.role) { const r = d.role || {n: d.n2, i: d.i, d: d.d, c: d.c}, dos = '<div class="dos"><b>?</b><span>Garde appuyé</span></div>', face = `<div class="face" style="--k:${r.c}">${ico(r.i)}<h2>${esc(r.n)}</h2><p>${esc(r.d)}</p>${d.eq ? `<p><b>${esc(d.eq)}</b></p>` : ''}</div>`; ecran(`${d.role ? tt : '<h2>Ton rôle secret</h2>'}<div class="crole ${d.role ? 'pt' : ''}" id="cr">${dos}</div>${d.role ? '' : '<button class="b r" id="lu" disabled>C\'est vu</button>'}`); const e = $('#cr'), on = ev => { ev.preventDefault(); e.innerHTML = face; e.classList.add('vu'); }, off = () => { e.innerHTML = dos; e.classList.remove('vu'); const l = $('#lu'); if (l) l.disabled = false; }; e.onpointerdown = on; e.onpointerup = e.onpointerleave = e.onpointercancel = off; e.oncontextmenu = ev => ev.preventDefault(); if ($('#lu')) $('#lu').onclick = () => { rep(1); ecran('<h2>Garde le secret</h2><p>Attends les autres.</p>'); }; return; }
   if (d.k === 'wait') return ecran(tt);
   if (d.k === 'lobby') { ecran(`${tt}<button class="b j moi" id="skin"><img alt="" src="${portrait(moi.look)}">Changer de skin</button>${d.b.map(b => `<button class="b lob" style="--k:${b.k}" data-v="${esc(b.i)}">${esc(b.l)}</button>`).join('')}`, d.b.length > 5 ? 'h' : ''); m.querySelectorAll('[data-v]').forEach(b => { b.onclick = () => { rep(b.dataset.v); b.classList.add('pris'); }; }); $('#skin').onclick = () => editeur(moi, true); return; }
   if (d.k === 'big') { ecran(`${tt}<button class="b gros ${d.c || 'r'}" id="g">${d.c === 'j' ? '<b>A</b>' : ''}${esc(d.l)}</button>${ch}`); $('#g').onpointerdown = () => { rep(1); ecran(`<h2>${esc(d.ap || 'Envoyé !')}</h2>`); }; return; }

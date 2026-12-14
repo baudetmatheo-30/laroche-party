@@ -1,0 +1,65 @@
+/* Le village du Loup-garou : une place, un feu, une maison par joueur, la forêt autour.
+   phase 0 = plein jour, 1 = nuit noire ; tout se fond d'un état à l'autre. */
+import * as T from 'three';
+import {U, TAU, PI, graine, al, entre, un, preparer, flore, toile, fumee, M, cyl, box, fbm} from './decor.js?v=5';
+import {photo, matiereSol, poserScan, ciel} from './rendu.js?v=5';
+import {chantier, mats} from './bati.js?v=5';
+import {icoURL} from './icones.js?v=5';
+
+const R0 = 15.5, mel = (a, b, t) => a + (b - a) * t;
+let V = null;
+export function village(n = 6) {
+  if (V && V.n === Math.max(6, n)) return V;
+  n = Math.max(6, n); preparer(); graine(31); const g = new T.Group(), tics = [], fl = flore(), W = {g, tics, pts: [], vue: []}, K = chantier(W), o3 = new T.Object3D();
+  /* sol : place pavée au centre, terre battue, puis l'herbe */
+  { const q = new T.RingGeometry(.01, 120, 72, 60).rotateX(-PI / 2), p = q.attributes.position, w = new Float32Array(p.count * 4); for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i), r = Math.hypot(x, z), b = fbm(x * .2 + 9, z * .2); p.setY(i, r > 24 ? (r - 24) * .1 + fbm(x * .05, z * .05) * (r - 24) * .12 : 0); w.set([r < 11 ? 1 : Math.max(0, 1 - (r - 11) / 2.5) + (b - .5) * .3, r < 22 ? Math.max(0, 1.1 - Math.max(0, r - 17) / 6) : 0, 1, .18 + b * .25], i * 4); }
+    q.computeVertexNormals(); q.setAttribute('poids', new T.BufferAttribute(w, 4)); const s = new T.Mesh(q, matiereSol({herbe: ['aerial_grass_rock', .12, '#c6d8a0'], roche: ['rock_08', .2], chemin: ['cobblestone_floor_04', .28], autre: ['brown_mud_leaves_01', .2], pente: [.6, .4]})); s.receiveShadow = true; g.add(s); }
+  /* maisons à colombages, une par joueur, porte vers le feu */
+  const PL = photo('plastered_wall_04', {mode: 'tri', k: .4, clair: 1.35}), PI2 = photo('medieval_wall_02', {mode: 'tri', k: .45}), TU = photo('roof_tiles_14', {mode: 'tri', k: .45, teinte: '#d8a088'}), BO = photo('raw_plank_wall', {mode: 'tri', k: .7, teinte: '#7a5a42'});
+  const st = {mur: PL, pierre: PI2, couv: TU, toit: 'pente', pente: .78, teintes: ['#f4e3c2', '#e8cfa6', '#f0d8c8', '#dfe0cf'], moulure: '#8a6a4e', socle: '#cfc6b4', brique: PI2, ch: '#b8a892', nuit: .55, volets: ['#5d3426', '#3c5a4a', '#37506e', '#7a2f2a'], tuiles: ['#ffffff', '#e2b8a0', '#c9a090']};
+  const portes = [], A = i => (i + .5) / n * TAU + PI / 2;
+  for (let i = 0; i < n; i++) { const a = A(i), x = Math.cos(a) * R0, z = Math.sin(a) * R0, r = Math.atan2(-x, -z), w = entre(4.8, 5.6), d = 4.6, he = 2.25; K.maison(x, 0, z, r, {w, d, et: 2, he, st}); const p = K.en(x, 0, z, r), h = he * 2 + .25;
+    for (const f of [1, -1]) { for (const u of [-.5, -.25, .25, .5]) p('b', BO, u * w, he + .1 + (h - he) / 2, f * (d / 2 + .04), [.17, h - he, .12], null, null); p('b', BO, 0, he + .1, f * (d / 2 + .06), [w + .2, .2, .16]); p('b', BO, 0, h, f * (d / 2 + .06), [w + .2, .2, .16]); for (const s of [-1, 1]) p('b', BO, s * w * .375, he + .1 + (h - he) / 2, f * (d / 2 + .04), [.14, 2.3, .1], [0, 0, s * .45]); }
+    portes.push({a, x: Math.cos(a) * (R0 - d / 2 - .4), z: Math.sin(a) * (R0 - d / 2 - .4), r, m: new T.Vector3(x, 0, z)}); }
+  /* deuxième rang de maisons et clocher, pour que le village existe */
+  for (let i = 0; i < 12; i++) { const a = i / 12 * TAU + .2, r = entre(26, 30); if (Math.abs(Math.atan2(Math.sin(a - PI / 2), Math.cos(a - PI / 2))) < .5) continue; K.maison(Math.cos(a) * r, .2, Math.sin(a) * r, Math.atan2(-Math.cos(a), -Math.sin(a)) + entre(-.4, .4), {w: entre(4.6, 6), d: 4.6, et: un([2, 2, 3]), he: 2.2, st: {...st, nuit: .3}}); }
+  { const p = K.en(-9, .4, -33, .2); p('B', PI2, 0, -1, 0, [5, 15, 5], null, '#d8cfc0'); p('p', TU, 0, 14, 0, [5.6, 8, 5.6]); for (const s of [-1, 1]) p('b', mats.vitre(), s * 1, 10.5, 2.52, [.9, 2.4, .1]); p('b', BO, 0, 13.6, 0, [5.4, .5, 5.4]); p('c', mats.allumee(), 0, 7.6, 2.5, [1, .12, 1], [PI / 2, 0, 0]); }
+  K.finir();
+  /* le feu : bûches, pierres, vraies langues de feu */
+  const foyer = new T.Group(); g.add(foyer); for (let i = 0; i < 13; i++) { const a = i / 13 * TAU, m = new T.Mesh(fl.rocs[i % 3], photo('rock_08', {mode: 'tri', k: .8})); m.position.set(Math.cos(a) * 1.35, .08, Math.sin(a) * 1.35); m.scale.setScalar(entre(.26, .36)); m.rotation.y = al() * 6; m.castShadow = true; foyer.add(m); }
+  for (let i = 0; i < 7; i++) { const a = i / 7 * TAU, m = new T.Mesh(cyl(.11, .14, 1.7, 9), photo('bark_brown_02', {mode: 'tri', k: 1, teinte: '#8a6a55'})); m.position.set(Math.cos(a) * .42, .55, Math.sin(a) * .42); m.rotation.set(Math.sin(a) * -.62, 0, Math.cos(a) * .62); m.castShadow = true; foyer.add(m); }
+  const uF = {uT: U.uT, uC: {value: new T.Color('#ff6a14')}, uF: {value: 1}}, flam = new T.ShaderMaterial({transparent: true, depthWrite: false, side: T.DoubleSide, blending: T.AdditiveBlending, uniforms: uF, vertexShader: 'varying vec2 v; void main(){ v = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }', fragmentShader: `varying vec2 v; uniform float uT, uF; uniform vec3 uC; float h(vec2 p){ return fract(sin(dot(p, vec2(12.9, 78.2))) * 43758.5); } float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(h(i), h(i + vec2(1., 0.)), f.x), mix(h(i + vec2(0., 1.)), h(i + vec2(1.)), f.x), f.y); } float fb(vec2 p){ return n(p) * .55 + n(p * 2.1) * .3 + n(p * 4.3) * .15; }
+    void main(){ vec2 p = v; float b = fb(vec2(p.x * 3.4, p.y * 2.3 - uT * 2.4)); p.x += (b - .5) * .55 * p.y; float l = .30 * (1. - p.y) * (1. + .5 * p.y), d = abs(p.x - .5), a = smoothstep(l, l * .25, d) * smoothstep(1., .35, p.y + b * .5) * smoothstep(0., .1, p.y); vec3 c = mix(uC, mix(uC, vec3(1., .93, .6), .75), smoothstep(.45, 1., a) * (1. - p.y * .7)); gl_FragColor = vec4(c * a * 2.1 * uF, a); }`});
+  for (let i = 0; i < 3; i++) { const m = new T.Mesh(new T.PlaneGeometry(2.5, 3.4), flam); m.position.y = 1.75; m.rotation.y = i * PI / 3; m.renderOrder = 5; foyer.add(m); }
+  fumee(W, [0, 2.6, 0], {n: 10, haut: 13, large: .5, r0: .8, r1: 4, c: '#8a8a96', op: .16}); fumee(W, [0, .8, 0], {n: 16, haut: 5.5, large: 1, r0: .07, r1: .02, v: .28, c: '#ffb04a', op: 1, add: true});
+  const lum = new T.PointLight('#ff8a3a', 150, 34, 1.7); lum.position.set(0, 2.1, 0); lum.castShadow = true; lum.shadow.mapSize.set(1024, 1024); lum.shadow.bias = -.004; lum.shadow.normalBias = .05; foyer.add(lum);
+  /* bancs, puits, charrette, tonneaux, lanternes */
+  for (const a of [.5, 2.2, 3.7, 5.3]) poserScan(g, 'wooden_picnic_table', Math.cos(a) * 19.6, 0, Math.sin(a) * 19.6, {h: .9, ry: a});
+  poserScan(g, 'wooden_barrels_01', 10.5, 0, -8.6, {h: 1.2, ry: 1}); poserScan(g, 'wooden_crate_01', -11.2, 0, -7.6, {h: .8, ry: .6}); 
+  /* forêt */
+  { const L = [], F = []; for (let i = 0; i < 420; i++) { const a = al() * TAU, r = 33 + al() ** 1.4 * 60, x = Math.cos(a) * r, z = Math.sin(a) * r; if (z > 18 && Math.abs(x) < 9 && r < 44) continue; if (Math.hypot(x + 9, z + 33) < 5) continue; L.push({x, z, y: r > 24 ? (r - 24) * .1 + fbm(x * .05, z * .05) * (r - 24) * .12 - .1 : 0, s: entre(.9, 1.7), r: al() * TAU}); }
+    for (const v of [0, 1]) { const q = L.filter((_, i) => i % 2 === v), [bo, fe] = [fl.sapin[v].bois, fl.sapin[v].feuilles || fl.sapin[v].fe || Object.values(fl.sapin[v])[1]]; for (const [ge, ma] of [[bo, fl.ePin], [fe, fl.mPin]]) { const m = new T.InstancedMesh(ge, ma, q.length); q.forEach((p, i) => { o3.position.set(p.x, p.y, p.z); o3.rotation.set(0, p.r, 0); o3.scale.setScalar(p.s); o3.updateMatrix(); m.setMatrixAt(i, o3.matrix); }); m.castShadow = true; m.frustumCulled = false; g.add(m); } }
+    for (let i = 0; i < 2600; i++) { const a = al() * TAU, r = 21 + al() * 14; F.push([Math.cos(a) * r, Math.sin(a) * r]); } const m = new T.InstancedMesh(fl.gBrin, fl.mBrin, F.length), co = new T.Color(); F.forEach(([x, z], i) => { const r = Math.hypot(x, z); o3.position.set(x, r > 24 ? (r - 24) * .1 + fbm(x * .05, z * .05) * (r - 24) * .12 : 0, z); o3.rotation.set(0, al() * 6, 0); o3.scale.setScalar(entre(.7, 1.3)); o3.updateMatrix(); m.setMatrixAt(i, o3.matrix); m.setColorAt(i, co.set(un(['#a8c070', '#8fae5c', '#c0c880']))); }); m.receiveShadow = true; m.frustumCulled = false; g.add(m); }
+  /* deux ciels, qui se fondent */
+  const SJ = new T.Vector3(-.5, .62, .6).normalize(), SN = new T.Vector3(.32, .34, -.88).normalize(), cj = ciel(g, SJ, {haut: '#2f6fc4', bas: '#a9cfe8', horizon: '#ffe3bd', nuages: .9}), cn = ciel(g, SN, {haut: '#03061a', bas: '#141a48', horizon: '#3a3a78', nuages: .8, etoiles: 1}); cj.material.transparent = true; cj.renderOrder = -9; cj.material.fragmentShader = cj.material.fragmentShader.replace('varying vec3 vP;', 'varying vec3 vP; uniform float uAl;').replace('gl_FragColor = vec4(c, 1.)', 'gl_FragColor = vec4(c, uAl)'); cj.material.uniforms.uAl = {value: 1};
+  const so = new T.DirectionalLight('#ffe9c8', 3); so.castShadow = true; so.shadow.mapSize.set(2048, 2048); Object.assign(so.shadow.camera, {left: -34, right: 34, top: 34, bottom: -34, near: 5, far: 160}); so.shadow.bias = -.0006; so.shadow.normalBias = .05; g.add(so, so.target); const he = new T.HemisphereLight('#cfe2ff', '#6a5a40', .6); g.add(he);
+  /* brume au ras du sol, la nuit */
+  const br = []; for (let i = 0; i < 16; i++) { const s = new T.Sprite(new T.SpriteMaterial({map: toile(64, 64, c => { const q = c.createRadialGradient(32, 32, 0, 32, 32, 32); q.addColorStop(0, 'rgba(255,255,255,.5)'); q.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = q; c.fillRect(0, 0, 64, 64); }), color: '#8fa0d8', transparent: true, opacity: 0, depthWrite: false})); s.scale.set(22, 5, 1); s.userData = {a: i / 16 * TAU, r: entre(19, 34)}; g.add(s); br.push(s); }
+  /* les loups : des yeux rouges entre les arbres, et une silhouette */
+  const yeux = []; { const t = toile(64, 64, c => { const q = c.createRadialGradient(32, 32, 0, 32, 32, 32); q.addColorStop(0, '#fff6c0'); q.addColorStop(.25, '#ff5a1a'); q.addColorStop(1, 'rgba(255,0,0,0)'); c.fillStyle = q; c.fillRect(0, 0, 64, 64); }); for (let i = 0; i < 9; i++) { const o = new T.Group(); for (const s of [-.17, .17]) { const e = new T.Sprite(new T.SpriteMaterial({map: t, transparent: true, opacity: 0, depthWrite: false, blending: T.AdditiveBlending, toneMapped: false})); e.scale.set(.42, .26, 1); e.position.x = s; o.add(e); } const a = -PI / 2 + (i - 4) * .22, r = 23 + (i % 3) * 2; o.position.set(Math.cos(a) * r, 1.1 + (i % 2) * .5, Math.sin(a) * r); g.add(o); yeux.push(o); } }
+  /* l'emblème du rôle réveillé, au-dessus du feu */
+  const emb = new T.Sprite(new T.SpriteMaterial({transparent: true, opacity: 0, depthWrite: false, toneMapped: false})); emb.position.set(0, 5, 0); emb.renderOrder = 6; g.add(emb); let emK = null;
+  const E = {nuit: 0, vN: 0, loups: 0, vL: 0, emb: 0, vE: 0, c: new T.Color('#ff6a14')}, FJ = new T.Color('#b9d0dc'), FN = new T.Color('#0d1230'), LJ = new T.Color('#ffe2b4'), LN = new T.Color('#7f97e8'), c0 = new T.Color();
+  let tP = 0;
+  V = {n, g, portes, E, k: 'village', rac: [], fog: ['#b9d0dc', 40, 170], env: ['kloofendal_48d_partly_cloudy_puresky', .5], img: {expo: 1, sat: 1.12, con: 1.06}, hauteur: () => 0, niv: 0, ht: U.uH.value,
+    nuit(v) { E.nuit = v; }, loups(v) { E.loups = v; }, sortilege(k, c) { E.emb = k ? 1 : 0; E.c.set(c || '#ff6a14'); if (k && k !== emK) { emK = k; emb.material.map = new T.TextureLoader().load(icoURL(k)); emb.material.map.colorSpace = T.SRGBColorSpace; emb.material.needsUpdate = true; } },
+    ombre() {}, tick(t, S, R) {
+      const dt = Math.min(.1, t - tP); tP = t; U.uT.value = t; E.vN += (E.nuit - E.vN) * Math.min(1, dt * 1.1); E.vL += (E.loups - E.vL) * Math.min(1, dt * 1.5); E.vE += (E.emb - E.vE) * Math.min(1, dt * 2.2); uF.uC.value.lerp(E.c, Math.min(1, dt * 2)); const k = E.vN, fv = .86 + Math.sin(t * 11) * .06 + Math.sin(t * 17.3 + 1) * .05 + Math.sin(t * 5.1) * .05;
+      cj.material.uniforms.uAl.value = 1 - k; cj.visible = k < .995; const q = Math.sin(k * PI); so.color.copy(LJ).lerp(LN, k).lerp(c0.set('#ff7a3a'), q * .45); so.intensity = mel(3.1, .85, k) * (1 - q * .5); so.position.copy(k < .5 ? SJ : SN).multiplyScalar(80); if (k > .5) so.position.y += 25; so.target.position.set(0, 0, 0); he.intensity = mel(.6, .28, k); he.color.set('#cfe2ff').lerp(c0.set('#5a6ad0'), k); lum.intensity = mel(22, 190, k) * fv; lum.color.copy(uF.uC.value).lerp(c0.set('#ffc890'), .35); uF.uF.value = mel(.75, 1.15, k);
+      if (S) { S.fog?.color.copy(FJ).lerp(FN, k); S.environmentIntensity = mel(.5, .07, k); } if (R) R.toneMappingExposure = mel(1, 1.25, k);
+      br.forEach((s, i) => { const a = s.userData.a + t * .012 * (i % 2 ? 1 : -1); s.position.set(Math.cos(a) * s.userData.r, 1.3, Math.sin(a) * s.userData.r); s.material.opacity = k * .3; });
+      yeux.forEach((o, i) => { const c = Math.sin(t * .9 + i * 2.3) > -.75 && Math.sin(t * 5 + i * 7) > -.96 ? 1 : .0; o.children.forEach(e => { e.material.opacity = E.vL * c; }); o.position.x += Math.sin(t * .5 + i) * .004; });
+      emb.material.opacity = E.vE * .95; emb.scale.setScalar(2.1 * (.8 + E.vE * .2) + Math.sin(t * 2) * .06); emb.position.y = 4.9 + Math.sin(t * 1.4) * .15; tics.forEach(f => f(t));
+    }};
+  return V;
+}

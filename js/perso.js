@@ -1,6 +1,6 @@
 /* Personnages en 3D : utilisés sur l'écran de jeu ET dans l'éditeur du téléphone. */
 import * as T from 'three';
-import {SKINS} from './skins.js?v=4';
+import {SKINS} from './skins.js?v=5';
 export {SKINS};
 
 export const OPT = {
