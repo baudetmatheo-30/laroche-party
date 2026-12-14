@@ -1,5 +1,7 @@
-import {GENS} from './gens.js?v=8';
-import {VEDETTES} from './vedettes.js?v=8';
+import {GENS} from './gens.js?v=9';
+import {VEDETTES} from './vedettes.js?v=9';
+import {CULTES} from './cultes.js?v=9';
+import {OZ} from './oz.js?v=9';
 /* Les skins tout faits : des personnages originaux. Chacun part d'un corps (humain ou bestiole) et ajoute ses pièces. */
 import * as T from 'three';
 const Y = 1.78, PI = Math.PI;
@@ -117,7 +119,9 @@ export const SKINS = [
   {n: 'PNJ pirate', g: 'PNJ', x: 1, t: 1.05, l: {peau: 2, coupe: 9, cheveux: 0, yeux: 4, iris: 1, bouche: 1, barbe: 3, tenue: 5}, ht: '#8f1d2c', bs: '#3a2416', v: {borgne: 1}, f: a => { const n = a.V('#1a1620'); a.ha(new T.SphereGeometry(.8, 30, 16, 0, PI * 2, 0, 1.3), n, 0, Y + .16, 0); a.ha(tor(.8, .12), n, 0, Y + .42, 0, [1.25, .75, 1]).rotation.x = PI / 2 - .12; a.ha(sph(.13), a.blanc, 0, Y + .68, .74, [1, .95, .4]); deux(s => a.ha(sph(.035, 8), a.noir, s * .05, Y + .69, .8)); a.ha(cyl(.17, .17, .05, 20), a.noir, -.23, Y + .03, .6).rotation.x = PI / 2; outil(a, 1, g => { g(box(.035, .9, .12), '#c9d3dc', 0, .5, .08, 1); g(box(.06, .06, .3), '#ffc83d', 0, .04, .08, 1); }); outil(a, 0, g => { g(cyl(.1, .1, .3, 16), '#5a3a1f', 0, 0, .08); g(cyl(.04, .05, .14, 12), '#5a3a1f', 0, .2, .08); g(box(.16, .12, .02), '#f3ead2', 0, 0, .18); }); }},
 ];
 /* Les personnages sculptés s'ajoutent à la fin : les anciens choix gardent leur numéro. Jean-Mi prend la place de l'ancien. */
-[...GENS, ...VEDETTES].forEach(x => { const i = SKINS.findIndex(y => y.n === x.n); if (i >= 0) SKINS[i] = x; else SKINS.push(x); });
+[...GENS, ...VEDETTES, ...CULTES, ...OZ].forEach(x => { const i = SKINS.findIndex(y => y.n === x.n); if (i >= 0) SKINS[i] = x; else SKINS.push(x); });
+/* Retirés du choix parce que trop ordinaires : ils continuent de jouer les seconds rôles dans les parties */
+['Mon perso', 'Awa, styliste', 'Enzo, survêt et sacoche', 'Théo, surfeur grillé', 'Inès, reine de la nuit', 'Sensei Wasabi', 'Lord Drizzle', 'Le Buteur', 'Lucie Nuit-Blanche', 'Madame la Mairesse', 'Inspecteur Loupe', 'Firmin Double-Jeu', 'Josiane Radio-Trottoir', 'Gaston le paysan', 'Roger Chevrotine', 'Dédé la Tournée', 'Krystal l\'influenceuse'].forEach(n => { const x = SKINS.find(y => y.n === n); if (x) x.x = 1; });
 /* L'ordre d'affichage, sans titres de rayon */
 const RAYONS = ['stars', 'Les dingos', 'animaux', 'anime', 'Les réalistes', 'dingos', 'Le village'];
 export const VITRINE = SKINS.map((x, i) => i).filter(i => !SKINS[i].x).sort((a, b) => (a ? 1 + RAYONS.indexOf(SKINS[a].g) : 0) - (b ? 1 + RAYONS.indexOf(SKINS[b].g) : 0) || a - b);

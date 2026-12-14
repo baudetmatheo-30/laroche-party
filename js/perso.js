@@ -1,8 +1,8 @@
 /* Personnages en 3D : utilisés sur l'écran de jeu ET dans l'éditeur du téléphone. */
 import * as T from 'three';
-import {SKINS, VITRINE} from './skins.js?v=8';
-import {GESTES, chef} from './gestes.js?v=8';
-import {makeHumain} from './humain.js?v=8';
+import {SKINS, VITRINE} from './skins.js?v=9';
+import {GESTES, chef} from './gestes.js?v=9';
+import {makeHumain} from './humain.js?v=9';
 export {SKINS, VITRINE};
 
 export const OPT = {
@@ -21,8 +21,10 @@ export const OPT = {
 };
 export const KEYS = Object.keys(OPT);
 const size = k => (OPT[k].c || OPT[k].v).length;
-export const clean = l => { const r = Object.fromEntries(KEYS.map(k => [k, Math.abs(Math.trunc(+l?.[k] || 0)) % size(k)])); if (SKINS[r.skin]?.vide) r.skin = 0; return r; };
-export const hasard = () => { const l = Object.fromEntries(KEYS.map(k => [k, Math.floor(Math.random() * size(k))])); if (Math.random() < .3 || SKINS[l.skin].x || SKINS[l.skin].vide) l.skin = 0; if (Math.random() < .65) l.barbe = 0; l.cheveux %= 8; return l; };
+/* Plus de personnage à fabriquer : sans skin choisi, on en reçoit un vrai */
+const DEPART = ['Queen of the Apocalypse', 'Le Pigeon de gare', 'Renard Filou', 'Jean-Mi', 'Mamie Tronçonneuse', 'Bokuto', 'Rat Kebab', 'Brice Enclume', 'Lilas la lapine'].map(n => SKINS.findIndex(s => s.n === n)).filter(i => i > 0);
+export const clean = l => { const r = Object.fromEntries(KEYS.map(k => [k, Math.abs(Math.trunc(+l?.[k] || 0)) % size(k)])); if (!r.skin || SKINS[r.skin]?.vide) r.skin = DEPART[(r.coupe * 3 + r.tenue + r.haut + r.cheveux) % DEPART.length]; return r; };
+export const hasard = () => { const l = Object.fromEntries(KEYS.map(k => [k, Math.floor(Math.random() * size(k))])); l.skin = VITRINE[Math.floor(Math.random() * VITRINE.length)]; if (Math.random() < .65) l.barbe = 0; l.cheveux %= 8; return l; };
 
 let _tissu; const tissu = () => { if (_tissu) return _tissu; const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'); g.fillStyle = '#808080'; g.fillRect(0, 0, 128, 128); for (let y = 0; y < 128; y += 4) for (let x = 0; x < 128; x += 4) { const v = 95 + ((x / 4 + y / 4) % 2) * 60 + Math.random() * 40; g.fillStyle = `rgb(${v},${v},${v})`; g.fillRect(x, y, 3.4, 3.4); } _tissu = new T.CanvasTexture(c); _tissu.wrapS = _tissu.wrapT = T.RepeatWrapping; _tissu.repeat.set(7, 7); return _tissu; };
 const V = (c, o = {}) => new T.MeshPhysicalMaterial({color: c, roughness: .7, clearcoat: .04, clearcoatRoughness: .6, ...o});
@@ -90,7 +92,7 @@ function visage(o, ferme) {
 }
 
 export function makePerso(look0) {
-  const choix = clean(look0), S = SKINS[choix.skin] || SKINS[0]; if (S.o) return makeHumain(S); const cr = S.cr, look = choix.skin ? clean({...(cr ? {tenue: 1, acc: 0, barbe: 0} : {}), ...S.l}) : choix, g = new T.Group(), SURC = {haut: cr ? cr[0] : S.ht, bas: cr ? cr[0] : S.bs, cheveux: S.hair, peau: cr?.[0] || S.peau}, col = k => (choix.skin && SURC[k]) || OPT[k].c[look[k]];
+  const choix = clean(look0), S = SKINS[choix.skin] || SKINS[0]; if (S.o || S.crea) return makeHumain(S); const cr = S.cr, look = choix.skin ? clean({...(cr ? {tenue: 1, acc: 0, barbe: 0} : {}), ...S.l}) : choix, g = new T.Group(), SURC = {haut: cr ? cr[0] : S.ht, bas: cr ? cr[0] : S.bs, cheveux: S.hair, peau: cr?.[0] || S.peau}, col = k => (choix.skin && SURC[k]) || OPT[k].c[look[k]];
   const visu = {yeux: look.yeux, iris: S.iris || col('iris'), bouche: look.bouche, sourcil: S.brow || col('cheveux'), creature: !!cr, ...(choix.skin ? S.v : {})};
   const sk = V(col('peau'), {roughness: .7, clearcoat: 0, ...(S.metal ? {metalness: .6, roughness: .35} : {})}), ht = V(col('haut')), bs = V(col('bas')), noir = V('#15161c'), blanc = V('#ffffff');
   const body = new T.Group(); g.add(body);

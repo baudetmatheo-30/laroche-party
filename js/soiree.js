@@ -338,7 +338,476 @@ Sapin|Palmier
 Astronaute|Pilote
 Ascenseur|Escalator
 Karaoké|Chorale
-Raclette|Fondue`.split("\n").map(l => l.split("|"));
+Raclette|Fondue
+Beurre|Margarine
+Pizza|Quiche
+Burger|Kebab
+Tacos|Burrito
+Frites|Chips
+Couscous|Tajine
+Lasagnes|Gratin
+Soupe|Velouté
+Omelette|Œuf au plat
+Jambon|Saucisson
+Camembert|Brie
+Comté|Gruyère
+Yaourt|Fromage blanc
+Glace|Sorbet
+Cookie|Brownie
+Macaron|Meringue
+Éclair|Religieuse
+Nutella|Beurre de cacahuète
+Bonbon|Sucette
+Guimauve|Chamallow
+Popcorn|Barbe à papa
+Vin|Champagne
+Vodka|Tequila
+Mojito|Piña colada
+Pastis|Rhum
+Thé|Tisane
+Coca|Pepsi
+Jus d'orange|Limonade
+Sirop|Grenadine
+Fraise|Framboise
+Pomme|Poire
+Citron|Orange
+Melon|Pastèque
+Ananas|Mangue
+Cerise|Raisin
+Pêche|Abricot
+Kiwi|Figue
+Carotte|Navet
+Tomate|Poivron
+Ail|Oignon
+Courgette|Concombre
+Salade|Épinards
+Avocat|Olive
+Riz|Pâtes
+Purée|Compote
+Moutarde|Wasabi
+Sel|Sucre
+Poivre|Piment
+Huître|Moule
+Crevette|Homard
+Saumon|Thon
+Escargot|Limace
+Poulet|Dinde
+Canard|Oie
+Steak|Côtelette
+Merguez|Chipolata
+Choucroute|Cassoulet
+Kinder|Haribo
+Tartine|Sandwich
+Brunch|Goûter
+Pique-nique|Barbecue
+Restaurant|Cantine
+Serveur|Cuisinier
+Boulanger|Pâtissier
+Boucher|Poissonnier
+Chien|Loup
+Chat|Tigre
+Lapin|Lièvre
+Cheval|Âne
+Zèbre|Girafe
+Lion|Panthère
+Ours|Panda
+Singe|Gorille
+Cochon|Sanglier
+Vache|Taureau
+Mouton|Chèvre
+Poule|Canard
+Pigeon|Mouette
+Aigle|Vautour
+Hibou|Chouette
+Perroquet|Toucan
+Pingouin|Phoque
+Baleine|Orque
+Pieuvre|Méduse
+Tortue|Crocodile
+Serpent|Lézard
+Grenouille|Crapaud
+Araignée|Scorpion
+Mouche|Moustique
+Papillon|Libellule
+Fourmi|Cafard
+Coccinelle|Scarabée
+Souris|Rat
+Hamster|Cochon d'Inde
+Écureuil|Hérisson
+Renard|Blaireau
+Cerf|Élan
+Kangourou|Koala
+Chameau|Lama
+Éléphant|Rhinocéros
+Hippopotame|Morse
+Autruche|Paon
+Licorne|Dragon
+Dinosaure|Mammouth
+Crabe|Langouste
+Voiture|Camion
+Moto|Scooter
+Bus|Tramway
+Avion|Hélicoptère
+Bateau|Sous-marin
+Fusée|Soucoupe volante
+Taxi|Uber
+Ambulance|Corbillard
+Tracteur|Tondeuse
+Caravane|Tente
+Autoroute|Périphérique
+Feu rouge|Panneau stop
+Radar|Péage
+Permis de conduire|Carte d'identité
+Valise|Sac à dos
+Passeport|Billet d'avion
+Mer|Lac
+Désert|Savane
+Forêt|Jungle
+Île|Presqu'île
+Cascade|Geyser
+Grotte|Tunnel
+Pont|Barrage
+Château|Manoir
+Cathédrale|Mosquée
+Tour Eiffel|Statue de la Liberté
+Pyramide|Colisée
+New York|Los Angeles
+Espagne|Portugal
+Italie|Grèce
+Belgique|Suisse
+Japon|Chine
+Canada|Alaska
+Maroc|Égypte
+Corse|Bretagne
+Marseille|Nice
+Disneyland|Parc Astérix
+Musée|Bibliothèque
+Zoo|Cirque
+Aquarium|Bocal
+Prison|Couvent
+Hôpital|Pharmacie
+Mairie|Préfecture
+Supermarché|Marché
+Station-service|Garage
+Chaise|Tabouret
+Table|Bureau
+Armoire|Commode
+Oreiller|Coussin
+Couette|Drap
+Tapis|Moquette
+Rideau|Volet
+Porte|Fenêtre
+Clé|Serrure
+Lampe|Bougie
+Miroir|Vitre
+Balai|Aspirateur
+Éponge|Serpillière
+Lave-linge|Lave-vaisselle
+Frigo|Congélateur
+Four|Micro-ondes
+Grille-pain|Gaufrier
+Casserole|Poêle
+Assiette|Bol
+Verre|Tasse
+Couteau|Ciseaux
+Marteau|Tournevis
+Scie|Hache
+Perceuse|Visseuse
+Échelle|Escabeau
+Corde|Ficelle
+Colle|Scotch
+Stylo|Crayon
+Cahier|Carnet
+Livre|Magazine
+Lettre|Carte postale
+Enveloppe|Colis
+Téléphone|Tablette
+Ordinateur|Console de jeu
+Télévision|Cinéma
+Télécommande|Manette
+Écouteurs|Enceinte
+Appareil photo|Caméra
+Batterie|Chargeur
+Wifi|Bluetooth
+Mot de passe|Code PIN
+Savon|Shampoing
+Dentifrice|Brosse à dents
+Parfum|Déodorant
+Peigne|Brosse à cheveux
+Rasoir|Pince à épiler
+Maquillage|Vernis à ongles
+Serviette|Peignoir
+Papier toilette|Mouchoir
+Pansement|Plâtre
+Thermomètre|Stéthoscope
+Doudou|Peluche
+Tétine|Biberon
+Berceau|Poussette
+Poubelle|Compost
+Pantalon|Jogging
+Jupe|Robe
+Chemise|T-shirt
+Costume|Smoking
+Cravate|Nœud papillon
+Chaussette|Collant
+Basket|Talon aiguille
+Tong|Claquette
+Botte|Bottine
+Casquette|Bonnet
+Écharpe|Foulard
+Gants|Moufles
+Ceinture|Bretelles
+Pyjama|Nuisette
+Slip|Caleçon
+String|Culotte
+Soutien-gorge|Maillot de bain
+Bague|Bracelet
+Collier|Boucle d'oreille
+Sac à main|Banane
+Moustache|Barbe
+Perruque|Chapeau
+Frange|Chignon
+Coup de soleil|Bronzage
+Médecin|Infirmier
+Facteur|Livreur
+Plombier|Électricien
+Maçon|Peintre
+Acteur|Humoriste
+Chanteur|Rappeur
+Danseur|Gymnaste
+Journaliste|Influenceur
+Photographe|Mannequin
+Détective|Espion
+Voleur|Pickpocket
+Vigile|Videur
+Barman|DJ
+Agriculteur|Jardinier
+Vétérinaire|Pédiatre
+Psychologue|Voyante
+Banquier|Comptable
+Patron|Stagiaire
+Concierge|Voisin
+Maire|Député
+Reine|Princesse
+Chevalier|Samouraï
+Cow-boy|Indien
+Ninja|Catcheur
+Prêtre|Moine
+Baby-sitter|Nounou
+Père Noël|Saint Nicolas
+Clown|Mime
+Tennis|Badminton
+Basket|Handball
+Golf|Minigolf
+Natation|Plongée
+Ski|Snowboard
+Patinage|Roller
+Escalade|Accrobranche
+Musculation|Crossfit
+Yoga|Pilates
+Course à pied|Randonnée
+Karting|Formule 1
+Pétanque|Bowling
+Ping-pong|Baby-foot
+Fléchettes|Tir à l'arc
+Escrime|Sumo
+Parachute|Saut à l'élastique
+Surf|Planche à voile
+Arbitre|Entraîneur
+Coupe du monde|Jeux olympiques
+Échecs|Dames
+Monopoly|La bonne paye
+Uno|Bataille
+Scrabble|Mots croisés
+Puzzle|Lego
+Cache-cache|Chat perché
+Marelle|Corde à sauter
+Toupie|Yo-yo
+Casino|Loto
+Billard|Flipper
+Mario|Sonic
+Minecraft|Fortnite
+Pokémon|Digimon
+Sims|GTA
+Piano|Accordéon
+Batterie|Tam-tam
+Flûte|Trompette
+Rap|Slam
+Rock|Métal
+Techno|Disco
+Slow|Valse
+Opéra|Comédie musicale
+Johnny Hallyday|Elvis Presley
+Céline Dion|Lara Fabian
+Beyoncé|Rihanna
+Jul|Gims
+Aya Nakamura|Wejdene
+Daft Punk|David Guetta
+Stromae|Orelsan
+Eurovision|Star Academy
+The Voice|Nouvelle Star
+Koh-Lanta|Fort Boyard
+Top Chef|Le Meilleur Pâtissier
+Les Marseillais|Les Anges
+Titanic|Avatar
+Star Wars|Star Trek
+Batman|Spider-Man
+Superman|Iron Man
+James Bond|Mission impossible
+Shrek|Hulk
+Cendrillon|Blanche-Neige
+La Reine des neiges|Vaiana
+Le Roi lion|Bambi
+Simpson|Griffin
+Astérix|Lucky Luke
+Tintin|Spirou
+Bob l'éponge|Les Minions
+Barbie|Polly Pocket
+Dracula|Frankenstein
+Film d'horreur|Thriller
+Dessin animé|Manga
+Friends|How I Met Your Mother
+Stranger Things|Mercredi
+Squid Game|Hunger Games
+Louis de Funès|Bourvil
+Gad Elmaleh|Jamel Debbouze
+Omar Sy|Jean Dujardin
+Brad Pitt|Leonardo DiCaprio
+Mbappé|Zidane
+Messi|Ronaldo
+Napoléon|Louis XIV
+Jeanne d'Arc|Cléopâtre
+Picasso|Van Gogh
+Einstein|Newton
+Pluie|Grêle
+Neige|Verglas
+Orage|Tornade
+Vent|Tempête
+Étoile|Planète
+Arc-en-ciel|Aurore boréale
+Été|Printemps
+Matin|Soir
+Lundi|Dimanche
+Hier|Demain
+Tremblement de terre|Tsunami
+Incendie|Explosion
+Sable|Terre
+Or|Argent
+Diamant|Rubis
+Arbre|Buisson
+Marguerite|Tournesol
+Cactus|Ortie
+Champignon|Truffe
+Herbe|Mousse
+Rivière|Canal
+Noël|Nouvel An
+Pâques|Chandeleur
+Enterrement de vie de garçon|Crémaillère
+Baptême|Communion
+Divorce|Rupture
+Demande en mariage|Saint-Valentin
+Cadeau|Pourboire
+Ballon|Confettis
+Feu d'artifice|Pétard
+Bal|Boum
+Boîte de nuit|Bar
+Festival|Fête foraine
+Grand huit|Grande roue
+Karaoké|Blind test
+Apéro|Digestif
+Gueule de bois|Grippe
+Bisou|Câlin
+Coup de foudre|Crush
+Tinder|Meetic
+Rendez-vous|Entretien d'embauche
+Ex|Meilleur ami
+Belle-mère|Grand-mère
+Cousin|Frère
+Jumeau|Sosie
+Bébé|Adolescent
+Vacances|Week-end
+Grasse matinée|Sieste
+Cauchemar|Rêve
+Insomnie|Somnambulisme
+Ronflement|Rot
+Pet|Éternuement
+Vomi|Diarrhée
+Bouton|Verrue
+Hoquet|Toux
+Larme|Sueur
+Fou rire|Crise de nerfs
+Menottes|Fouet
+Strip-tease|Pole dance
+Massage|Chatouilles
+Jacuzzi|Sauna
+Plage nudiste|Vestiaire
+Suçon|Morsure
+Aventure d'un soir|Plan à trois
+Préservatif|Gant en latex
+Porte-jarretelles|Corset
+Lit à eau|Hamac
+Draguer|Séduire
+Infidèle|Jaloux
+Examen|Devoir
+Punition|Retenue
+Récréation|Cantine
+Brevet|Bac
+Cartable|Trousse
+Mathématiques|Physique
+Géographie|Histoire
+Diplôme|Médaille
+Grève|Manifestation
+Impôts|Amende
+Salaire|Argent de poche
+Carte bancaire|Chèque
+Facture|Ticket de caisse
+Soldes|Vide-grenier
+Télétravail|Réunion
+Retraite|Chômage
+Déménagement|Travaux
+Embouteillage|File d'attente
+Alarme|Sirène
+Secret|Mensonge
+Rumeur|Potin
+Blague|Devinette
+Insulte|Compliment
+Pari|Défi
+Peur|Surprise
+Colère|Jalousie
+Fierté|Orgueil
+Paresse|Fatigue
+Chance|Hasard
+Courage|Folie
+Avocat du diable|Bouc émissaire
+Superstition|Horoscope
+Trésor|Héritage
+Carte au trésor|GPS
+Baguette magique|Sceptre
+Sorcière|Fée
+Zombie|Momie
+Vampire|Chauve-souris
+Sirène|Dauphin
+Extraterrestre|Robot
+Ange|Démon
+Paradis|Enfer
+Géant|Ogre
+Nain|Lutin
+Loup-garou|Yéti
+Potion|Poison
+Épée|Sabre
+Pistolet|Arc
+Bouclier|Armure
+Catapulte|Canon
+Couronne|Diadème
+Trône|Fauteuil
+Statue|Épouvantail
+Boussole|Horloge
+Jumelles|Télescope
+Parachute|Montgolfière
+Cerf-volant|Drone
+Toboggan|Balançoire
+Trampoline|Matelas
+Piscine à balles|Bain moussant`.split("\n").map(l => l.split("|"));
 
 /* 30 secondes : mots et personnages à faire deviner */
 window.MOTS = `Tour Eiffel|Zinédine Zidane|Pyjama|Karaoké|Dinosaure|Chaise musicale|Kangourou|Napoléon|Brosse à dents|Tempête de neige|Céline Dion|Trampoline|Spaghetti|Sorcière|Aspirateur|Harry Potter|Machine à café|Parachute|Astérix|Moustache|Feu d'artifice|Kylian Mbappé|Grasse matinée|Escargot|Sumo|Pingouin|Raclette|Statue de la Liberté|Contrôle technique|Dark Vador|Chasse au trésor|Baby-foot|Licorne|Père Noël|Coup de soleil|Beyoncé|Montagnes russes|Pigeon|Tondeuse|Cléopâtre|Chorale|Tiramisu|Garde du corps|Le Petit Prince|Autoroute|Sèche-cheveux|Yoga|Fantôme|Shakira|Pique-nique|Déménagement|Hérisson|Toboggan|Gérard Depardieu|Marathon|Banane|Détective|Blanche-Neige|Embouteillage|Catapulte|Sac à dos|Bonhomme de neige|Barbecue|Titanic|Moulin à vent|Ninja|Méduse|Examen|Omar Sy|Piano|Coiffeur|Igloo|Shrek|Château de sable|Chewing-gum|Rihanna|Télécommande|Vampire|Réveil|Boulanger|Alien|Marionnette|Koala|Les Alpes|Cascadeur|Danse classique|Batman|Photomaton|Mouton|Parapente|Mona Lisa|Gaufre|Patinoire|James Bond|Trottinette|Coup de foudre|Cactus|Pirate|Distributeur|Jeanne d'Arc|Saxophone|Cauchemar|Hamac|Pikachu|Chef d'orchestre|Râteau|Arc-en-ciel|Mariage|Johnny Hallyday|Pompier|Crocodile|Labyrinthe|Tapis roulant|Mario|Pop-corn|Lune de miel|Stromae|Gladiateur|Ventilateur|Coquillage|Bowling|Tornade|Selfie|Roméo et Juliette|Perruque|Flamant rose|Tracteur|Téléphérique|Frankenstein|Baguette magique|Épouvantail|Léonard de Vinci|Sushi|Sous-marin|Canard|Discothèque|Permis de conduire|Cendrillon|Chaussette|Tortue|Astronaute|Dentiste|Carnaval|Einstein|Limousine|Araignée|Croque-monsieur|Surf|Fée Clochette`.split("|");

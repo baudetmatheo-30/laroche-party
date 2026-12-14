@@ -1,10 +1,10 @@
 /* Le village du Loup-garou : une place, un feu, une maison par joueur, la forêt autour.
    phase 0 = plein jour, 1 = nuit noire ; tout se fond d'un état à l'autre. */
 import * as T from 'three';
-import {U, TAU, PI, graine, al, entre, un, preparer, flore, toile, fumee, M, cyl, box, fbm} from './decor.js?v=8';
-import {photo, matiereSol, poserScan, ciel} from './rendu.js?v=8';
-import {chantier, mats} from './bati.js?v=8';
-import {icoURL} from './icones.js?v=8';
+import {U, TAU, PI, graine, al, entre, un, preparer, flore, toile, fumee, M, cyl, box, fbm} from './decor.js?v=9';
+import {photo, matiereSol, poserScan, ciel} from './rendu.js?v=9';
+import {chantier, mats} from './bati.js?v=9';
+import {icoURL} from './icones.js?v=9';
 
 const R0 = 15.5, mel = (a, b, t) => a + (b - a) * t;
 let V = null;

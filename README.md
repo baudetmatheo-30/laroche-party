@@ -2,13 +2,13 @@
 
 Site de jeux de soirée entre adultes : l'ordinateur (ou la télé) affiche le jeu, les téléphones scannent le QR code et servent de manettes.
 
-Jeux : Le Grand Plateau (six cartes), Le Grand Show, Quiz éclair, Blind test, Cartes de soirée, L'Imposteur, Loup-garou.
+Jeux : Le Grand Plateau (sept cartes), Le Grand Show, Quiz éclair, Blind test, Cartes de soirée, L'Imposteur, Loup-garou.
 
 - `index.html` : l'écran de jeu
 - `manette.html` : le téléphone
 - `js/host.js` : règles des jeux, robots, sons et musique
 - `js/mondes.js` : textes du plateau (événements, épreuves, méchants, Lila)
-- `js/cartes.js`, `js/c_*.js` : décors des six cartes
+- `js/cartes.js`, `js/c_*.js` : décors des sept cartes
 - `js/rendu.js`, `js/decor.js`, `js/bati.js`, `js/pieces.js`, `js/vie.js` : moteur de rendu, terrain, bâtiments, passants
 - `js/studio.js`, `js/foule.js` : plateau télé, logo en relief, écran géant, public
 - `js/village.js` : village du Loup-garou
@@ -19,10 +19,12 @@ Jeux : Le Grand Plateau (six cartes), Le Grand Show, Quiz éclair, Blind test, C
 - `js/questions.js`, `js/plus.js`, `js/plus2.js` : les questions
 - `js/soiree.js`, `js/soiree2.js`, `js/hot.js` : cartes, dilemmes, mots et questions pour adultes
 - `js/blind.js` : liste des morceaux (extraits officiels du catalogue Apple, rien n'est hébergé ici)
-- `img/` : vignettes des six cartes
+- `img/` : vignettes des sept cartes
 - `js/perso.js`, `js/skins.js` : personnages et skins
 - `js/humain.js`, `js/gens.js` : personnages réalistes sculptés (dont ceux des rôles du Loup-garou)
+- `js/oz.js` : personnages de la carte Wicked
 - `js/vedettes.js` : animaux, stars parodiques, animés et persos trash
+- `js/betes.js`, `js/cultes.js` : bêtes, invités parodiques et persos trash
 - `ecran.html`, `js/ecran.js` : rejoindre une partie à distance (code, puis téléphone ou tout sur l'écran)
 - `vue.html`, `js/vue.js` : l'écran à distance, qui rejoue la 3D, les textes et le son
 - `js/miroir.js` : côté hôte, envoie tout aux écrans à distance
@@ -34,7 +36,7 @@ Jeux : Le Grand Plateau (six cartes), Le Grand Show, Quiz éclair, Blind test, C
 
 Musique de fond : morceaux de Kevin MacLeod (incompetech.com), licence Creative Commons BY 3.0, lus depuis Wikimedia Commons.
 
-Les personnalités politiques du plateau sont des parodies : leurs scènes et leurs répliques sont inventées.
+Les personnalités politiques et les célébrités du jeu sont des parodies : leurs scènes et leurs répliques sont inventées.
 
 Crédits des décors : matières, ciels et objets scannés de Poly Haven (CC0), feuillages de EZ-Tree (MIT), three.js (MIT), police Titan One (OFL). Ils sont lus en ligne au moment de jouer.
 

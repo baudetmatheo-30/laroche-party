@@ -100,3 +100,9 @@ export function visageAnime(x, o) {
   let pr = 1.5 + Math.random() * 3; x.anim.push(t => { if (t > pr + .13) pr = t + 2 + Math.random() * 3; const f = t > pr ? B : A; if (m.map !== f) m.map = m.emissiveMap = f; });
   return {H, calotte: (c, e = 1.05) => { const q = new T.SphereGeometry(.205 * e, 36, 22, 0, TAU, 0, PI * .56); x.ha(q, c, 0, .05, -.028, [1, 1.01, 1.03], [-.42, 0, 0]); }, meches: (L, c) => x.ha(tas(L.map(l => meche(...l))), c)};
 }
+/* Une bulle de parole qui n'apparaît que pendant les gestes : le texte change à chaque fois */
+export function bulle(a, L, {y = 2.95, x = .42, c = '#15161c', f = '#ffffff', l = 1.5, quand = null} = {}) {
+  const M = L.map(t => { const k = document.createElement('canvas'); k.width = 512; k.height = 200; const g = k.getContext('2d'); g.fillStyle = f; g.strokeStyle = c; g.lineWidth = 10; g.lineJoin = 'round'; g.beginPath(); g.roundRect(10, 10, 492, 136, 60); g.fill(); g.stroke(); g.beginPath(); g.moveTo(120, 141); g.lineTo(92, 192); g.lineTo(190, 141); g.fill(); g.stroke(); g.fillRect(118, 130, 78, 16); g.fillStyle = c; g.textAlign = 'center'; g.textBaseline = 'middle'; let s = 74; do g.font = `900 ${s -= 3}px "Titan One","Arial Black",sans-serif`; while (g.measureText(t).width > 440 && s > 20); g.fillText(t, 256, 82); const q = new T.CanvasTexture(k); q.colorSpace = T.SRGBColorSpace; return q; });
+  const s = new T.Sprite(new T.SpriteMaterial({map: M[0], transparent: true, depthWrite: false, toneMapped: false})); s.position.set(x, y, .1); s.visible = false; s.renderOrder = 8; a.body.add(s); let i = 0, av = 0;
+  a.anim.push((t, j, m, b, G) => { const on = G.w > .05 && (!quand || quand.includes(G.nom)); if (on && !av) { i = (i + 1) % M.length; s.material.map = M[i]; } av = on; s.visible = !!on; if (on) { const e = l * G.w * (1 + Math.sin(t * 14) * .03); s.scale.set(e, e * .39, 1); } }); return s;
+}

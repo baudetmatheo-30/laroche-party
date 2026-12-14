@@ -2,9 +2,10 @@
    Même interface que perso.js : un groupe avec userData.tete et userData.tick(temps, joie, marche). */
 import * as T from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
-import {GESTES, HABITUDES, chef} from './gestes.js?v=8';
-import {enAplats, encrer} from './fauve.js?v=8';
-import {beteJoueur} from './lila.js?v=8';
+import {GESTES, HABITUDES, chef} from './gestes.js?v=9';
+import {enAplats, encrer} from './fauve.js?v=9';
+import {beteJoueur} from './lila.js?v=9';
+import {creature} from './betes.js?v=9';
 const PI = Math.PI, TAU = PI * 2, {sin, cos, abs, min, max, sqrt, exp} = Math, lis = (a, b, x) => { x = min(1, max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); }, mel = (a, b, t) => a + (b - a) * t;
 let gr = 1; const al = () => { gr = (gr * 16807) % 2147483647; return (gr - 1) / 2147483646; }, semer = n => { gr = (n * 7919 + 13) % 2147483646 + 1; }, entre = (a, b) => a + (b - a) * al();
 const toile = (w, h, f) => { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d'), w, h); return c; };
@@ -136,9 +137,9 @@ const zoneB = (k, v) => { const p = {x: abs(v.x) * .17, y: v.y * .25}, mou = v.z
 /* Corps de référence : sol = 0, hanches 1.28, épaules 2.02, tête centrée à 2.42, sommet 2.68 */
 export const HA = 1.26, EP = 1.99, TE = 2.355;
 export function makeHumain(S) {
-  if (S.groupe) return bande(S); if (S.bete) return beteJoueur();
+  if (S.groupe) return bande(S); if (S.bete) return beteJoueur(); if (S.crea) return creature(S);
   const o = {peau: '#e8b592', cheveux: '#3a2417', iris: '#5a7a4a', masc: .5, ...S.o}, g = new T.Group(), body = new T.Group(), tronc = new T.Group(), head = new T.Group(), anim = []; g.add(body); body.add(tronc); semer((S.n || 'x').length * 37 + (S.n || 'x').charCodeAt(2));
-  const c = {large: 1, ventre: 0, poitrine: 0, taille: 1, ...S.corps}, lg = c.large, me = (geo, m, x = 0, y = 0, z = 0, s = 1, r = null) => { const q = new T.Mesh(geo, m); q.position.set(x, y, z); Array.isArray(s) ? q.scale.set(...s) : q.scale.setScalar(s); if (r) q.rotation.set(...r); q.castShadow = true; return q; };
+  const c = {large: 1, ventre: 0, poitrine: 0, taille: 1, ...S.corps}, lg = c.large, me = (geo, m, x = 0, y = 0, z = 0, s = 1, r = null) => { const q = new T.Mesh(geo, typeof m === 'string' ? matiere(m, 'brut') : m); q.position.set(x, y, z); Array.isArray(s) ? q.scale.set(...s) : q.scale.setScalar(s); if (r) q.rotation.set(...r); q.castShadow = true; return q; };
   const add = (...a) => { const q = me(...a); tronc.add(q); return q; }, ha = (...a) => { const q = me(...a); head.add(q); return q; }, au = (p, ...a) => { const q = me(...a); p.add(q); return q; };
   const pn = relief('peau').clone(); pn.repeat.set(5, 5); pn.needsUpdate = true; const peau = new T.MeshPhysicalMaterial({map: teint(o), roughness: o.luisant ? .34 : .56, normalMap: pn, normalScale: new T.Vector2(.22, .22), sheen: .35, sheenRoughness: .6, sheenColor: new T.Color('#ff9a80'), clearcoat: o.luisant ? .3 : 0, clearcoatRoughness: .4}), sk = new T.MeshPhysicalMaterial({color: o.peau, roughness: .58, normalMap: pn, normalScale: new T.Vector2(.3, .3), sheen: .3, sheenColor: new T.Color('#ff9a80')}), sale = o.crasse ? new T.Color(o.peau).lerp(new T.Color('#5a4a24'), .28) : null; if (sale) sk.color.copy(sale);
   const [hm, hk = 'lin'] = [].concat(S.haut || '#7a8a9a'), [bm, bk = 'jean'] = [].concat(S.bas || '#2c3a52'), [cm, ck = 'cuir'] = [].concat(S.pied || '#2a1c14'), H = matiere(hm, hk), B = matiere(bm, bk), C = matiere(cm, ck), semelle = matiere('#1c1712', 'brut'), or = matiere('#d9a93a', 'metal'), acier = matiere('#b9c2cb', 'metal');
@@ -206,7 +207,7 @@ function bande(S) {
   return g;
 }
 /* Tout ce qui ne bouge pas seul est soudé : dix fois moins d'objets à dessiner */
-function souder(g) {
+export function souder(g) {
   const M = []; g.traverse(o => { if (o.isMesh) M.push(o); }); const photo = o => [...o.position.toArray(), ...o.quaternion.toArray(), ...o.scale.toArray(), +o.visible, o.material.opacity, o.material.emissiveIntensity || 0, o.geometry.attributes.position.version].map(x => +x.toFixed(5)).join(), vu = new Map(), bouge = new Set();
   for (const [t, j, m] of [[0, 0, 0], [.31, 0, 0], [.83, 1, 0], [1.37, 0, 1], [2.9, 0, 0], [4.45, 0, 1]]) { g.userData.tick(t, j, m); M.forEach(o => { const p = photo(o); if (vu.has(o) && vu.get(o) !== p) bouge.add(o); vu.set(o, p); }); }
   const L = new Map(); M.forEach(o => { if (bouge.has(o) || o.children.length || o.material.transparent || !o.visible) return; let a = o.parent; const k = [a.uuid, o.material.userData.k || o.material.uuid, o.castShadow, Object.keys(o.geometry.attributes).filter(x => x !== 'uv1').sort()].join('|'); (L.get(k) || L.set(k, []).get(k)).push(o); });

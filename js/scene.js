@@ -4,16 +4,16 @@ import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
 import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
-import {preparerEnv, env, pret, Finition} from './rendu.js?v=8';
-import {creerStudio, logo3D} from './studio.js?v=8';
-import {peupler} from './foule.js?v=8';
+import {preparerEnv, env, pret, Finition} from './rendu.js?v=9';
+import {creerStudio, logo3D} from './studio.js?v=9';
+import {peupler} from './foule.js?v=9';
 import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
 import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
-import {makePerso, dispose, SKINS} from './perso.js?v=8';
-import {creerCarte, activer} from './cartes.js?v=8';
-import {modele, piece} from './objets.js?v=8';
-import {icoURL} from './icones.js?v=8';
-import {village} from './village.js?v=8';
+import {makePerso, dispose, SKINS} from './perso.js?v=9';
+import {creerCarte, activer} from './cartes.js?v=9';
+import {modele, piece} from './objets.js?v=9';
+import {icoURL} from './icones.js?v=9';
+import {village} from './village.js?v=9';
 
 const FONT = '"Titan One","Arial Black",sans-serif';
 let R, S, C, comp, plateau, studio, pions = {}, anims = new Set(), marques = [], bulbs = [], ambiance, clock = new T.Clock(), joie = new Set(), wall, beams = [], foule;
@@ -70,12 +70,12 @@ function boucle() {
   marques.forEach(m => { m.position.y = m.userData.y + Math.sin(t * 4) * .12; });
   if (cam.suivi && pions[cam.suivi]) {
     const p = pions[cam.suivi]; p.g.getWorldPosition(v1);
-    if (mer && p.dir) { const d = p.vd ||= p.dir.clone(); d.lerp(p.dir, 1 - .95 ** (dt * 60)).normalize(); if (cam.chasse) { cam.P.copy(v1).addScaledVector(cam.chasse, 7.4); cam.P.y += 3; cam.L.copy(v1).addScaledVector(cam.chasse, -1.2); cam.L.y += innerWidth > innerHeight ? .5 : -.3; } else if (cam.face) { cam.P.copy(v1).addScaledVector(d, 3.5); cam.P.x -= d.z * 1.5; cam.P.z += d.x * 1.5; cam.P.y += 1.55; cam.L.copy(v1); cam.L.y += 1; } else { cam.P.copy(v1).addScaledVector(d, -6.2); cam.P.y += 3.5; cam.L.copy(v1).addScaledVector(d, 3.4); cam.L.y += .9; } cam.P.y = Math.max(cam.P.y, mer.hauteur(cam.P.x, cam.P.z) + 2.5); if (mer.mur) eviter(v1); }
+    if (mer && p.dir) { const d = p.vd ||= p.dir.clone(); d.lerp(p.dir, 1 - .95 ** (dt * 60)).normalize(); if (cam.chasse) { cam.P.copy(v1).addScaledVector(cam.chasse, 7.4); cam.P.y += 3; cam.L.copy(v1).addScaledVector(cam.chasse, -1.2); cam.L.y += innerWidth > innerHeight ? .5 : -.3; } else if (cam.face) { cam.P.copy(v1).addScaledVector(d, 3.5); cam.P.x -= d.z * 1.5; cam.P.z += d.x * 1.5; cam.P.y += 1.55; cam.L.copy(v1); cam.L.y += 1; } else if (chef?.userData.oeil) { /* face au boss : on recule assez pour le voir en entier */ cam.P.copy(chef.userData.oeil); cam.L.copy(chef.userData.b); cam.L.y += chef.userData.h * .24; } else { cam.P.copy(v1).addScaledVector(d, -6.2); cam.P.y += 3.5; cam.L.copy(v1).addScaledVector(d, 3.4); cam.L.y += .9; } cam.P.y = Math.max(cam.P.y, mer.hauteur(cam.P.x, cam.P.z) + 2.5); if (mer.mur && !(chef && !cam.face && !cam.chasse)) eviter(v1); }
     else { cam.P.set(v1.x * .82, v1.y + 7.6, v1.z + 9.6); cam.L.copy(v1).add(v2.set(0, .5, -.6)); }
   } else if (cam.orbite) { const a = t * .05 + cam.orbite; cam.P.set(Math.cos(a) * 84, 42, Math.sin(a) * 84); }
   else if (cam.tour) { cam.P.x = Math.sin(t * .16) * cam.tour + (cam.dx || 0); }
   if (cam.coupe || (mer && cam.p.distanceTo(cam.P) > 26)) { cam.coupe = 0; cam.p.copy(cam.P); cam.l.copy(cam.L); }
-  if (cam.film) cam.film(now); else cam.p.lerp(cam.P, 1 - (cam.chasse ? .8 : .94) ** (dt * 60)); if (!cam.film) cam.l.lerp(cam.L, 1 - (cam.chasse ? .8 : .925) ** (dt * 60)); if (!cam.film && innerWidth > innerHeight && Math.abs(C.fov - cam.fov) > .05) { C.fov += (cam.fov - C.fov) * (1 - .92 ** (dt * 60)); C.updateProjectionMatrix(); } C.position.copy(cam.p); if (secousse > .004) { C.position.x += (Math.random() - .5) * secousse; C.position.y += (Math.random() - .5) * secousse; secousse *= .92; } C.lookAt(cam.l); if (mer?.degager && cam.suivi && pions[cam.suivi]) mer.degager(cam.p, pions[cam.suivi].g.getWorldPosition(v1), dt);
+  if (cam.film) cam.film(now); else cam.p.lerp(cam.P, 1 - (cam.chasse ? .8 : .94) ** (dt * 60)); if (!cam.film) cam.l.lerp(cam.L, 1 - (cam.chasse ? .8 : .925) ** (dt * 60)); if (!cam.film && innerWidth > innerHeight && Math.abs(C.fov - cam.fov) > .05) { C.fov += (cam.fov - C.fov) * (1 - .92 ** (dt * 60)); C.updateProjectionMatrix(); } C.position.copy(cam.p); if (secousse > .004) { C.position.x += (Math.random() - .5) * secousse; C.position.y += (Math.random() - .5) * secousse; secousse *= .92; } C.lookAt(cam.l); if (mer?.degager && cam.suivi && pions[cam.suivi]) mer.degager(cam.p, chef?.userData.b || pions[cam.suivi].g.getWorldPosition(v1), dt);
   if (mer) mer.lumieres?.(cam.suivi ? v1 : cam.L); if (mer) mer.ombre(cam.orbite ? v2.set(0, 4, 0) : cam.suivi ? v1 : v2.set(0, 2, 36), cam.orbite ? 64 : cam.suivi ? 24 : 34);
   regler(now);
   R.shadowMap.autoUpdate = false; if (!plateau || (boucle.n = (boucle.n | 0) + 1) % 2) R.shadowMap.needsUpdate = true; const net = DES?.vol && !cam.film ? 3 : .2; if (C.near !== net) { C.near = net; C.updateProjectionMatrix(); } comp.render();
@@ -111,6 +111,8 @@ let happ = null, cri = 'AAAAAAAH !'; export const crier = t => { cri = t; };
 export async function happening(id, key, N, mode, nom) {
   const p = pions[id], c = N[key], a = p.g.position.clone(), d = (p.dir || c.dir).clone(), o = modele(nom, mer.k), gros = {tram: .55, metro: .55, lila: .8, yeti: .8, avalanche: .9, dragon: .9, taxi: .75, lave: .8, 'p:Jean-Mi': .9}[nom] || (nom.startsWith('p:PNJ') ? .68 : nom.startsWith('p:') ? .85 : .95), ec0 = ech(p); S.add(o); o.scale.setScalar(gros); if (nom === 'lila' && mer.lila) mer.lila.visible = false; if (nom === 'lila') o.userData.barrit = 1; if (nom === 'p:Jean-Mi') { if (mer.jeanmi) mer.jeanmi.visible = false; const c = new T.Sprite(new T.SpriteMaterial({map: label(cri, '#fff36b', '#7a1208'), depthTest: false, toneMapped: false, transparent: true})); c.renderOrder = 20; o.add(c); const k0 = o.userData.tick; o.userData.tick = (a, b) => { k0(a, b); const e = 1 + Math.sin(a * 26) * .09; c.scale.set(3.4 * e, 1.7 * e, 1); c.position.set(Math.sin(a * 31) * .09, 3.55, 0); }; }
   const t = () => clock.getElapsedTime(), cote = new T.Vector3(-d.z, 0, d.x), b = c.p.clone(), tete = h => o.rotation.set(0, Math.atan2(h.x, h.z), 0), arc = 2.6 + a.distanceTo(b) * .24; vue(id); happ = id;
+  /* l'entrée de star : les basses font trembler tout le plateau */
+  if (nom.startsWith('p:Sarah')) (async () => { for (let i = 0; i < 9 && o.parent; i++) { secousse = Math.max(secousse, .42); eclats(o.position.clone(), {c: ['#ff2f92', '#d4ff12', '#ffffff'], n: 18, v: 3.2, haut: 1.2}); await new Promise(r => setTimeout(r, 430)); } })();
   try {
     if (mode === 'trou') {
       o.position.copy(a); o.scale.setScalar(.01); await anim(500, q => { o.scale.setScalar(gros * Math.max(.01, q)); o.userData.tick(t(), 0); }); await anim(1300, q => { p.g.position.y = a.y - q * q * 2.4; p.g.rotation.y += .12; p.g.position.x = a.x + Math.sin(q * 26) * .08; }); await anim(250, q => { o.scale.setScalar(gros * Math.max(.01, 1 - q)); });
@@ -154,17 +156,50 @@ export async function happening(id, key, N, mode, nom) {
       const bu = new T.Mesh(new T.SphereGeometry(1.25, 28, 20), new T.MeshPhysicalMaterial({color: '#bff0ff', transparent: true, opacity: .3, roughness: .03, clearcoat: 1, depthWrite: false, emissive: '#6fd6ff', emissiveIntensity: .4})); S.add(bu); o.visible = false; await anim(700, q => { bu.position.copy(a); bu.position.y += .95; bu.scale.setScalar(Math.max(.01, q)); });
       await anim(2600, q => { const e = q * q * (3 - 2 * q); p.g.position.lerpVectors(a, b, e); p.g.position.y += Math.sin(e * PIx) * 4.2 + (q > .95 ? 0 : 1.1 * Math.min(1, q * 6)); p.g.position.addScaledVector(cote, Math.sin(q * 11) * .5); p.g.rotation.z = Math.sin(q * 7) * .5; bu.position.copy(p.g.position); bu.position.y += .95; bu.scale.set(1 + Math.sin(q * 20) * .05, 1 - Math.sin(q * 20) * .05, 1); }); o.visible = true; const f0 = p.g.position.clone(); await anim(420, q => { o.position.copy(f0).addScaledVector(d, 5 * (1 - q)); o.position.y = f0.y + .4; }); eclats(bu.position, {c: ['#bff0ff', '#ffffff'], n: 40, v: 3.4}); jeter(bu); placer(id, key, N); const y = p.g.position.y; await anim(420, q => { p.g.position.y = y + (1 - q * q) * 1.1; p.g.rotation.z = 0; o.scale.setScalar(gros * Math.max(.01, 1 - q)); }); secousse = .2; return;
     }
+    /* De grands bonds, comme sur un trampoline : l'objet rebondit avec lui */
+    if (mode === 'rebond') {
+      o.position.copy(a).addScaledVector(cote, 2.2); tete(cote.clone().negate()); await anim(500, q => { o.scale.setScalar(gros * Math.max(.01, q)); o.userData.tick(t(), 1); }); await anim(380, q => { p.g.scale.set(ec0 * (1 + q * .35), ec0 * (1 - q * .5), ec0 * (1 + q * .35)); }); const n = Math.max(3, Math.min(6, Math.round(a.distanceTo(b) / 2.6))); let der = -1; joie.add(id); tete(b.clone().sub(a).lengthSq() > .1 ? b.clone().sub(a) : d);
+      await anim(560 * n, q => { const w = q * n, k = w % 1, h = Math.sin(k * PIx), v = k < .14 || k > .9 ? .72 : 1.12; if ((w | 0) !== der) { der = w | 0; secousse = .16; eclats(p.g.position.clone(), {c: ['#ffd23d', '#ff5fa2', '#ffffff'], n: 14, v: 2.6, haut: 1.6}); } p.g.position.lerpVectors(a, b, q); p.g.position.y += h * 3.4; p.g.scale.set(ec0 * (2 - v), ec0 * v, ec0 * (2 - v)); p.g.rotation.x = w < n - 1 ? k * PIx * 2 : 0; o.position.lerpVectors(a, b, q).addScaledVector(cote, 2.2); o.position.y = Math.max(o.position.y, mer.hauteur(o.position.x, o.position.z)) + Math.abs(Math.sin((k + .5) * PIx)) * 2; o.userData.tick(t(), 1.6); }); joie.delete(id); placer(id, key, N); await anim(500, q => o.scale.setScalar(gros * Math.max(.01, 1 - q))); return;
+    }
+    /* Sur les fesses, en tournant comme une toupie */
+    if (mode === 'glisse') {
+      const s = a.clone().addScaledVector(d, -7); tete(d); await anim(650, q => { o.position.lerpVectors(s, a, q * .82); o.userData.tick(t(), 1.6); }); secousse = .3; eclats(a, {c: ['#ffffff', '#ffe08a'], n: 26, v: 3, haut: 2}); const y0 = p.g.rotation.y;
+      await anim(1900, q => { const e = 1 - (1 - q) ** 2.2; p.g.position.lerpVectors(a, b, e); p.g.position.y += .22 + Math.abs(Math.sin(q * 34)) * .07 * (1 - q); p.g.rotation.x = -1.25 * Math.min(1, q * 9) * Math.min(1, (1 - q) * 7); p.g.rotation.y = y0 + e * PIx * 8; if (Math.random() < .35) eclats(p.g.position.clone(), {c: ['#ffffff', '#d9c9a0'], n: 5, v: 1.8, haut: 1}); o.userData.tick(t(), .6); }); p.g.rotation.x = 0; placer(id, key, N); await anim(700, q => { p.g.rotation.z = Math.sin(q * 20) * .22 * (1 - q); o.scale.setScalar(gros * Math.max(.01, 1 - q)); }); return;
+    }
+    /* Une grappe de ballons l'emmène très haut, puis l'objet les crève un par un */
+    if (mode === 'ballons') {
+      const gr = new T.Group(), BL = ['#e8452c', '#ffd23d', '#1f7de0', '#1f9d57', '#c0379a', '#ff8a1f', '#6b46d9'].map((c, i) => { const m = new T.Mesh(new T.SphereGeometry(.42, 20, 16), new T.MeshPhysicalMaterial({color: c, roughness: .18, clearcoat: 1})), w = i * 2.4; m.scale.y = 1.2; m.position.set(Math.cos(w) * (i ? .55 : 0), 3.3 + (i % 3) * .4, Math.sin(w) * (i ? .55 : 0)); m.castShadow = true; const f = new T.Mesh(new T.CylinderGeometry(.008, .008, m.position.y - 1.9, 4), new T.MeshBasicMaterial({color: '#ffffff'})); f.position.set(m.position.x * .5, 1.9 + (m.position.y - 1.9) / 2, m.position.z * .5); f.rotation.set(m.position.z * .28, 0, -m.position.x * .28); gr.add(m, f); return m; }); S.add(gr); o.visible = false; gr.position.copy(a); await anim(700, q => { gr.position.copy(a); gr.scale.setScalar(Math.max(.01, q)); });
+      const vol = q => { const e = q * q * (3 - 2 * q); p.g.position.lerpVectors(a, b, e); p.g.position.y += Math.min(1, q * 2.2) * 4.4 + Math.sin(q * 14) * .16; p.g.position.addScaledVector(cote, Math.sin(q * 8) * .5 * (1 - q)); p.g.rotation.z = Math.sin(q * 9) * .14; gr.position.copy(p.g.position); gr.rotation.y = q * 2; }; await anim(2900, vol); o.visible = true; const haut = p.g.position.clone(), s = haut.clone().addScaledVector(cote, 6); s.y += 2.6; tete(cote.clone().negate()); let k = 0; await anim(1100, q => { o.position.copy(s).lerp(haut.clone().setY(haut.y + 2.6), Math.min(1, q * 1.7)); o.userData.tick(t(), 1.6); const n = q < .5 ? 0 : Math.ceil((q - .5) * 2 * BL.length); while (k < n) { const m = BL[k++]; m.visible = false; eclats(m.getWorldPosition(new T.Vector3()), {c: [m.material.color.getHex() ? '#' + m.material.color.getHexString() : '#fff'], n: 12, v: 2.6, haut: 1}); } p.g.position.y = haut.y - n * .07; gr.position.y = p.g.position.y; });
+      jeter(gr); const y1 = p.g.position.y; placer(id, key, N); const y = p.g.position.y; await anim(480, q => { p.g.position.y = y + (y1 - y) * (1 - q * q); p.g.rotation.x = q * PIx * 2; }); p.g.rotation.x = 0; secousse = .4; eclats(b, {c: ['#e9dfc8', '#ffffff'], n: 34, v: 3.6, haut: 2}); await anim(450, q => { const z = Math.sin(q * PIx); p.g.scale.set(ec0 * (1 + z * .4), ec0 * (1 - z * .5), ec0 * (1 + z * .4)); o.scale.setScalar(gros * Math.max(.01, 1 - q)); }); return;
+    }
+    /* Attaché à une fusée qui part n'importe où */
+    if (mode === 'fusee') {
+      o.position.copy(a).addScaledVector(d, -.9); tete(d); const feu = () => eclats(p.g.position.clone().addScaledVector(d, -.8), {c: ['#ffd23d', '#ff6a1f', '#ffffff', '#8a8f96'], n: 9, v: 1.8, haut: .6}); await anim(1000, q => { o.scale.setScalar(gros * Math.max(.01, Math.min(1, q * 2))); secousse = q * .12; p.g.position.x = a.x + Math.sin(q * 70) * .05; if (Math.random() < .4) feu(); o.userData.tick(t(), 1); }); const y0 = p.g.rotation.y;
+      await anim(2300, q => { const e = q * q * (3 - 2 * q), env = Math.sin(q * PIx); p.g.position.lerpVectors(a, b, e); p.g.position.addScaledVector(cote, Math.sin(q * 13) * 2.3 * env); p.g.position.y += env * 5 + Math.sin(q * 22) * .7 * env; p.g.rotation.y = y0 + Math.cos(q * 13) * .9 * env; p.g.rotation.z = Math.sin(q * 11) * 1.2 * env; p.g.rotation.x = env * 1.1; o.position.copy(p.g.position).addScaledVector(d, -.8); o.rotation.y = p.g.rotation.y; o.userData.tick(t(), 1.5); if (Math.random() < .55) feu(); }); p.g.rotation.x = p.g.rotation.z = 0; placer(id, key, N); secousse = .55; eclats(b, {c: ['#ffd23d', '#ff6a1f', '#ffffff', '#ff2fa0'], n: 60, v: 5, haut: 4}); await anim(400, q => o.scale.setScalar(gros * Math.max(.01, 1 - q))); return;
+    }
     /* percute */
     const s = nom === 'lustre' || nom === 'horloge' || nom === 'noixcoco' ? a.clone().add(new T.Vector3(0, 9, 0)) : a.clone().addScaledVector(d, 11).addScaledVector(cote, 2), h = a.clone().sub(s); h.y = 0; if (h.lengthSq() > 1) tete(h); await anim(nom === 'lila' ? 1500 : 950, q => { o.position.lerpVectors(s, a, q * q * (h.lengthSq() > 1 ? .9 : .93)); if (['comte', 'noixcoco', 'hache', 'baguette', 'boulet'].includes(nom)) o.rotation.x = q * 14; o.userData.tick(t(), 1.6); if (nom === 'lila') secousse = .1; }); secousse = .35;
     const tr = b.distanceTo(a) < .3; await anim(1350, q => { p.g.position.lerpVectors(a, b, q); p.g.position.y += Math.sin(q * PIx) * (tr ? 2 : arc); p.g.rotation.x = -q * PIx * 4; p.g.rotation.z = Math.sin(q * 9) * .3; o.userData.tick(t(), 1); }); p.g.rotation.x = p.g.rotation.z = 0; placer(id, key, N); secousse = .2; await anim(650, q => { o.position.addScaledVector(h.lengthSq() > 1 ? h.clone().normalize() : d, .14); o.scale.setScalar(gros * Math.max(.01, 1 - q * q)); });
   } finally { if (cam.chasse) { cam.chasse = null; cam.coupe = 1; } happ = null; p.marche = 0; p.g.rotation.x = p.g.rotation.z = 0; dispose(o); if (mer?.lila) mer.lila.visible = true; if (mer?.jeanmi) mer.jeanmi.visible = true; p.g.scale.setScalar(ec0); p.g.visible = true; }
 }
+/* Le meilleur angle pour voir le boss en entier : on essaie plusieurs places et on garde la plus dégagée */
+function angle(b, a, h, pr) {
+  const n = b.clone().sub(a).setY(0).normalize(), L = (Math.max(9, Math.min(17, h * 2.7)) + pr) * (innerWidth > innerHeight ? 1 : 1.5), M = [], R0 = new T.Raycaster(); mer.g.updateMatrixWorld(); mer.g.traverseVisible(o => { if (o.isMesh && !(o.isInstancedMesh && o.count > 500)) M.push(o); }); let top = null;
+  for (const [g, k, up = .45] of [[.2, 1], [-.2, 1], [0, 1], [.5, 1], [-.5, 1], [.2, .78], [-.2, .78], [.85, .95], [-.85, .95], [1.2, .95], [-1.2, .95], [1.6, .95], [-1.6, .95], [2.2, 1], [-2.2, 1], [3, 1], [0, 1, 1], [.4, 1, 1], [-.4, 1, 1], [.8, 1, 1], [-.8, 1, 1], [0, .6, .7], [.4, .6, .7], [-.4, .6, .7]]) {
+    const c = Math.cos(g), s = Math.sin(g), p = new T.Vector3(-(n.x * c - n.z * s), 0, -(n.x * s + n.z * c)).multiplyScalar(L * k).add(b); p.y = Math.max(a.y, b.y) + h * up + 1.2; p.y = Math.max(p.y, mer.hauteur(p.x, p.z) + 2.2); if (mer.mur?.(p.x, p.z)) continue; let note = -Math.abs(g) * .12 - (1 - k) * .5 - (up - .45) * .2;
+    const lat = n.clone().set(p.z - b.z, 0, b.x - p.x).normalize(); for (const [e, k2, z] of [[0, .3, 1], [0, .85, 1.5], [.3, .55, 1], [-.3, .55, 1], [.15, .7, .7], [-.15, .7, .7]]) { const q = b.clone().addScaledVector(lat, e * h); q.y += h * k2; const d = q.clone().sub(p), l = d.length(), fin = Math.max(1, l - 1.2); R0.near = .05; R0.far = fin; R0.set(p, d.divideScalar(l)); let t = R0.intersectObjects(M, false)[0]; if (!t) { R0.set(p.clone().addScaledVector(d, fin), d.clone().negate()); t = R0.intersectObjects(M, false)[0]; } note += t ? 0 : z / 3.1; } if (!top || note > top.note) top = {note, p}; if (note > 1.92) break;
+  } return top?.p || a.clone().addScaledVector(n, -4).setY(a.y + 4);
+}
 /* Le méchant de la carte se plante devant un joueur ; rappeler avec null pour le renvoyer */
 let chef = null;
+const decorBoss = v => { for (const i in BAR) BAR[i].g.visible = v; const o = mer?.g.getObjectByName('cache-boss'); if (o) o.visible = v; };
 export async function boss(id, nom, s = 1.9) {
-  if (chef) { const c = chef; chef = null; await anim(700, q => { c.position.y -= .12; c.scale.setScalar(Math.max(.01, c.userData.s * (1 - q))); }); dispose(c); } if (!nom || !mer) return;
-  const p = pions[id], d = p.dir.clone().setY(0).normalize(), o = modele(nom, mer.k), b = p.g.position.clone().addScaledVector(d, 7.4); b.y = Math.max(p.g.position.y, mer.hauteur(b.x, b.z)); o.userData.s = s; o.scale.setScalar(s); o.rotation.y = Math.atan2(-d.x, -d.z); S.add(o); chef = o; vue(id); await anim(900, q => { o.position.copy(b); o.position.y += (1 - q) ** 2 * 12; o.userData.tick(clock.getElapsedTime(), 0); }); secousse = .5;
-  const f = () => { if (chef === o) { o.userData.tick(clock.getElapsedTime(), 0); requestAnimationFrame(f); } }; f();
+  if (chef) { const c = chef; chef = null; decorBoss(true); await anim(700, q => { c.position.y -= .12; c.scale.setScalar(Math.max(.01, c.userData.s * (1 - q))); }); dispose(c); const p = pions[id] || Object.values(pions).find(x => x.vers); if (p?.vers) { p.dir = p.vers; p.vers = null; p.vd = null; p.g.rotation.y = Math.atan2(p.dir.x, p.dir.z); } } if (!nom || !mer) return;
+  /* Il se pose sur le chemin, qui est toujours dégagé : jamais dans une maison. Devant s'il y a la place, sinon derrière, et le joueur se retourne. */
+  const p = pions[id], N = mer.N, i = +String(p.n || 'c0').slice(1), a = p.g.position.clone(), loin = 5 + s * .9, libre = (k, large = 1) => { const c = N['c' + k]; if (!c || c.p.distanceTo(a) < loin) return false; for (let q = .2; q <= 1; q += .1) { const x = a.x + (c.p.x - a.x) * q, z = a.z + (c.p.z - a.z) * q; const ex = (c.p.z - a.z) / c.p.distanceTo(a) * 2.4, ez = -(c.p.x - a.x) / c.p.distanceTo(a) * 2.4; if (mer.mur?.(x, z) || (large && mer.mur && (mer.mur(x + ex, z + ez) || mer.mur(x - ex, z - ez))) || mer.hauteur(x, z) > Math.max(a.y, c.p.y) + 1.4) return false; } return true; }, PL = [3, 4, 5, 6, -2, -3, -4, -5, -6, -7].map(x => i + x), k = PL.find(x => libre(x)) ?? PL.find(x => libre(x, 0)) ?? [4, -4].map(x => i + x).find(x => N['c' + x]), b = N['c' + k].p.clone(), d = b.clone().sub(a).setY(0).normalize(), o = modele(nom, mer.k);
+  p.vers ||= p.dir.clone(); p.dir = d.clone(); p.vd = null; p.g.rotation.y = Math.atan2(d.x, d.z); if (nom === 'lila' && mer.lila) mer.lila.visible = false;
+  o.userData.s = s; o.scale.setScalar(s); o.rotation.y = Math.atan2(-d.x, -d.z); o.position.copy(b); o.updateMatrixWorld(true); decorBoss(false); { const q = new T.Box3().setFromObject(o); o.userData.h = Math.max(3.2, Math.min(8, q.max.y - b.y)); o.userData.pr = Math.max(0, Math.abs(d.x) * (q.max.x - q.min.x) / 2 + Math.abs(d.z) * (q.max.z - q.min.z) / 2 - 1.5); o.userData.b = b; o.userData.oeil = angle(b, a, o.userData.h, o.userData.pr); } S.add(o); chef = o; vue(id); cam.coupe = 1; await anim(900, q => { o.position.copy(b); o.position.y += (1 - q) ** 2 * 12; o.userData.tick(clock.getElapsedTime(), 0); }); secousse = .5 + s * .1; eclats(b, {c: ['#e9dfc8', '#ffffff', '#b9a98a'], n: 50, v: 4, haut: 2});
+  const f = () => { if (chef === o) { o.userData.tick(clock.getElapsedTime(), 0); requestAnimationFrame(f); } else if (nom === 'lila' && mer?.lila) mer.lila.visible = true; }; f();
 }
 /* Lila mange des cases : elles disparaissent jusqu'à ce que quelqu'un tombe dans le trou */
 export async function manger(i, N) {
@@ -173,6 +208,14 @@ export async function manger(i, N) {
   await anim(1500, q => { o.position.copy(a).addScaledVector(v, -q * 8); o.position.y = h(o.position); o.userData.tick(clock.getElapsedTime(), 1.2); secousse = .06; }); const y = c.m.position.y; await anim(900, q => { o.rotation.x = Math.sin(q * PIx) * .35; c.m.scale.setScalar(Math.max(.01, 1 - q)); c.m.position.y = y + q * .9; }); c.m.visible = false; c.m.position.y = y; c.m.scale.setScalar(1); secousse = .4;
   await anim(1200, q => { o.position.addScaledVector(v, .09); o.position.y = h(o.position); o.scale.setScalar(s * (1 + q * .12)); o.userData.tick(clock.getElapsedTime(), 1); }); dispose(o); if (mer?.lila) mer.lila.visible = true;
 }
+/* Le boss encaisse un coup : il recule, rougit et perd une vie. « mort » : il s'écroule. */
+export async function frapper(mort = 0) {
+  const o = chef; if (!o) return; const s = o.userData.s, p0 = o.position.clone(), d = new T.Vector3(Math.sin(o.rotation.y), 0, Math.cos(o.rotation.y)); secousse = mort ? .9 : .5; eclats(p0.clone().setY(p0.y + s), {c: ['#ff3b30', '#ffd23d', '#ffffff'], n: mort ? 90 : 45, v: 5, haut: 4});
+  await anim(650, q => { const z = Math.sin(q * PIx); o.position.copy(p0).addScaledVector(d, -z * 1.1); o.position.y = p0.y + z * .5; o.rotation.z = Math.sin(q * 22) * .18 * (1 - q); o.scale.set(s * (1 + z * .12), s * (1 - z * .16), s * (1 + z * .12)); }); o.scale.setScalar(s); o.rotation.z = 0;
+  if (mort) await anim(1100, q => { o.rotation.x = -q * q * 1.5; o.position.y = p0.y + Math.sin(q * PIx) * .6; });
+}
+/* Le boss se moque du joueur et l'envoie balader */
+export async function narguer() { const o = chef; if (!o) return; const s = o.userData.s, y = o.position.y; await anim(1300, q => { const z = Math.abs(Math.sin(q * PIx * 4)); o.position.y = y + z * .5 * s * .4; o.scale.set(s * (1 - z * .06), s * (1 + z * .1), s * (1 - z * .06)); o.rotation.z = Math.sin(q * PIx * 4) * .09; if (z < .1) secousse = .2; }); o.position.y = y; o.scale.setScalar(s); o.rotation.z = 0; }
 export const trous = (L, N) => { for (const k in N) if (N[k].m) N[k].m.visible = !L.includes(N[k].i); };
 let secousse = 0; const PIx = Math.PI;
 /* Le salon : la bande sur la scène, sous le logo et devant l'écran géant */
@@ -207,6 +250,11 @@ export async function marcher(id, chemin, N, pas) {
     await anim(chemin.length > 7 ? 300 : 430, q => { p.g.position.lerpVectors(a, b, q); p.g.rotation.y = r0 + dr * Math.min(1, q * 3); });
   }
   p.marche = 0; p.g.rotation.y = Math.atan2(p.dir.x, p.dir.z);
+}
+/* Plusieurs joueurs bougent en même temps : tous en sautillant, caméra un peu en retrait */
+export async function ensemble(L, N) {
+  const M = L.map(([id, key]) => ({id, key, p: pions[id], c: N[key]})).filter(x => x.p && x.c); if (!M.length) return; vue(M[0].id); await wait(250); M.forEach(x => { x.a = x.p.g.position.clone(); x.p.n = null; x.p.marche = 1.5; });
+  await anim(1700, q => M.forEach((x, i) => { const e = q * q * (3 - 2 * q); x.p.g.position.lerpVectors(x.a, x.c.p, e); x.p.g.position.y += Math.abs(Math.sin(q * PIx * 5 + i * .4)) * .8 * Math.min(1, (1 - q) * 6); })); M.forEach(x => { x.p.marche = 0; placer(x.id, x.key, N); });
 }
 /* Tourbillon : emporte un joueur sur une autre case */
 export async function envoler(id, key, N) { const p = pions[id], a = p.g.position.clone(); vue(id); await anim(1100, q => { p.g.position.y = a.y + q * q * 9; p.g.rotation.y += .35; }); placer(id, key, N); cam.coupe = 1; const b = p.g.position.y; await anim(900, q => { p.g.position.y = b + (1 - q) ** 2 * 8; p.g.rotation.y += (1 - q) * .3; }); p.g.rotation.y = Math.atan2(p.dir.x, p.dir.z); }

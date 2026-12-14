@@ -1,7 +1,8 @@
 /* Les personnages refaits : animaux, animés, stars et dingos. Tous originaux ou parodiques. */
 import * as T from 'three';
-import {PI, capuche, cape, ceinture, tablier, chapeau, veste, col, collier, lunettes, taches, ROBE} from './gens.js?v=8';
-import {deux, crane, robe, oeil, oreilles, feuille, trait, moustaches, souple, fourrure, matPelage, champ, peau, tas, anneau, visageAnime, aplat, meche} from './fauve.js?v=8';
+import {PI, capuche, cape, ceinture, tablier, chapeau, veste, col, collier, lunettes, taches, ROBE} from './gens.js?v=9';
+import {deux, crane, robe, oeil, oreilles, feuille, trait, moustaches, souple, fourrure, matPelage, champ, peau, tas, anneau, visageAnime, aplat, meche} from './fauve.js?v=9';
+import {CORPS, BETES, gestesPigeon} from './betes.js?v=9';
 const {sin, cos, abs, max, min} = Math, V = (x, y, z) => new T.Vector3(x, y, z), S0 = (r, n = 22) => new T.SphereGeometry(r, n, Math.round(n * .7));
 const queue = (a, o) => souple(a, a.tronc, {p: [0, 1.2, -.14], ...o});
 const micro = (a, c = '#1c1d22') => a.tenir(1, (h, au) => { au(a.cyl(.013, .019, .17, 12), c, 0, .02, .05); au(a.sph(.036, 16), a.matiere('#b9c2cb', 'metal'), 0, .13, .05); au(a.tor(.034, .005), a.or, 0, .12, .05, 1, [PI / 2, 0, 0]); });
@@ -144,5 +145,5 @@ const ANIME = [
 function etoile(r, e = .02) { const s = new T.Shape(); for (let i = 0; i < 10; i++) { const a = i / 10 * PI * 2 + PI / 2, q = i % 2 ? r * .46 : r; s[i ? 'lineTo' : 'moveTo'](cos(a) * q, sin(a) * q); } const g = new T.ExtrudeGeometry(s, {depth: e, bevelEnabled: true, bevelSize: r * .08, bevelThickness: e * .4, bevelSegments: 2}); g.center(); return g; }
 const a3 = (P, r) => new T.TubeGeometry(new T.CatmullRomCurve3(P.map(p => V(...p))), 48, r, 8);
 void peau; void champ; void anneau;
-const ranger = (L, g) => L.map(x => ({g, ...x}));
-export const VEDETTES = [...ranger(ANIMAUX, 'animaux'), ...ranger(DINGOS, 'dingos'), ...ranger(STARS, 'stars'), ...ranger(ANIME, 'anime')];
+const ranger = (L, g) => L.map(x => ({g, ...x, ...(CORPS[x.n] ? {crea: CORPS[x.n]} : {}), ...(x.n === 'Le Pigeon de gare' ? {gestes: gestesPigeon} : {})}));
+export const VEDETTES = [...ranger(ANIMAUX, 'animaux'), ...ranger(DINGOS, 'dingos'), ...ranger(STARS, 'stars'), ...ranger(ANIME, 'anime'), ...BETES];

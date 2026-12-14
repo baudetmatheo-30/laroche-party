@@ -11,5 +11,5 @@ export function bruitages(sortie) {
 const MW = 'https://upload.wikimedia.org/wikipedia/commons/', PISTES = {
   bossa: ['Bossa Antigua', 'Posée', MW + '6/60/Bossa_Antigua_%28ISRC_USUAN1700069%29.mp3'], lobby: ['Lobby Time', 'Jazz d\'hôtel', MW + 'e/e9/Lobby_Time_%28ISRC_USUAN1600054%29.mp3'], local: ['Local Forecast - Elevator', 'Ascenseur', MW + '9/9f/Local_Forecast_-_Elevator_%28ISRC_USUAN1300012%29.mp3'],
   lent: ['Local Forecast - Slower', 'Très calme', MW + '0/04/Local_Forecast_-_Slower_%28ISRC_USUAN1300011%29.mp3'], carefree: ['Carefree', 'Joyeuse', MW + 'f/f5/Carefree_%28ISRC_USUAN1400037%29.mp3'], canard: ['Fluffing a Duck', 'Dessin animé', MW + '2/27/Fluffing_a_Duck_%28ISRC_USUAN1100768%29.mp3']
-}, MODES = {salon: 'bossa', jeu: 'lent', show: 'lobby', ile: 'carefree', manoir: 'lent', besancon: 'local', paris: 'bossa', montagne: 'carefree', chine: 'local', nuit: 'lent'};
+}, MODES = {salon: 'bossa', jeu: 'lent', show: 'lobby', ile: 'carefree', manoir: 'lent', besancon: 'local', paris: 'bossa', montagne: 'carefree', chine: 'local', wicked: 'bossa', nuit: 'lent'};
 export {PISTES, MODES};

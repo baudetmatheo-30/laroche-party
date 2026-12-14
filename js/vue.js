@@ -1,6 +1,6 @@
 /* L'écran à distance : il reçoit les ordres de l'écran de jeu et les rejoue ici, avec sa propre 3D et son propre son. */
-import * as A from './scene.js?v=8';
-import {bruitages, PISTES} from './son.js?v=8';
+import * as A from './scene.js?v=9';
+import {bruitages, PISTES} from './son.js?v=9';
 const $ = s => document.querySelector(s), code = location.hash.slice(1).toUpperCase().replace(/[^A-Z]/g, '').slice(0, 4), dehors = m => { if (parent !== window) parent.postMessage({lp: 1, ...m}, location.origin); };
 document.body.classList.add('miroir');
 

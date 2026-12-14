@@ -260,3 +260,12 @@ img.ico{overflow:clip}
 .tel.duo2 header{min-height:50px;padding:6px 12px}.tel.duo2 header img{width:36px;height:36px}.tel.duo2 main{padding:12px;gap:10px}.tel.duo2 h2{font-size:24px}.tel.duo2 .b{min-height:54px;font-size:18px}.tel.duo2 .gros{font-size:32px}
 .miroir #jeux,.miroir.duo .vide{display:none}
 .miroir #haut .b{white-space:nowrap}.miroir.duo #codeb{display:none}@media(max-width:700px){.miroir #haut .b{font-size:14px;padding-inline:11px}}
+/* Qui joue : les noms, tout en haut, pendant chaque épreuve */
+.qui{position:absolute;top:0;left:50%;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;gap:8px;background:#0b2a38ee;color:#fff;border-radius:99px;padding:6px 10px 6px 18px;box-shadow:0 6px 18px #0006;max-width:calc(100vw - 32px);z-index:4;pointer-events:none!important;white-space:nowrap}
+.qui>b{font-size:18px;margin-right:4px;color:var(--or)}.qui span{display:flex;align-items:center;gap:7px;background:var(--c);border-radius:99px;padding:3px 13px 3px 4px;font-weight:900;font-size:18px;min-width:0;overflow:hidden;text-overflow:ellipsis}.qui img{width:34px;height:34px;border-radius:50%;object-fit:cover;background:#fff3;flex:none}
+#scene.plein .qui{top:78px}#scene:has(>.qui):not(.plein):not(.bas){padding-top:58px}
+.qui:has(span:nth-of-type(7)) span{padding:3px 8px 3px 3px;font-size:15px}.qui:has(span:nth-of-type(7)) img{width:26px;height:26px}
+.onde.petit{height:50px}.att{font-weight:900}
+@media(max-width:760px){.qui{overflow:hidden;padding:4px 6px 4px 12px}.qui>b,.qui span{font-size:14px}.qui img{width:26px;height:26px}.qui:has(span:nth-of-type(4)) img{display:none}.qui:has(span:nth-of-type(4)) span{padding:3px 9px}}
+/* la septième carte occupe toute la dernière rangée */
+.mondes button:last-child:nth-child(7){grid-column:1/-1}.mondes button:last-child:nth-child(7) .vig{height:150px}.mondes button:last-child:nth-child(7) .vig img{object-position:50% 8%}

@@ -1,7 +1,7 @@
 /* Lila : une seule bête, partout la même. Moitié phacochère, moitié sanglier, moitié mammouth. Oui, ça fait trois moitiés. */
 import * as T from 'three';
-import {iris, calotte} from './humain.js?v=8';
-import {deux, champ, peau, robe, fourrure, matPelage, crane, oeil, oreilles, trait, meche, tas} from './fauve.js?v=8';
+import {iris, calotte} from './humain.js?v=9';
+import {deux, champ, peau, robe, fourrure, matPelage, crane, oeil, oreilles, trait, meche, tas} from './fauve.js?v=9';
 const PI = Math.PI, {sin, cos, abs, max, min} = Math, V = (x, y, z) => new T.Vector3(x, y, z), S0 = (r, n = 16) => new T.SphereGeometry(r, n, Math.round(n * .7)), lis = (a, b, x) => { x = min(1, max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
 const M = (color, roughness = .7, o = {}) => new T.MeshPhysicalMaterial({color, roughness, ...o});
 /* Les formes coûtent cher à sculpter : on ne le fait qu'une fois */

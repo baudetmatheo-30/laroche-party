@@ -1,8 +1,8 @@
 /* Le téléphone : une manette. Il affiche ce que l'écran de jeu lui demande et renvoie les appuis. */
 import * as T from 'three';
-import {makePerso, dispose, lumieres, OPT, KEYS, SKINS, VITRINE, clean, hasard, portrait} from './perso.js?v=8';
-import {ico} from './icones.js?v=8';
-import {ROLES, CAMPS, AIDE, REGLES} from './roles.js?v=8';
+import {makePerso, dispose, lumieres, OPT, KEYS, SKINS, VITRINE, clean, hasard, portrait} from './perso.js?v=9';
+import {ico} from './icones.js?v=9';
+import {ROLES, CAMPS, AIDE, REGLES} from './roles.js?v=9';
 const $ = s => document.querySelector(s), m = $('#m'), esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ls = {get(k) { try { return JSON.parse(localStorage.getItem('lpm-' + k)); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem('lpm-' + k, JSON.stringify(v)); } catch (e) {} }};
 let code = location.hash.slice(1).toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4), peer, conn, moi = ls.get('moi'), salle = null, dernier = null, edit = false, vu = 0, essai = 0;
@@ -37,7 +37,7 @@ function bandeau(t) { let b = $('#band'); if (!t) return b?.remove(); if (!b) { 
 function recu(d) {
   vu = Date.now(); if (!d) return; if (d.t === 'ping') return send({t: 'pong', h: d.h});
   if (d.t === 'salle') { salle = d; if (!moiOk && !edit) choisirProfil(); }
-  if (d.t === 'ok') { moiOk = true; moi = {id: d.id, nom: d.nom, look: clean(d.look), code}; ls.set('moi', moi); document.body.style.setProperty('--c', d.c); $('#tete').innerHTML = `<img alt="" src="${portrait(moi.look)}"><b>${esc(moi.nom)}</b><button class="b s" id="perso" style="width:auto;font-size:15px;min-height:44px">Mon perso</button>`; $('#perso').onclick = () => editeur(moi, true); boutonAide(); }
+  if (d.t === 'ok') { moiOk = true; moi = {id: d.id, nom: d.nom, look: clean(d.look), code}; ls.set('moi', moi); document.body.style.setProperty('--c', d.c); $('#tete').innerHTML = `<img alt="" src="${portrait(moi.look)}"><b>${esc(moi.nom)}</b><button class="b s" id="perso" style="width:auto;font-size:15px;min-height:44px">Mon skin</button>`; $('#perso').onclick = () => editeur(moi, true); boutonAide(); }
   if (d.t === 'scr') { dernier = d; document.body.classList.toggle('salon', d.k === 'lobby'); if (d.n === -1) edit = false; if (!edit || d.k !== 'wait' && d.k !== 'lobby') { edit = false; jouer(d); } }
 }
 /* ---------- Choix du joueur ---------- */
@@ -49,21 +49,19 @@ function choisirProfil() {
 let v3 = null; const VIG = {};
 function fermer3d() { if (!v3) return; v3.r.setAnimationLoop(null); dispose(v3.p); v3.r.dispose(); v3 = null; }
 function editeur(p, dedans) {
-  const e = {id: p.id, nom: p.nom, look: clean(p.look)}; let tab = 'skin'; ecran(`<canvas id="vue3d" aria-label="Ton personnage"></canvas><input id="nom" maxlength="12" placeholder="Ton prénom" aria-label="Prénom" value="${esc(e.nom)}"><div class="onglets">${KEYS.map(k => `<button data-k="${k}">${OPT[k].nom}</button>`).join('')}</div><div class="choix" id="ch"></div><div class="duo"><button class="b" id="has">Au hasard</button><button class="b r" id="ok">${dedans ? 'Enregistrer' : 'Je joue !'}</button></div>`, 'h');
+  const e = {id: p.id, nom: p.nom, look: clean(p.look)}; ecran(`<canvas id="vue3d" aria-label="Ton personnage"></canvas><input id="nom" maxlength="12" placeholder="Ton prénom" aria-label="Prénom" value="${esc(e.nom)}"><div class="choix" id="ch"></div><div class="duo"><button class="b" id="has">Au hasard</button><button class="b r" id="ok">${dedans ? 'Enregistrer' : 'Je joue !'}</button></div>`, 'h');
   edit = true;
   const cv = $('#vue3d'), r = new T.WebGLRenderer({canvas: cv, antialias: true, alpha: true}), s = new T.Scene(), c = new T.PerspectiveCamera(26, 1, .1, 30); r.toneMapping = T.ACESFilmicToneMapping; r.setPixelRatio(Math.min(devicePixelRatio, 2)); r.setSize(cv.clientWidth, cv.clientHeight, false); c.aspect = cv.clientWidth / cv.clientHeight; c.updateProjectionMatrix(); c.position.set(0, 1.85, 7.2); c.lookAt(0, 1.3, 0); lumieres(s);
   v3 = {r, p: null}; let rot = .3, glisse = null; const ck = new T.Clock();
   const maj = () => { if (v3.p) dispose(v3.p); v3.p = makePerso(e.look); s.add(v3.p); };
   cv.onpointerdown = ev => { glisse = ev.clientX; cv.setPointerCapture(ev.pointerId); }; cv.onpointermove = ev => { if (glisse != null) { rot += (ev.clientX - glisse) * .012; glisse = ev.clientX; } }; cv.onpointerup = () => { glisse = null; };
   r.setAnimationLoop(() => { if (!v3?.p) return; v3.p.rotation.y = rot; v3.p.userData.tick(ck.getElapsedTime()); r.render(s, c); });
-  const paint = () => { m.querySelectorAll('.onglets button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === tab)); const o = OPT[tab]; if (tab === 'skin') return panneau(); $('#ch').innerHTML = (o.c || o.v).map((x, i) => `<button class="${o.c ? 'p' : 'v'}" data-v="${i}" aria-pressed="${e.look[tab] === i}" ${o.c ? `style="background:${x}" aria-label="${o.nom} ${i + 1}"` : ''}>${o.c ? '' : x}</button>`).join(''); };
-  let file = 0; const panneau = () => {
+  let file = 0; const paint = () => {
     if ($('#ch .skins')) { m.querySelectorAll('.skins button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.v === e.look.skin)); return; }
     $('#ch').innerHTML = `<div class="skins">${VITRINE.map(i => [SKINS[i], i]).map(([x, i]) => `<button data-v="${i}" aria-label="${esc(x.n)}" aria-pressed="${e.look.skin === i}"></button>`).join('')}</div>`;
-    const moiF = ++file, L = [...m.querySelectorAll('.skins button')], un = () => { const b = L.shift(); if (!b || moiF !== file || !b.isConnected) return; const i = +b.dataset.v; VIG[i] ||= i ? portrait({skin: i}) : null; b.innerHTML = `<img alt="" src="${VIG[i] || portrait({...e.look, skin: 0})}">`; setTimeout(un, 12); }; un();
+    const moiF = ++file, L = [...m.querySelectorAll('.skins button')], un = () => { const b = L.shift(); if (!b || moiF !== file || !b.isConnected) return; const i = +b.dataset.v; VIG[i] ||= portrait({skin: i}); b.innerHTML = `<img alt="" src="${VIG[i]}">`; setTimeout(un, 12); }; un();
   };
-  m.querySelector('.onglets').onclick = ev => { const b = ev.target.closest('[data-k]'); if (b) { tab = b.dataset.k; paint(); } };
-  $('#ch').onclick = ev => { const b = ev.target.closest('[data-v]'); if (b) { e.look[tab] = +b.dataset.v; if (tab !== 'skin') e.look.skin = 0; maj(); paint(); } };
+  $('#ch').onclick = ev => { const b = ev.target.closest('[data-v]'); if (b) { e.look.skin = +b.dataset.v; maj(); paint(); } };
   $('#has').onclick = () => { e.look = hasard(); maj(); paint(); };
   $('#ok').onclick = () => { const nom = $('#nom').value.trim(); if (!nom) { $('#nom').focus(); return; } edit = false; veille(); moi = {id: e.id, nom, look: e.look, code}; send({t: 'hello', ...moi, loin}); if (dernier) jouer(dernier); else ecran('<h2>C\'est parti…</h2>'); };
   maj(); paint();

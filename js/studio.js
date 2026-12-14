@@ -3,7 +3,7 @@ import * as T from 'three';
 import {TTFLoader} from 'three/addons/loaders/TTFLoader.js';
 import {Font} from 'three/addons/loaders/FontLoader.js';
 import {TextGeometry} from 'three/addons/geometries/TextGeometry.js';
-import {peupler} from './foule.js?v=8';
+import {peupler} from './foule.js?v=9';
 const PI = Math.PI, TAU = PI * 2, FONT = '"Titan One","Arial Black",sans-serif', std = (c, o = {}) => new T.MeshStandardMaterial({color: c, roughness: .4, ...o}), lum = (c, i = 1.6) => new T.MeshStandardMaterial({color: c, emissive: c, emissiveIntensity: i});
 const OR = () => new T.MeshPhysicalMaterial({color: '#ffbf33', metalness: 1, roughness: .2, clearcoat: .6});
 
