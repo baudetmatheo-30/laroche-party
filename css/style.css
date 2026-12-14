@@ -18,7 +18,7 @@ p{margin:0}button{font:inherit;color:inherit;cursor:pointer}[hidden]{display:non
 .jo{display:grid;grid-template-columns:58px auto;align-items:center;gap:2px 8px;background:var(--papier);border-radius:18px;padding:5px 16px 5px 6px;border:4px solid transparent;line-height:1.15;position:relative}
 .jo img,.jo .pf{width:58px;height:58px;border-radius:13px;background:var(--c);grid-row:1/3;object-fit:cover}
 .jo.on{border-color:var(--or);transform:translateY(-12px) scale(1.06)}.jo.off{opacity:.55}
-.jo b{font-size:17px}.jo span{font-size:15px;color:var(--doux);display:flex;align-items:center;gap:5px}
+.jo b{font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.jo span{font-size:15px;white-space:nowrap;color:var(--doux);display:flex;align-items:center;gap:5px}
 .jo svg{width:34px;height:34px}.jo i.ok{position:absolute;right:-6px;top:-8px;width:24px;height:24px;border-radius:50%;background:#2fae66;border:3px solid #fff}
 #scene{position:fixed;inset:70px 0 100px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 24px;z-index:2;pointer-events:none}#scene>*{pointer-events:auto}
 .carte{background:var(--papier);border-radius:30px;padding:28px 38px 32px;width:min(980px,100%);text-align:center;box-shadow:0 10px 0 #d8ccb0,0 24px 60px #0008;max-height:100%;overflow:auto}
@@ -35,13 +35,7 @@ p{margin:0}button{font:inherit;color:inherit;cursor:pointer}[hidden]{display:non
 #local{position:fixed;right:16px;top:74px;z-index:5;display:grid;gap:10px;width:min(330px,90vw);max-height:calc(100vh - 190px);overflow:auto}
 #local .bl{background:var(--papier);border-radius:18px;padding:12px 14px;box-shadow:0 8px 24px #0007}#local .bl b{display:block;margin-bottom:8px}#local .bl .rang{justify-content:flex-start;gap:8px}
 /* accueil */
-#accueil{position:fixed;inset:0;z-index:2;pointer-events:none;display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:18px;padding:74px 22px 24px}
-#accueil>*{pointer-events:auto}
 #qr{grid-column:2;background:var(--papier);border-radius:26px;padding:16px;text-align:center;align-self:start;box-shadow:0 8px 0 #d8ccb0}#qr svg{width:100%;height:auto;display:block;border-radius:10px;background:#fff}#qr .nb{font-size:40px;color:var(--brique);letter-spacing:4px}#qr p{font-size:16px;line-height:1.25}#qr small{display:block;font-size:13px;overflow-wrap:anywhere;color:var(--doux)}
-#jeux{grid-column:1/-1;align-self:end;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px}
-#jeux button{border:0;border-radius:20px;background:var(--papier);padding:14px 14px 16px;text-align:left;box-shadow:0 7px 0 #d8ccb0;font-size:14.500px;line-height:1.25;color:var(--doux);display:flex;flex-direction:column;gap:6px}
-#jeux button b{font:400 20px/1.05 "Titan One",sans-serif;color:var(--encre)}#jeux button:first-child{background:var(--or);box-shadow:0 7px 0 var(--ocre);color:var(--encre)}#jeux button:nth-child(2){background:var(--rouge);box-shadow:0 7px 0 var(--brique);color:#fff}#jeux button:nth-child(2) b{color:#fff}
-#jeux button:hover{transform:translateY(-5px)}#jeux button:active{transform:translateY(4px)}#jeux button:disabled{opacity:.55}#jeux button:focus-visible{outline:4px solid #fff}
 dialog{border:0;border-radius:28px;background:var(--papier);color:var(--encre);padding:26px 30px;width:min(660px,calc(100vw - 28px));max-height:92vh;overflow:auto}dialog::backdrop{background:#071a24c9}
 dialog h3{font-size:20px;margin:18px 0 9px}.op{display:flex;flex-wrap:wrap;gap:8px}.op button{border:3px solid #dccfb4;background:#fff;border-radius:13px;padding:8px 15px;min-height:44px;font-size:16px}.op button[aria-pressed=true]{background:var(--encre);border-color:var(--encre);color:#fff}
 .lig{display:grid;grid-template-columns:54px minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:8px 0;border-bottom:2px solid #eee3cb}.lig img{width:54px;height:54px;border-radius:12px;background:var(--c)}
@@ -63,12 +57,40 @@ dialog h3{font-size:20px;margin:18px 0 9px}.op{display:flex;flex-wrap:wrap;gap:8
 .choix{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;background:var(--papier);border-radius:22px;padding:15px;flex:none;min-height:150px;align-content:center}.choix .v{border:3px solid #dccfb4;background:#fff;border-radius:13px;padding:9px 13px;min-height:44px;font-size:16px}.choix .v[aria-pressed=true]{background:var(--encre);color:#fff;border-color:var(--encre)}
 .choix .p{width:48px;height:48px;border-radius:50%;border:4px solid #fff;box-shadow:0 0 0 2px #dccfb4}.choix .p[aria-pressed=true]{box-shadow:0 0 0 5px var(--encre)}
 .tel input{width:100%;font:400 24px "Titan One",sans-serif;text-align:center;border:0;border-radius:18px;padding:14px;color:var(--encre);background:#fff;user-select:text;-webkit-user-select:text}
-@media(max-width:1150px){#jeux{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(max-width:760px),(max-height:560px){#jeux{grid-template-columns:1fr 1fr}#accueil{grid-template-columns:minmax(0,1fr) 150px;padding:68px 12px 12px;overflow:auto}#qr p{display:none}#qr .nb{font-size:26px}.rep{grid-template-columns:1fr}.carte{padding:20px}.jo{grid-template-columns:40px auto;padding-right:8px}.jo img{width:40px;height:40px}#hud{overflow:auto;justify-content:flex-start}}
+@media(max-width:760px),(max-height:560px){#qr p{display:none}#qr .nb{font-size:26px}.rep{grid-template-columns:1fr}.carte{padding:20px}.jo{grid-template-columns:40px auto;padding-right:8px}.jo img{width:40px;height:40px}#hud{overflow:auto;justify-content:flex-start}}
 @media(prefers-reduced-motion:no-preference){.carte,.bandeau{animation:pop .28s cubic-bezier(.2,1.6,.4,1)}@keyframes pop{from{transform:scale(.8);opacity:0}}}
 .tel .duo .b{font-size:19px;padding-inline:8px;overflow-wrap:normal}
 .tel #ok,.tel #has{min-height:58px}.tel main.h>.duo:last-child{position:sticky;bottom:0;margin-top:auto;padding-top:6px}
+@media(max-width:1180px){#hud{gap:7px;padding:0 8px}.jo{grid-template-columns:38px auto;padding:4px 9px 4px 5px;border-width:3px;border-radius:14px;gap:0 6px}.jo img,.jo .pf{width:38px;height:38px;border-radius:9px}.jo b{font-size:14px}.jo span{font-size:12.5px}}
 body.salon #hud{display:none}
-@media(min-width:1151px){#jeux:has([data-j=reprise]){grid-template-columns:repeat(8,minmax(0,1fr))}}
-#jeux button[data-j=reprise]{background:#2f7d4f;box-shadow:0 7px 0 #1f5a37;color:#fff}#jeux button[data-j=reprise] b{color:#fff}
 @media(min-width:900px){body:has(#local .bl) #scene{right:350px;width:auto}body:has(#local .bl) .bandeau{font-size:clamp(26px,3.2vw,46px)}}
+/* accueil v3 */
+#accueil{position:fixed;inset:0;z-index:2;pointer-events:none;display:grid;grid-template:auto 1fr/minmax(0,1fr) 236px;gap:14px;padding:20px 22px 22px}
+#accueil>*{pointer-events:auto}#logo{pointer-events:none;font-size:clamp(44px,6.6vw,96px);line-height:.86;color:#fff;align-self:start;filter:drop-shadow(0 7px 0 #0b2a3866)}#logo span{display:block;-webkit-text-stroke:14px #0b2a38;paint-order:stroke fill}#logo span+span{color:var(--or);margin-left:.7em}
+#qr{grid-column:2;grid-row:1;margin-top:56px;padding:13px}
+#bas{grid-column:1/-1;align-self:end;display:grid;gap:12px}
+#barre{display:flex;gap:10px;align-items:center}#bande{flex:1;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.vide{background:#0b2a38d9;color:#fff;border-radius:14px;padding:9px 16px;font-size:17px}
+.pu{display:flex;align-items:center;gap:9px;border:0;background:var(--papier);border-radius:16px;padding:4px 14px 4px 4px;line-height:1.1;text-align:left;box-shadow:0 4px 0 #0b2a3840}.pu img{width:44px;height:44px;border-radius:12px;background:var(--c)}.pu small{display:block;font-size:13px;color:var(--doux)}
+#jeux{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+#jeux button{position:relative;overflow:hidden;border:0;border-radius:24px;background:var(--k);color:#fff;padding:14px 16px 17px;text-align:left;display:grid;align-content:start;gap:5px;min-height:178px;box-shadow:0 8px 0 color-mix(in srgb,var(--k) 62%,#000);transition:transform .15s}
+#jeux svg{width:66px;height:66px}#jeux b{font:400 clamp(18px,1.75vw,25px)/1.02 "Titan One",sans-serif}#jeux span{font-size:15px;line-height:1.22}
+#jeux button:hover{transform:translateY(-8px)}#jeux button:active{transform:translateY(5px)}#jeux button:focus-visible{outline:5px solid #fff}#jeux .att svg{opacity:.45}
+@media(max-width:1000px){#jeux{grid-template-columns:repeat(3,minmax(0,1fr))}#jeux button{min-height:0;grid-template-columns:44px 1fr;align-items:center}#jeux svg{width:44px;height:44px}#jeux span{grid-column:1/-1}#accueil{overflow:auto}}
+@media(max-width:620px){#jeux{grid-template-columns:1fr 1fr}#accueil{grid-template-columns:minmax(0,1fr) 140px;padding:14px}#qr p{display:none}#qr .nb{font-size:26px}#logo{margin-top:60px}#logo span{-webkit-text-stroke-width:9px}#barre{flex-wrap:wrap}}
+/* réglages */
+dialog.regl[open]{display:grid}dialog.regl{grid-template:minmax(0,1fr) auto/minmax(250px,.8fr) 1.5fr;width:min(1040px,calc(100vw - 28px));padding:0;overflow:hidden;max-height:min(90vh,760px)}
+.regl .ga{grid-row:1/3;background:var(--k);color:#fff;padding:28px 26px;overflow:auto}.regl .ga svg{width:104px;height:104px}.regl .ga h2{font-size:34px;margin:8px 0 8px}.regl ol{padding-left:22px;margin:18px 0 0;font-size:16.500px;display:grid;gap:9px}
+.regl .dr{overflow:auto;padding:12px 28px 22px}.regl .bas{display:flex;gap:14px;padding:14px 28px 22px;border-top:2px solid #eee3cb}.regl .bas .r{flex:1;font-size:25px}
+@media(max-width:760px){dialog.regl[open]{display:block}dialog.regl{overflow:auto}.regl .ga svg,.regl ol{display:none}}
+.cur{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) 42px;align-items:center;gap:14px;margin-top:18px;font-size:19px}.cur input{width:100%;height:34px;accent-color:var(--rouge)}.cur output{text-align:right}
+.per,.coq{display:inline-block;width:17px;height:17px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#f3dfe8 60%,#c9a8bb);box-shadow:0 0 0 1.500px #a37d92}.coq{border-radius:50% 50% 45% 45%/75% 75% 25% 25%;background:repeating-linear-gradient(90deg,#ff9f6b 0 3px,#ffc49e 3px 5px);box-shadow:0 0 0 1.500px #c4602a;margin-left:6px}
+.mult{font-size:54px!important;color:var(--brique)!important}
+.pochette{display:flex;gap:16px;align-items:center;justify-content:center;margin-top:16px;text-align:left}.pochette img{width:104px;height:104px;border-radius:16px;background:#ddd}.pochette b{display:block;font:400 25px/1.1 "Titan One",sans-serif}.pochette span{display:block;font-size:18px;color:var(--doux)}.pochette a{font-size:14px;color:var(--doux)}
+.rep .camp{display:block;opacity:1}.camp .tetes{font-size:17px;margin-top:10px}.camp .tete small{color:#fff}.camp .tete img{width:62px;height:62px}.camp .tete{width:76px}
+/* skins sur le téléphone */
+.skins{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:100%}.skins h3{grid-column:1/-1;font-size:17px;margin:6px 0 0;text-align:left}.skins button{border:3px solid transparent;border-radius:16px;background:#e6f1f3;padding:0;overflow:hidden;aspect-ratio:1;display:grid;place-items:center;font-size:12px}.skins img{width:100%;display:block}.skins button[aria-pressed=true]{border-color:var(--rouge);background:#ffe2d8}
+.tel .lob{background:var(--k);color:#fff;box-shadow:0 6px 0 #0005}
+#mini{position:fixed;left:16px;top:78px;width:190px;height:190px;z-index:2;filter:drop-shadow(0 4px 8px #0006)}@media(max-width:900px){#mini{width:110px;height:110px}}
+/* petits écrans */
+@media(max-width:620px){#accueil{grid-template-columns:minmax(0,1fr) 118px;gap:10px}#accueil #logo{margin-top:64px;font-size:40px}#accueil #qr{margin-top:60px;padding:9px;border-radius:18px}#qr small{display:none}#qr small:empty{display:none}#bplein{display:none}#bande{flex:1 0 100%}#barre .b{flex:1 1 auto}#jeux{gap:14px 10px}#jeux button{grid-template-columns:30px minmax(0,1fr);padding:12px 12px 14px;border-radius:18px;gap:5px 8px}#jeux svg{width:30px;height:30px}#jeux b{font-size:17px}#jeux span{font-size:14px}}
+@media(max-width:1000px){#accueil{align-content:start;grid-template-rows:auto auto}}
