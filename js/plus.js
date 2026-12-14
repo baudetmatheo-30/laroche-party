@@ -92,7 +92,7 @@ table(4, x => `À qui associe-t-on cette découverte ou invention : ${x} ?`, [[1
 table(4, x => `Autour de quelle planète tourne ${x} ?`, [[2, "la Lune=La Terre;Phobos=Mars;Ganymède=Jupiter;Titan=Saturne;Titania=Uranus;Triton=Neptune"], [4, "Déimos=Mars;Callisto=Jupiter;Encelade=Saturne;Miranda=Uranus;Néréide=Neptune"]]);
 
 /* ---- 5 Sport et loisirs ---- */
-table(5, x => `Dans quel sport s'est illustré·e ${x} ?`, [
+table(5, x => `Quel est le sport de ${x} ?`, [
   [0, "Roger Federer=Le tennis;Lionel Messi=Le football;LeBron James=Le basket;Lewis Hamilton=La Formule 1;Antoine Dupont=Le rugby;Léon Marchand=La natation;Tiger Woods=Le golf;Teddy Riner=Le judo"],
   [1, "Tony Parker=Le basket;Nikola Karabatic=Le handball;Martin Fourcade=Le biathlon;Laure Manaudou=La natation;Amélie Mauresmo=Le tennis;Sébastien Loeb=Le rallye;Simone Biles=La gymnastique;Mike Tyson=La boxe;Tony Hawk=Le skateboard"],
   [2, "Renaud Lavillenie=Le saut à la perche;Earvin Ngapeth=Le volley-ball;Kelly Slater=Le surf;Jean-Claude Killy=Le ski alpin;Tony Estanguet=Le canoë;Marie-José Pérec=Le sprint;Surya Bonaly=Le patinage artistique;Tadej Pogačar=Le cyclisme;Valentino Rossi=La moto"],

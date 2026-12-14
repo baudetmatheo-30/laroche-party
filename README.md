@@ -11,10 +11,15 @@ Jeux : Le Grand Plateau (six cartes et un mode aventure), Le Grand Show, Quiz é
 - `js/cartes.js`, `js/ile.js` : décors des six cartes
 - `js/objets.js` : animaux, véhicules et catastrophes
 - `js/scene.js` : caméra, dé et animations
+- `js/icones.js` : icônes des objets et des cases
+- `js/show.js` : grilles, classements et questions du Grand Show
 - `js/questions.js`, `js/plus.js`, `js/plus2.js` : les questions
-- `js/soiree.js`, `js/hot.js` : cartes, dilemmes, mots et questions pour adultes
+- `js/soiree.js`, `js/soiree2.js`, `js/hot.js` : cartes, dilemmes, mots et questions pour adultes
 - `js/blind.js` : liste des morceaux (extraits officiels du catalogue Apple, rien n'est hébergé ici)
+- `img/` : vignettes des six cartes
 - `js/perso.js`, `js/skins.js` : personnages et skins
+
+Musique de fond : morceaux de Kevin MacLeod (incompetech.com), licence Creative Commons BY 3.0, lus depuis Wikimedia Commons.
 
 Les personnalités politiques du plateau sont des parodies : leurs scènes et leurs répliques sont inventées.
 
