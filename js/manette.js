@@ -1,13 +1,22 @@
 /* Le téléphone : une manette. Il affiche ce que l'écran de jeu lui demande et renvoie les appuis. */
 import * as T from 'three';
-import {makePerso, dispose, lumieres, OPT, KEYS, SKINS, VITRINE, clean, hasard, portrait} from './perso.js?v=6';
-import {ico} from './icones.js?v=6';
+import {makePerso, dispose, lumieres, OPT, KEYS, SKINS, VITRINE, clean, hasard, portrait} from './perso.js?v=7';
+import {ico} from './icones.js?v=7';
+import {ROLES, CAMPS, AIDE, REGLES} from './roles.js?v=7';
 const $ = s => document.querySelector(s), m = $('#m'), esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ls = {get(k) { try { return JSON.parse(localStorage.getItem('lpm-' + k)); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem('lpm-' + k, JSON.stringify(v)); } catch (e) {} }};
 let code = location.hash.slice(1).toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4), peer, conn, moi = ls.get('moi'), salle = null, dernier = null, edit = false, vu = 0, essai = 0;
 const send = o => { try { conn?.open && conn.send(o); } catch (e) {} };
 const ecran = (h, c = '') => { if (v3) fermer3d(); m.className = c; m.innerHTML = h; m.scrollTop = 0; };
 
+/* L'aide du Loup-garou : tous les rôles de la partie, consultables à tout moment */
+let rolesJeu = null; const fermerAide = () => $('#aide')?.remove();
+const boutonAide = () => { $('#baide')?.remove(); if (!rolesJeu) return; const b = document.createElement('button'); b.id = 'baide'; b.className = 'b s'; b.textContent = 'Les rôles'; b.onclick = () => aide(rolesJeu); $('#tete').append(b); };
+function aide(L, titre = 'Dans cette partie') {
+  fermerAide(); const d = document.createElement('div'); d.id = 'aide'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', 'Les rôles');
+  d.innerHTML = `<div class="ah"><h2>${titre}</h2><button class="b s r" id="fa">Fermer</button></div><div class="al"><details><summary>Comment on joue</summary><ol>${REGLES.map(x => `<li>${esc(x)}</li>`).join('')}</ol></details>${Object.entries(CAMPS).map(([c, n]) => { const K = L.filter(k => ROLES[k]?.s === c); return K.length ? `<h3>${n}</h3>${K.map(k => `<details style="--k:${ROLES[k].c}"><summary>${ico(k)}<span><b>${esc(ROLES[k].n)}</b><small>${esc(ROLES[k].d)}</small></span></summary><p>${esc(AIDE[k])}</p></details>`).join('')}` : ''; }).join('')}</div>`;
+  document.body.append(d); $('#fa').onclick = fermerAide;
+}
 function demanderCode(msg = '') { ecran(`<h2>Le code affiché sur l'écran</h2>${msg ? `<p>${msg}</p>` : ''}<input id="k" maxlength="4" autocapitalize="characters" autocomplete="off" aria-label="Code du salon" value="${esc(code)}"><button class="b j" id="go">Rejoindre</button>`); $('#go').onclick = () => { code = $('#k').value.toUpperCase().trim(); if (code.length === 4) { history.replaceState(null, '', '#' + code); connecter(); } }; }
 function connecter() {
   clearTimeout(connecter.t); if (!window.Peer) return ecran('<h2>Pas de réseau</h2><p>Vérifie ta connexion, puis recharge la page.</p>');
@@ -27,7 +36,7 @@ function bandeau(t) { let b = $('#band'); if (!t) return b?.remove(); if (!b) { 
 function recu(d) {
   vu = Date.now(); if (!d) return; if (d.t === 'ping') return send({t: 'pong'});
   if (d.t === 'salle') { salle = d; if (!moiOk && !edit) choisirProfil(); }
-  if (d.t === 'ok') { moiOk = true; moi = {id: d.id, nom: d.nom, look: clean(d.look), code}; ls.set('moi', moi); document.body.style.setProperty('--c', d.c); $('#tete').innerHTML = `<img alt="" src="${portrait(moi.look)}"><b>${esc(moi.nom)}</b><button class="b s" id="perso" style="width:auto;font-size:15px;min-height:44px">Mon perso</button>`; $('#perso').onclick = () => editeur(moi, true); }
+  if (d.t === 'ok') { moiOk = true; moi = {id: d.id, nom: d.nom, look: clean(d.look), code}; ls.set('moi', moi); document.body.style.setProperty('--c', d.c); $('#tete').innerHTML = `<img alt="" src="${portrait(moi.look)}"><b>${esc(moi.nom)}</b><button class="b s" id="perso" style="width:auto;font-size:15px;min-height:44px">Mon perso</button>`; $('#perso').onclick = () => editeur(moi, true); boutonAide(); }
   if (d.t === 'scr') { dernier = d; document.body.classList.toggle('salon', d.k === 'lobby'); if (d.n === -1) edit = false; if (!edit || d.k !== 'wait' && d.k !== 'lobby') { edit = false; jouer(d); } }
 }
 /* ---------- Choix du joueur ---------- */
@@ -49,7 +58,7 @@ function editeur(p, dedans) {
   const paint = () => { m.querySelectorAll('.onglets button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === tab)); const o = OPT[tab]; if (tab === 'skin') return panneau(); $('#ch').innerHTML = (o.c || o.v).map((x, i) => `<button class="${o.c ? 'p' : 'v'}" data-v="${i}" aria-pressed="${e.look[tab] === i}" ${o.c ? `style="background:${x}" aria-label="${o.nom} ${i + 1}"` : ''}>${o.c ? '' : x}</button>`).join(''); };
   let file = 0; const panneau = () => {
     if ($('#ch .skins')) { m.querySelectorAll('.skins button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.v === e.look.skin)); return; }
-    let g = ''; $('#ch').innerHTML = `<div class="skins">${VITRINE.map(i => [SKINS[i], i]).map(([x, i]) => `${(i ? x.g : 'Fait maison') !== g ? `<h3>${g = i ? x.g : 'Fait maison'}</h3>` : ''}<button data-v="${i}" aria-label="${esc(x.n)}" aria-pressed="${e.look.skin === i}"></button>`).join('')}</div>`;
+    $('#ch').innerHTML = `<div class="skins">${VITRINE.map(i => [SKINS[i], i]).map(([x, i]) => `<button data-v="${i}" aria-label="${esc(x.n)}" aria-pressed="${e.look.skin === i}"></button>`).join('')}</div>`;
     const moiF = ++file, L = [...m.querySelectorAll('.skins button')], un = () => { const b = L.shift(); if (!b || moiF !== file || !b.isConnected) return; const i = +b.dataset.v; VIG[i] ||= i ? portrait({skin: i}) : null; b.innerHTML = `<img alt="" src="${VIG[i] || portrait({...e.look, skin: 0})}">`; setTimeout(un, 12); }; un();
   };
   m.querySelector('.onglets').onclick = ev => { const b = ev.target.closest('[data-k]'); if (b) { tab = b.dataset.k; paint(); } };
@@ -62,10 +71,11 @@ function editeur(p, dedans) {
 let taps = 0, fin = 0;
 function jouer(d) {
   clearInterval(fin); const rep = v => { navigator.vibrate?.(25); send({t: 'in', n: d.n, v}); }, ch = d.sec ? `<div class="chrono"><i style="animation-duration:${d.sec}s"></i></div>` : '', tt = `${d.t2 ? `<h2>${esc(d.t2)}</h2>` : ''}${d.s ? `<p>${esc(d.s)}</p>` : ''}`;
+  const rs = d.rs || d.role?.rs; if (rs && String(rs) !== String(rolesJeu)) { rolesJeu = rs; boutonAide(); } if (d.k === 'lobby' && rolesJeu) { rolesJeu = null; boutonAide(); } if (d.k !== 'wait' && d.k !== 'lobby') fermerAide();
   if (d.vib) navigator.vibrate?.([60, 50, 60]);
   if (d.k === 'role' || d.role) { const r = d.role || {...d, n: d.n2}, dos = '<div class="dos"><b>?</b><span>Garde appuyé</span></div>', face = `<div class="face" style="--k:${r.c}">${r.po ? `<img class="ico" alt="" src="${r.po}">` : ico(r.i)}<h2>${esc(r.n)}</h2><p>${esc(r.d)}</p>${r.eq ? `<p><b>${esc(r.eq)}</b></p>` : ''}</div>`; ecran(`${d.role ? tt : '<h2>Ton rôle secret</h2>'}<div class="crole ${d.role ? 'pt' : ''}" id="cr">${dos}</div>${d.role ? '' : '<button class="b r" id="lu" disabled>C\'est vu</button>'}`); const e = $('#cr'), on = ev => { ev.preventDefault(); e.innerHTML = face; e.classList.add('vu'); }, off = () => { e.innerHTML = dos; e.classList.remove('vu'); const l = $('#lu'); if (l) l.disabled = false; }; e.onpointerdown = on; e.onpointerup = e.onpointerleave = e.onpointercancel = off; e.oncontextmenu = ev => ev.preventDefault(); if ($('#lu')) $('#lu').onclick = () => { rep(1); ecran('<h2>Garde le secret</h2><p>Attends les autres.</p>'); }; return; }
   if (d.k === 'wait') return ecran(tt);
-  if (d.k === 'lobby') { ecran(`${tt}<button class="b j moi" id="skin"><img alt="" src="${portrait(moi.look)}">Changer de skin</button>${d.b.map(b => `<button class="b lob" style="--k:${b.k}" data-v="${esc(b.i)}">${esc(b.l)}</button>`).join('')}`, d.b.length > 5 ? 'h' : ''); m.querySelectorAll('[data-v]').forEach(b => { b.onclick = () => { rep(b.dataset.v); b.classList.add('pris'); }; }); $('#skin').onclick = () => editeur(moi, true); return; }
+  if (d.k === 'lobby') { ecran(`${tt}<button class="b j moi" id="skin"><img alt="" src="${portrait(moi.look)}">Changer de skin</button>${d.b.map(b => `<button class="b lob" style="--k:${b.k}" data-v="${esc(b.i)}">${esc(b.l)}</button>`).join('')}<button class="b" id="tousr">Les rôles du Loup-garou</button>`, d.b.length > 5 ? 'h' : ''); $('#tousr').onclick = () => aide(Object.keys(ROLES), 'Tous les rôles'); m.querySelectorAll('[data-v]').forEach(b => { b.onclick = () => { rep(b.dataset.v); b.classList.add('pris'); }; }); $('#skin').onclick = () => editeur(moi, true); return; }
   if (d.k === 'big') { ecran(`${tt}<button class="b gros ${d.c || 'r'}" id="g">${d.c === 'j' ? '<b>A</b>' : ''}${esc(d.l)}</button>${ch}`); $('#g').onpointerdown = () => { rep(1); ecran(`<h2>${esc(d.ap || 'Envoyé !')}</h2>`); }; return; }
   if (d.k === 'tap') { taps = 0; ecran(`${tt}<button class="b gros" id="g">0</button>${ch}`); $('#g').onpointerdown = ev => { ev.preventDefault(); $('#g').textContent = ++taps; navigator.vibrate?.(8); }; fin = setTimeout(() => { rep(taps); ecran(`<h2>${taps} appuis !</h2>`); }, d.sec * 1000); return; }
   if (d.k === 'secret') { ecran(`${tt}<div class="boite"><h2 id="sec">••••</h2></div><button class="b j" id="voir">Garde appuyé pour voir</button><button class="b" id="lu">${esc(d.l || 'C\'est vu')}</button>`); const v = $('#voir'), on = () => { $('#sec').textContent = d.mot; }, off = () => { $('#sec').textContent = '••••'; }; v.onpointerdown = on; v.onpointerup = v.onpointerleave = v.onpointercancel = off; $('#lu').onclick = () => { rep(1); ecran(`<h2>Attends les autres</h2><p>Tu as oublié ? Garde appuyé.</p><div class="boite"><h2 id="sec">••••</h2></div><button class="b j" id="voir">Revoir mon mot</button>`); const w = $('#voir'); w.onpointerdown = on; w.onpointerup = w.onpointerleave = w.onpointercancel = off; }; return; }

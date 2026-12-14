@@ -22,7 +22,11 @@ Jeux : Le Grand Plateau (six cartes), Le Grand Show, Quiz éclair, Blind test, C
 - `img/` : vignettes des six cartes
 - `js/perso.js`, `js/skins.js` : personnages et skins
 - `js/humain.js`, `js/gens.js` : personnages réalistes sculptés (dont ceux des rôles du Loup-garou)
-- `js/roles.js` : les rôles du Loup-garou, leurs textes et leurs couleurs
+- `js/vedettes.js` : animaux, stars parodiques, animés et persos trash
+- `js/lila.js` : Lila, la bête du jeu (plateau et skin)
+- `js/fauve.js` : outils de sculpture (pelage, yeux, tentacules, visages animés)
+- `js/gestes.js` : les petites animations de chacun
+- `js/roles.js` : les rôles du Loup-garou, leurs textes, leurs couleurs et le mode d'emploi lu sur le téléphone
 
 Musique de fond : morceaux de Kevin MacLeod (incompetech.com), licence Creative Commons BY 3.0, lus depuis Wikimedia Commons.
 

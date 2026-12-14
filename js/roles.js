@@ -33,3 +33,36 @@ export const ROLES = {
 };
 export const CAMPS = {v: 'Le village', l: 'Les loups', s: 'En solo'};
 export const LOUPS = ['loup', 'alpha', 'louveteau', 'masque', 'flaireur'], SOLOS = ['clown', 'boucher', 'pyromane', 'parieur'];
+/* Le mode d'emploi détaillé, lu sur le téléphone pendant la partie */
+export const AIDE = {
+  villageois: 'Tu dors toute la nuit. Le jour, tu débats et tu votes. Tu gagnes quand il n\'y a plus ni loup, ni tueur solitaire.',
+  voyante: 'Tu te réveilles chaque nuit et tu vois la carte d\'un joueur. Attention : le loup déguisé t\'apparaît comme un villageois.',
+  sorciere: 'On te montre qui les loups attaquent. Tu peux sauver cette personne, empoisonner quelqu\'un, faire les deux ou rien. Chaque potion ne sert qu\'une fois dans la partie.',
+  chasseur: 'Tu ne te réveilles jamais. Si tu meurs, la nuit ou par le vote, ton téléphone te demande tout de suite sur qui tirer.',
+  cupidon: 'Tu joues la première nuit seulement. Tu peux te choisir toi-même. Si les amoureux sont de camps ennemis et restent les deux derniers, ils gagnent ensemble.',
+  salvateur: 'La personne protégée survit aux loups et au boucher, mais pas au poison ni au feu. Tu peux te protéger. Jamais la même personne deux nuits de suite.',
+  barman: 'Tu joues en premier. La personne choisie ne peut pas utiliser son pouvoir cette nuit ; si c\'est le seul loup, il n\'y a pas d\'attaque. Jamais la même deux nuits de suite.',
+  commere: 'Tu choisis deux joueurs et tu apprends s\'ils sont du même camp, sans savoir lequel. Le loup déguisé et le traître passent pour des villageois.',
+  guetteuse: 'Tu joues en dernier. Tu sauras si la personne a agi sur quelqu\'un d\'autre cette nuit, mais pas ce qu\'elle a fait.',
+  costaud: 'Tu ne fais rien de spécial : la première attaque des loups échoue toute seule. Le village l\'apprend, mais pas ton nom. Le vote, le poison et le boucher te tuent normalement.',
+  mairesse: 'Ta voix compte double à chaque vote. Elle s\'affiche à l\'écran : après le premier vote, tout le monde sait qui tu es.',
+  avocat: 'Quand le village a désigné quelqu\'un, ton téléphone te propose d\'annuler. Ça marche une seule fois, pour toi ou pour un autre, et ton nom reste secret.',
+  braconnier: 'Chaque nuit, tu pièges une porte. Si les loups attaquent là, la victime est sauvée et un loup meurt. Jamais la même porte deux nuits de suite.',
+  detective: 'Une seule enquête : tu choisis trois joueurs et tu apprends combien de loups il y a parmi eux, sans savoir lesquels. Le loup déguisé n\'est pas compté.',
+  jumeau: 'Ta carte t\'indique le nom de ton jumeau. Vous êtes tous les deux du village, vous n\'avez pas d\'autre pouvoir.',
+  revenant: 'Si tu meurs, tu continues de voter avec le village. Tu ne vois pas les rôles des autres, contrairement aux autres fantômes.',
+  sonneur: 'Une seule fois, tu sonnes toute la nuit : ni les loups, ni le boucher, ni le feu ne tuent. Le poison de la sorcière marche quand même.',
+  jeanmi: 'Tu ne te réveilles pas. Si les loups te dévorent, tu meurs, mais ils sont malades et ne chassent pas la nuit d\'après.',
+  lila: 'Chaque nuit, tu bloques une porte : cette personne ne vote pas le lendemain, et tout le monde le sait. Jamais la même deux nuits de suite. Si tu meurs dans la nuit, la porte est libre.',
+  loup: 'La nuit, tu choisis une victime avec les autres loups. Si vous n\'êtes pas d\'accord, la majorité l\'emporte, sinon c\'est le hasard. Vous gagnez quand vous êtes aussi nombreux que les autres.',
+  alpha: 'Tu chasses avec la meute. Une seule fois, tu peux mordre la victime : elle ne meurt pas, perd son rôle et devient loup avec vous.',
+  louveteau: 'Tu chasses avec la meute. Si tu meurs, la meute prend deux victimes à la chasse suivante.',
+  masque: 'Tu chasses avec la meute. La voyante te voit villageois, la commère et le détective aussi.',
+  flaireur: 'Tu chasses avec la meute, puis tu découvres seul le rôle exact d\'un joueur.',
+  traitre: 'Tu ne te réveilles pas avec les loups, et ils ne savent pas qui tu es. Ta carte te donne leurs noms. Tu gagnes si les loups gagnent.',
+  clown: 'Fais-toi accuser ! Si le vote t\'élimine, tu marques 4 points. Si on te tue la nuit, c\'est raté.',
+  boucher: 'Tu tues seul chaque nuit, en plus des loups. Tu gagnes 6 points si tu restes le dernier, ou dans les deux derniers.',
+  pyromane: 'Chaque nuit, tu arroses une maison, ou tu mets le feu à toutes celles déjà arrosées. Tu gagnes 6 points si tu restes le dernier, ou dans les deux derniers.',
+  parieur: 'Tu mises la première nuit seulement. Si le vote élimine cette personne pendant que tu es en vie, tu marques 4 points.'
+};
+export const REGLES = ['La nuit, tout le monde ferme les yeux. Le conteur appelle les rôles un par un : ouvre les yeux quand c\'est le tien, et joue sur ton téléphone.', 'Le matin, on découvre ce qui s\'est passé. Les rôles des morts sont révélés.', 'Le jour, on débat à voix haute, puis chacun vote en secret. En cas d\'égalité, on revote une fois entre les ex æquo.', 'Le village gagne s\'il n\'y a plus ni loup ni tueur solitaire. Les loups gagnent dès qu\'ils sont aussi nombreux que les autres.', 'Pour revoir ta carte, garde appuyé dessus. Ne la montre à personne !'];

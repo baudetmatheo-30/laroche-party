@@ -1,7 +1,8 @@
 /* Personnages en 3D : utilisés sur l'écran de jeu ET dans l'éditeur du téléphone. */
 import * as T from 'three';
-import {SKINS, VITRINE} from './skins.js?v=6';
-import {makeHumain} from './humain.js?v=6';
+import {SKINS, VITRINE} from './skins.js?v=7';
+import {GESTES, chef} from './gestes.js?v=7';
+import {makeHumain} from './humain.js?v=7';
 export {SKINS, VITRINE};
 
 export const OPT = {
@@ -20,8 +21,8 @@ export const OPT = {
 };
 export const KEYS = Object.keys(OPT);
 const size = k => (OPT[k].c || OPT[k].v).length;
-export const clean = l => Object.fromEntries(KEYS.map(k => [k, Math.abs(Math.trunc(+l?.[k] || 0)) % size(k)]));
-export const hasard = () => { const l = Object.fromEntries(KEYS.map(k => [k, Math.floor(Math.random() * size(k))])); if (Math.random() < .3 || SKINS[l.skin].x) l.skin = 0; if (Math.random() < .65) l.barbe = 0; l.cheveux %= 8; return l; };
+export const clean = l => { const r = Object.fromEntries(KEYS.map(k => [k, Math.abs(Math.trunc(+l?.[k] || 0)) % size(k)])); if (SKINS[r.skin]?.vide) r.skin = 0; return r; };
+export const hasard = () => { const l = Object.fromEntries(KEYS.map(k => [k, Math.floor(Math.random() * size(k))])); if (Math.random() < .3 || SKINS[l.skin].x || SKINS[l.skin].vide) l.skin = 0; if (Math.random() < .65) l.barbe = 0; l.cheveux %= 8; return l; };
 
 let _tissu; const tissu = () => { if (_tissu) return _tissu; const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'); g.fillStyle = '#808080'; g.fillRect(0, 0, 128, 128); for (let y = 0; y < 128; y += 4) for (let x = 0; x < 128; x += 4) { const v = 95 + ((x / 4 + y / 4) % 2) * 60 + Math.random() * 40; g.fillStyle = `rgb(${v},${v},${v})`; g.fillRect(x, y, 3.4, 3.4); } _tissu = new T.CanvasTexture(c); _tissu.wrapS = _tissu.wrapT = T.RepeatWrapping; _tissu.repeat.set(7, 7); return _tissu; };
 const V = (c, o = {}) => new T.MeshPhysicalMaterial({color: c, roughness: .7, clearcoat: .04, clearcoatRoughness: .6, ...o});
@@ -157,12 +158,13 @@ export function makePerso(look0) {
   if (a === 9) for (let i = 0; i < 7; i++) { const q = (i / 6 - .5) * 2.4, x = Math.sin(q) * .66, y = Y + .38 + Math.cos(q) * .16, z = Math.cos(q) * .42 + .05; const c = ['#ff5fa2', '#ffffff', '#ffc83d'][i % 3]; for (let j = 0; j < 5; j++) ha(ball(.05, 10), V(c), x + Math.cos(j * 1.257) * .07, y + Math.sin(j * 1.257) * .07, z); ha(ball(.042, 10), V('#ff8a1f'), x, y, z + .05); }
   if (a === 10) { const cm = V(col('cheveux')); for (const s of [-1, 1]) { const o = ha(new T.ConeGeometry(.2, .36, 4), cm, s * .36, Y + .67, .02, [1, 1, .6]); o.rotation.z = s * -.3; const i = ha(new T.ConeGeometry(.12, .23, 4), V('#ff9ab8'), s * .36, Y + .65, .09, [1, 1, .4]); i.rotation.z = s * -.3; } }
   if (a === 11) { const o = ha(new T.TorusGeometry(.36, .045, 12, 40), new T.MeshStandardMaterial({color: '#ffe9a0', emissive: '#ffc83d', emissiveIntensity: 1.6}), 0, Y + .98, 0); o.rotation.x = Math.PI / 2 - .2; }
-  let blink = 2 + Math.random() * 3, ph = Math.random() * 6;
+  const geste = chef(S.robot ? ['robot', 'salut'] : ['salut', 'regarde', 'danse', 'hausse']); let blink = 2 + Math.random() * 3, ph = Math.random() * 6;
   g.userData.tick = (time, joie = 0, marche = 0) => {
     const w = time * 9.5 + ph, bal = Math.sin(w); body.position.y = joie && !assis ? Math.abs(Math.sin(time * 6.5 + ph)) * .3 : marche ? Math.abs(Math.cos(w)) * .05 : 0; body.rotation.x = marche ? .06 : 0; body.rotation.y = marche ? bal * .07 : 0; body.scale.x = body.scale.z = TA;
     body.scale.y = TA + Math.sin(time * 2.2 + ph) * .004; head.rotation.z = Math.sin(time * 1.1 + ph) * .035; head.rotation.y = Math.sin(time * .6 + ph) * .2;
     legs.forEach((l, i) => { const q = i ? 1 : -1; l.rotation.x = marche ? -bal * q * .62 : joie ? -.12 : 0; l.userData.g.rotation.x = marche ? Math.max(0, Math.cos(w) * q) * .95 + .08 : joie ? Math.abs(Math.cos(time * 6.5 + ph)) * .35 : 0; });
     bras.forEach((b, i) => { const q = i ? 1 : -1; b.rotation.z = joie ? q * (2.65 + Math.sin(time * 12 + i) * .22) : q * ((cr ? .34 : .2) + Math.sin(time * 1.7 + ph + i) * .025); b.rotation.x = marche ? bal * q * .6 : 0; });
+    const G = geste(time, joie || marche); if (G.w) { const q = GESTES[G.nom](time, G.u), m = G.w; if (q.tete) { head.rotation.x = q.tete[0] * m; head.rotation.y += q.tete[1] * m; head.rotation.z += q.tete[2] * m; } else head.rotation.x = 0; if (!assis) { body.position.y += (q.y || 0) * m; body.rotation.y += (q.tour || 0) * m; } [q.g, q.d].forEach((P, i) => { if (!P) return; const b = bras[i], z = (i ? 1 : -1) * P[1]; b.rotation.x += (P[0] * .9 - b.rotation.x) * m; b.rotation.z += (z + (P[3] || 0) * .4 - b.rotation.z) * m; }); } else head.rotation.x = 0;
     if (time > blink + .13) blink = time + 2 + Math.random() * 3; const k = time > blink; fm[0].visible = !k; fm[1].visible = k;
   };
   return g;
@@ -177,6 +179,6 @@ export function lumieres(s) {
 }
 let pr = null;
 export function portrait(look) {
-  if (!pr) { const r = new T.WebGLRenderer({antialias: true, alpha: true, preserveDrawingBuffer: true}); r.setSize(220, 220); r.toneMapping = T.ACESFilmicToneMapping; const s = new T.Scene(); lumieres(s); const c = new T.PerspectiveCamera(24, 1, .1, 30); c.position.set(.3, 2.3, 2.85); pr = {r, s, c}; }
+  if (!pr) { const r = new T.WebGLRenderer({antialias: true, alpha: true, preserveDrawingBuffer: true}); r.setSize(340, 340); r.toneMapping = T.ACESFilmicToneMapping; const s = new T.Scene(); lumieres(s); const c = new T.PerspectiveCamera(24, 1, .1, 30); c.position.set(.3, 2.3, 2.85); pr = {r, s, c}; }
   const p = makePerso(look); pr.s.add(p); const h = p.userData.tete, z = p.userData.zoom || 1; p.userData.tick(.4); pr.c.position.set(.3 * z, h + .12 * z, 2.85 * z + (p.userData.humain ? .1 : 0)); pr.c.lookAt(0, h + (p.userData.humain ? .0 : -.03), 0); pr.r.render(pr.s, pr.c); const u = pr.r.domElement.toDataURL('image/png'); dispose(p); return u;
 }

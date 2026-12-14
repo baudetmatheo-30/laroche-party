@@ -1,10 +1,10 @@
 /* Les six cartes, construites à la demande */
-import {U} from './decor.js?v=6';
-import {habiller} from './vie.js?v=6';
-import {ile} from './c_ile.js?v=6';
-import {paris, besancon} from './c_villes.js?v=6';
-import {manoir} from './c_manoir.js?v=6';
-import {montagne, chine} from './c_monde.js?v=6';
+import {U} from './decor.js?v=7';
+import {habiller} from './vie.js?v=7';
+import {ile} from './c_ile.js?v=7';
+import {paris, besancon} from './c_villes.js?v=7';
+import {manoir} from './c_manoir.js?v=7';
+import {montagne, chine} from './c_monde.js?v=7';
 const CONSTR = {ile, paris, besancon, manoir, montagne, chine};
 /* Rangées par carte, construites une seule fois */
 const FAITES = {};

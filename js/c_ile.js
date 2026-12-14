@@ -1,11 +1,11 @@
 /* L'île Laroche : volcan, cascade, jungle, plage, phare */
 import * as T from 'three';
-import {socle, flore, fumee, feu, crete, toile, al, entre, un, graine, ss, mix, fbm, bruit, hs, M, cyl, box, U, PI, TAU, FONT} from './decor.js?v=6';
-import {photo, poserScan, semerScan, image} from './rendu.js?v=6';
-import {chantier, tourEiffel, mats} from './bati.js?v=6';
-import {ligne, panneau, gens, place, enseigne, danseurs, habiller} from './vie.js?v=6';
-import {piece, ecrit, modele, perso} from './objets.js?v=6';
-import {C, BP, BS, ROC, maille, ruban, LAVE, cascade, bateau, coffre} from './pieces.js?v=6';
+import {socle, flore, fumee, feu, crete, toile, al, entre, un, graine, ss, mix, fbm, bruit, hs, M, cyl, box, U, PI, TAU, FONT} from './decor.js?v=7';
+import {photo, poserScan, semerScan, image} from './rendu.js?v=7';
+import {chantier, tourEiffel, mats} from './bati.js?v=7';
+import {ligne, panneau, gens, place, enseigne, danseurs, habiller} from './vie.js?v=7';
+import {piece, ecrit, modele, perso} from './objets.js?v=7';
+import {C, BP, BS, ROC, maille, ruban, LAVE, cascade, bateau, coffre} from './pieces.js?v=7';
 /* ---------- L'ÎLE ---------- */
 export function ile() {
     const VX = -8, VZ = -20, VH = 39, cote = a => 60 + 3 * Math.sin(a * 3 + .4) + 2.2 * Math.sin(a * 7 + 1) + 1.3 * Math.sin(a * 13), riv = (x, z) => { const t = ss(10, 62, z), c = -20 + Math.sin(z * .16) * 2.2 - t * 9; return z < 11 ? Math.hypot(x + 20, z - 11) - 2.2 : Math.abs(x - c) - 2.1 - t * 1.6; };

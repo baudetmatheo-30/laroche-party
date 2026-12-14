@@ -2,9 +2,9 @@
 import * as T from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
-import {MONDES, casesDe, CN, CC} from './mondes.js?v=6';
-import {piece} from './objets.js?v=6';
-import {U, photo, matiereSol, ciel, mer, image, tx, FEUILLES} from './rendu.js?v=6';
+import {MONDES, casesDe, CN, CC} from './mondes.js?v=7';
+import {piece} from './objets.js?v=7';
+import {U, photo, matiereSol, ciel, mer, image, tx, FEUILLES} from './rendu.js?v=7';
 export {U};
 export const PI = Math.PI, TAU = PI * 2, NB = 80, DIM = 144, G = 240, FONT = '"Titan One","Arial Black",sans-serif';
 let gr = 7; export const graine = n => { gr = n; }, al = () => { gr = (gr + 0x6D2B79F5) | 0; let t = Math.imul(gr ^ gr >>> 15, 1 | gr); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }, entre = (a, b) => a + al() * (b - a), un = a => a[Math.floor(al() * a.length)];
@@ -103,7 +103,16 @@ export function socle(k, c) {
   const inst = (geo, m, L, omb = true) => { if (!L.length) return; const o = new T.InstancedMesh(geo, m, L.length), d = new T.Object3D(); L.forEach((p, i) => { d.position.set(p.x, p.y, p.z); d.rotation.set(p.rx || 0, p.r ?? al() * TAU, p.rz || 0); Array.isArray(p.s) ? d.scale.set(...p.s) : d.scale.setScalar(p.s ?? 1); d.updateMatrix(); o.setMatrixAt(i, d.matrix); if (p.c) o.setColorAt(i, new T.Color(...[].concat(p.c))); }); o.castShadow = omb; o.receiveShadow = true; o.frustumCulled = false; g.add(o); return o; };
   const semer = (n, ok, f = () => ({}), e = 25, R = 69) => { const L = []; for (let i = 0; i < n * e && L.length < n; i++) { const x = (al() - .5) * 2 * R, z = (al() - .5) * 2 * R, y = hauteur(x, z); if (y > niv + .25 && ok(x, y, z, dist(x, z), pente(x, z))) L.push({x, y, z, r: al() * TAU, ...f(x, y, z)}); } return L; };
   /* arbres : formes variées, feuilles légèrement teintées */
-  const planter = (L, {f = 'chene', m = fl.mChene, e = fl.eChene, t = ['#ffffff', '#e2edc4', '#fff0c8', '#cfe0b4'], neige = null} = {}) => { const F = fl[f], P = F.map(() => []); L.forEach(p => P[Math.floor(al() * F.length)].push({...p, y: p.y - .05, r: p.r ?? al() * TAU, c: p.c ?? un(t)})); F.forEach((v, i) => { inst(v.bois, e, P[i].map(p => ({...p, c: null}))); inst(v.feuilles, m, P[i]); }); };
+  const arbres = [];
+  const planter = (L, {f = 'chene', m = fl.mChene, e = fl.eChene, t = ['#ffffff', '#e2edc4', '#fff0c8', '#cfe0b4'], neige = null} = {}) => { const F = fl[f], P = F.map(() => []); L.forEach(p => P[Math.floor(al() * F.length)].push({...p, y: p.y - .05, r: p.r ?? al() * TAU, c: p.c ?? un(t)})); F.forEach((v, i) => { const M = [inst(v.bois, e, P[i].map(p => ({...p, c: null}))), inst(v.feuilles, m, P[i])]; P[i].forEach((p, j) => arbres.push({x: p.x, y: p.y, z: p.z, r: p.r, s: typeof p.s === 'number' ? p.s : 1, i: j, M, q: 1, sc: p.s ?? 1, rx: p.rx || 0, rz: p.rz || 0})); }); };
+  /* Les arbres qui se mettent entre la caméra et le joueur s'effacent, puis repoussent */
+  const tmpA = new T.Object3D(), degager = (c, v, dt) => {
+    const dx = v.x - c.x, dz = v.z - c.z, l2 = dx * dx + dz * dz || 1;
+    for (const a of arbres) {
+      const u = Math.max(0, Math.min(1, ((a.x - c.x) * dx + (a.z - c.z) * dz) / l2)), y = c.y + (v.y - c.y) * u - a.y, ex = a.x - c.x - dx * u, ez = a.z - c.z - dz * u, r = 2.7 * a.s + .5, gene = y < 8.5 * a.s && y > -1 && ex * ex + ez * ez < r * r, b = gene ? 0 : 1; if (a.q === b) continue;
+      a.q = b ? Math.min(1, a.q + dt * 1.6) : Math.max(0, a.q - dt * 5); tmpA.position.set(a.x, a.y, a.z); tmpA.rotation.set(a.rx, a.r, a.rz); Array.isArray(a.sc) ? tmpA.scale.set(...a.sc) : tmpA.scale.setScalar(a.sc); tmpA.scale.multiplyScalar(Math.max(.001, a.q)); tmpA.updateMatrix(); for (const o of a.M) if (o) { o.setMatrixAt(a.i, tmpA.matrix); o.instanceMatrix.needsUpdate = true; }
+    }
+  };
   const proche = (x, z, d) => d < 9 || al() < .28;
   const herbe = (n, ok, {t = ['#6f8f3a', '#83a045', '#5d7d33', '#9aa94e'], s = 1} = {}) => inst(fl.gBrin, fl.mBrin, semer(n, (x, y, z, d, p) => p < 1.1 && proche(x, z, d) && ok(x, y, z, d, p), () => ({s: entre(.65, 1.25) * s, c: un(t)}), 16), false);
   const fleurs = (n, ok, t = ['#ff8fb8', '#ffe27a', '#ffffff', '#ff9a6c', '#c3aaff']) => inst(fl.gFleur, fl.mFleur, semer(n, (x, y, z, d, p) => proche(x, z, d) && ok(x, y, z, d, p), () => ({s: entre(.6, 1.1), c: un(t)}), 14), false);
@@ -118,6 +127,6 @@ export function socle(k, c) {
   if (c.pont) { const L = [], Pa = [], mP = c.pont; for (let l = 0; l < long; l += .5) { const p = enL(l), n = enL(l + .3); if (hauteur(p.x, p.z) < p.y - .7) { const a = Math.atan2(n.x - p.x, n.z - p.z), cx = Math.cos(a), sx = Math.sin(a), k = Math.round(l * 2); L.push({x: p.x, y: p.y - .2, z: p.z, r: a, s: [3.5, .34, .56]}); for (const s of [-1, 1]) { Pa.push({x: p.x + cx * s * 1.68, y: p.y + .28, z: p.z - sx * s * 1.68, r: a, s: [.2, .68, .56]}, {x: p.x + cx * s * 1.68, y: p.y + .66, z: p.z - sx * s * 1.68, r: a, s: [.34, .12, .56]}); if (k % 8 === 0) Pa.push({x: p.x + cx * s * 1.68, y: p.y + .42, z: p.z - sx * s * 1.68, r: a, s: [.42, 1.1, .42]}); } if (k % 14 === 0) L.push({x: p.x, y: p.y - 2.4, z: p.z, r: a, s: [2.7, 4.2, .9]}); } } if (L.length) { inst(box(1, 1, 1), mP, L); inst(box(1, 1, 1), mP, Pa); } }
   const so = new T.DirectionalLight(c.lum?.[0] || '#ffe6c2', c.lum?.[1] ?? 3.4); so.castShadow = true; so.shadow.mapSize.set(2048, 2048); so.shadow.bias = -.0004; so.shadow.normalBias = .045; g.add(so, so.target, new T.HemisphereLight(...(c.amb || ['#cfe4ff', '#6d6a55', .35])));
   const lampe = (x, y, z, col = '#ffb05a', f = 30, r = 16) => { const l = new T.PointLight(col, f, r, 1.8); l.position.set(x, y, z); g.add(l); return l; };
-  return {k, g, N, sol: so, hauteur, dist, pente, pres, plan: PTS.map(p => [p.x, p.z]), cases: CASES, pts: PTS, dir: DIR, vue: VUE, enL, long, libre, ht, niv, eau: c.eau, dim: DIM, fog: c.fog, env: c.env || ['kloofendal_48d_partly_cloudy_puresky', .55], img: c.img || {}, rac: RAC, ciel: ci, tics: tick, tick(t) { U.uT.value = t; tick.forEach(f => f(t)); }, ombre(p, r) { so.target.position.copy(p); so.position.copy(p).addScaledVector(SOL, 80); const q = so.shadow.camera; if (q.right !== r) { q.left = q.bottom = -r; q.right = q.top = r; q.near = 5; q.far = 190; q.updateProjectionMatrix(); } },
+  return {k, g, N, degager, sol: so, hauteur, dist, pente, pres, plan: PTS.map(p => [p.x, p.z]), cases: CASES, pts: PTS, dir: DIR, vue: VUE, enL, long, libre, ht, niv, eau: c.eau, dim: DIM, fog: c.fog, env: c.env || ['kloofendal_48d_partly_cloudy_puresky', .55], img: c.img || {}, rac: RAC, ciel: ci, tics: tick, tick(t) { U.uT.value = t; tick.forEach(f => f(t)); }, ombre(p, r) { so.target.position.copy(p); so.position.copy(p).addScaledVector(SOL, 80); const q = so.shadow.camera; if (q.right !== r) { q.left = q.bottom = -r; q.right = q.top = r; q.near = 5; q.far = 190; q.updateProjectionMatrix(); } },
     poser, lieu, inst, semer, planter, herbe, fleurs, buissons, rochers, rocher, palmiers, reserver, vide, lampe, PORTES, fl};
 }

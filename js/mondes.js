@@ -58,16 +58,39 @@ export const PERDU = {
 };
 /* Lila : {x} = la victime ou l'élu */
 export const LILA = {
-  pousse: ['Lila charge {x} sans même le voir', 'Lila éternue : {x} part en arrière', 'Lila danse. {x} était derrière', 'Lila fait demi-tour sans regarder et balaie {x}'],
-  porte: ['Lila a un faible pour {x} : tour gratuit sur son dos', 'Lila attrape {x} avec sa trompe et file', 'Lila prend {x} pour une cacahuète et file au loin'],
-  danse: ['Lila invite {x} à danser. On ne refuse pas', 'Lila met de la musique et fait tourner {x}', 'Slow avec Lila : {x} ne touche plus le sol'],
-  groin: ['Lila attrape {x} avec son groin et file', 'Lila prend {x} pour une truffe et part au galop', 'Lila a un faible pour {x} : tour gratuit sur son dos, boue comprise'],
-  boue: ['Lila sort de sa flaque et charge {x} sans regarder', 'Lila se secoue : {x} reçoit douze kilos de boue', 'GROUIIIK ! Lila a vu un gland derrière {x}'],
+  pousse: ['Lila charge {x} sans même le voir', 'Lila sort de sa flaque et charge {x}. Le sol tremble', 'Lila se secoue : {x} reçoit douze kilos de boue', 'GROUIIIK ! Lila a vu un gland derrière {x}', 'Lila éternue : {x} part en arrière, couvert de morve', 'Lila gratte le sol avec son sabot. {x} aurait dû courir'],
+  porte: ['Lila embroche {x} par le slip et part au galop', 'Lila prend {x} pour une truffe et file', 'Lila a un faible pour {x} : tour gratuit sur son dos, puces comprises'],
+  danse: ['Lila invite {x} à danser. On ne refuse pas', 'Lila met de la musique et fait tourner {x}', 'Slow avec Lila : {x} sent la bave jusqu\'à demain'],
   assoit: ['Lila s\'assoit sur {x}. Ça fait un bruit de ballon', 'Lila cherche un pouf. Elle a trouvé {x}', 'Lila fait une sieste. Sur {x}']
 };
 
 /* Trois barrières suffisent : deux en route, et celle de l'arrivée */
 for (const k in MONDES) Object.keys(MONDES[k].portes).forEach((i, n) => { if (n === 0 || n === 2) delete MONDES[k].portes[i]; });
+/* Les persos du Loup-garou en vadrouille : ils passent sur toutes les cartes, de temps en temps */
+export const INVITES = {
+  mal: [
+    ['Monsieur Hachis cherche de la viande fraîche. Il a regardé {p} un peu trop longtemps', -5, 'poursuite', 'p:Monsieur Hachis'],
+    ['Croc-Majeur a faim. {p} a surtout l\'air à point', -6, 'poursuite', 'p:Croc-Majeur'],
+    ['Le Loup des bois renifle {p}, hésite, et court quand même', -4, 'poursuite', 'p:Loup des bois'],
+    ['P\'tit Croc mord les fesses de {p}. C\'est mignon, mais ça saigne', -2, 'tornade', 'p:P\'tit Croc', 'lent'],
+    ['Mémé Ciguë fait goûter sa soupe à {p}. Il y avait un œil dedans', 0, 'danse', 'p:Mémé Ciguë', 'ivre'],
+    ['Dédé la Tournée offre un dernier verre à {p}. C\'était le huitième dernier', 0, 'danse', 'p:Dédé la Tournée', 'ivre'],
+    ['Flamme Allumette demande du feu à {p}. Puis en rend beaucoup trop', -5, 'catapulte', 'p:Flamme Allumette'],
+    ['Lucky Magouille propose un pari à {p}. Le pari était truqué, le sac est plus léger', 0, 'danse', 'p:Lucky Magouille', 'pique'],
+    ['Roger Chevrotine confond {p} avec un sanglier', -4, 'poursuite', 'p:Roger Chevrotine'],
+    ['Maître Blabla fait un procès à {p}. Huit heures de plaidoirie', 0, 'danse', 'p:Maître Blabla', 'lent'],
+    ['Firmin Double-Jeu indique un raccourci à {p}. C\'était un rallongi', -4, 'tornade', 'p:Firmin Double-Jeu']
+  ],
+  bon: [
+    ['Zigoto le clown met {p} dans son canon. « Tu vas voir, c\'est rigolo »', 6, 'catapulte', 'p:Zigoto le clown'],
+    ['Brice Enclume soulève {p} d\'une main et court. Sans forcer', 6, 'porte', 'p:Brice Enclume'],
+    ['Valentin Coupdefoudre a un faible pour {p} et l\'emporte dans les airs', 5, 'porte', 'p:Valentin Coupdefoudre'],
+    ['Feu Papy Marcel traverse {p}. Ça glace, mais ça fait avancer', 4, 'tornade', 'p:Feu Papy Marcel'],
+    ['Josiane Radio-Trottoir raconte sa vie à {p}. {p} court plus vite que jamais', 4, 'danse', 'p:Josiane Radio-Trottoir', 'turbo'],
+    ['Frère Ding-Dong danse sur ses cloches avec {p} et vide ses poches', 2, 'danse', 'p:Frère Ding-Dong', 'objet'],
+    ['Zaïda a vu l\'avenir de {p}. Il est six cases plus loin', 6, 'tornade', 'p:Zaïda l\'extralucide']
+  ]
+};
 /* Jean-Mi squatte toutes les cartes */
 for (const k in MONDES) {
   MONDES[k].mal.push(['JEAN-MI ! Il hurle, il pue, et il fonce droit sur {p}', -5, 'poursuite', 'p:Jean-Mi'], ['Jean-Mi fait un gros câlin à {p}. L\'odeur restera au moins deux tours', -1, 'tornade', 'p:Jean-Mi', 'lent'], ['Jean-Mi HURLE dans l\'oreille de {p}. Les mouches changent de propriétaire', 0, 'danse', 'p:Jean-Mi', 'ivre']);
