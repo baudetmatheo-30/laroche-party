@@ -23,6 +23,10 @@ Jeux : Le Grand Plateau (six cartes), Le Grand Show, Quiz éclair, Blind test, C
 - `js/perso.js`, `js/skins.js` : personnages et skins
 - `js/humain.js`, `js/gens.js` : personnages réalistes sculptés (dont ceux des rôles du Loup-garou)
 - `js/vedettes.js` : animaux, stars parodiques, animés et persos trash
+- `ecran.html`, `js/ecran.js` : rejoindre une partie à distance (code, puis téléphone ou tout sur l'écran)
+- `vue.html`, `js/vue.js` : l'écran à distance, qui rejoue la 3D, les textes et le son
+- `js/miroir.js` : côté hôte, envoie tout aux écrans à distance
+- `js/son.js` : bruitages et musiques
 - `js/lila.js` : Lila, la bête du jeu (plateau et skin)
 - `js/fauve.js` : outils de sculpture (pelage, yeux, tentacules, visages animés)
 - `js/gestes.js` : les petites animations de chacun

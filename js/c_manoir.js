@@ -1,11 +1,11 @@
 /* Le manoir : un jardin hanté, puis onze pièces dans lesquelles on entre pour de vrai */
 import * as T from 'three';
-import {socle, fumee, feu, toile, al, entre, un, ss, mix, fbm, M, cyl, box, PI, TAU, FONT} from './decor.js?v=7';
-import {photo, poserScan, semerScan} from './rendu.js?v=7';
-import {chantier, mats} from './bati.js?v=7';
-import {panneau} from './vie.js?v=7';
-import {piece, ecrit, modele} from './objets.js?v=7';
-import {C, BP, BS, ROC, maille, coffre, neon} from './pieces.js?v=7';
+import {socle, fumee, feu, toile, al, entre, un, ss, mix, fbm, M, cyl, box, PI, TAU, FONT} from './decor.js?v=8';
+import {photo, poserScan, semerScan} from './rendu.js?v=8';
+import {chantier, mats} from './bati.js?v=8';
+import {panneau} from './vie.js?v=8';
+import {piece, ecrit, modele} from './objets.js?v=8';
+import {C, BP, BS, ROC, maille, coffre, neon} from './pieces.js?v=8';
 
 const HP = 5.4, X0 = -44.6, X1 = 44.6, Z0 = -33.6, Z1 = 33.6;
 /* Hauteur du sol, pièce par pièce, escaliers compris */

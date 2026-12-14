@@ -1,9 +1,9 @@
 /* Le bâtiment : murs en vraie pierre, fenêtres en relief, toits, balcons, vitrines, monuments. Tout est instancié. */
 import * as T from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
-import {piece, ecrit} from './objets.js?v=7';
-import {photo} from './rendu.js?v=7';
-import {PI, TAU, al, entre, un, mix, ss, fbm, M, toile} from './decor.js?v=7';
+import {piece, ecrit} from './objets.js?v=8';
+import {photo} from './rendu.js?v=8';
+import {PI, TAU, al, entre, un, mix, ss, fbm, M, toile} from './decor.js?v=8';
 const V2 = (x, y) => new T.Vector2(x, y), forme = L => new T.Shape(L.map(p => V2(...p))), ext = (s, d = 1, n = 12) => new T.ExtrudeGeometry(s, {depth: d, bevelEnabled: false, curveSegments: n}).translate(0, 0, -d / 2);
 /* Un mur percé d'une arche : largeur 1, hauteur 1. o = ouverture, n = naissance de l'arc */
 const arche = (o = .6, n = .45) => { const r = Math.min(o / 2, .94 - n), L = [[-.5, 0], [-.5, 1], [.5, 1], [.5, 0], [o / 2, 0]]; for (let i = 0; i <= 20; i++) { const a = i / 20 * PI; L.push([Math.cos(a) * o / 2, n + Math.sin(a) * r]); } L.push([-o / 2, 0]); return ext(forme(L), 1, 20); };

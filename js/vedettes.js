@@ -1,7 +1,7 @@
 /* Les personnages refaits : animaux, animés, stars et dingos. Tous originaux ou parodiques. */
 import * as T from 'three';
-import {PI, capuche, cape, ceinture, tablier, chapeau, veste, col, collier, lunettes, taches, ROBE} from './gens.js?v=7';
-import {deux, crane, robe, oeil, oreilles, feuille, trait, moustaches, souple, fourrure, matPelage, champ, peau, tas, anneau, visageAnime, aplat, meche} from './fauve.js?v=7';
+import {PI, capuche, cape, ceinture, tablier, chapeau, veste, col, collier, lunettes, taches, ROBE} from './gens.js?v=8';
+import {deux, crane, robe, oeil, oreilles, feuille, trait, moustaches, souple, fourrure, matPelage, champ, peau, tas, anneau, visageAnime, aplat, meche} from './fauve.js?v=8';
 const {sin, cos, abs, max, min} = Math, V = (x, y, z) => new T.Vector3(x, y, z), S0 = (r, n = 22) => new T.SphereGeometry(r, n, Math.round(n * .7));
 const queue = (a, o) => souple(a, a.tronc, {p: [0, 1.2, -.14], ...o});
 const micro = (a, c = '#1c1d22') => a.tenir(1, (h, au) => { au(a.cyl(.013, .019, .17, 12), c, 0, .02, .05); au(a.sph(.036, 16), a.matiere('#b9c2cb', 'metal'), 0, .13, .05); au(a.tor(.034, .005), a.or, 0, .12, .05, 1, [PI / 2, 0, 0]); });

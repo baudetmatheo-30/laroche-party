@@ -1,8 +1,8 @@
 /* Personnages en 3D : utilisés sur l'écran de jeu ET dans l'éditeur du téléphone. */
 import * as T from 'three';
-import {SKINS, VITRINE} from './skins.js?v=7';
-import {GESTES, chef} from './gestes.js?v=7';
-import {makeHumain} from './humain.js?v=7';
+import {SKINS, VITRINE} from './skins.js?v=8';
+import {GESTES, chef} from './gestes.js?v=8';
+import {makeHumain} from './humain.js?v=8';
 export {SKINS, VITRINE};
 
 export const OPT = {

@@ -1,11 +1,12 @@
 /* Le téléphone : une manette. Il affiche ce que l'écran de jeu lui demande et renvoie les appuis. */
 import * as T from 'three';
-import {makePerso, dispose, lumieres, OPT, KEYS, SKINS, VITRINE, clean, hasard, portrait} from './perso.js?v=7';
-import {ico} from './icones.js?v=7';
-import {ROLES, CAMPS, AIDE, REGLES} from './roles.js?v=7';
+import {makePerso, dispose, lumieres, OPT, KEYS, SKINS, VITRINE, clean, hasard, portrait} from './perso.js?v=8';
+import {ico} from './icones.js?v=8';
+import {ROLES, CAMPS, AIDE, REGLES} from './roles.js?v=8';
 const $ = s => document.querySelector(s), m = $('#m'), esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ls = {get(k) { try { return JSON.parse(localStorage.getItem('lpm-' + k)); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem('lpm-' + k, JSON.stringify(v)); } catch (e) {} }};
 let code = location.hash.slice(1).toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4), peer, conn, moi = ls.get('moi'), salle = null, dernier = null, edit = false, vu = 0, essai = 0;
+const loin = location.search.includes('loin') ? 1 : 0; if (location.search.includes('duo')) document.body.classList.add('duo2');
 const send = o => { try { conn?.open && conn.send(o); } catch (e) {} };
 const ecran = (h, c = '') => { if (v3) fermer3d(); m.className = c; m.innerHTML = h; m.scrollTop = 0; };
 
@@ -17,7 +18,7 @@ function aide(L, titre = 'Dans cette partie') {
   d.innerHTML = `<div class="ah"><h2>${titre}</h2><button class="b s r" id="fa">Fermer</button></div><div class="al"><details><summary>Comment on joue</summary><ol>${REGLES.map(x => `<li>${esc(x)}</li>`).join('')}</ol></details>${Object.entries(CAMPS).map(([c, n]) => { const K = L.filter(k => ROLES[k]?.s === c); return K.length ? `<h3>${n}</h3>${K.map(k => `<details style="--k:${ROLES[k].c}"><summary>${ico(k)}<span><b>${esc(ROLES[k].n)}</b><small>${esc(ROLES[k].d)}</small></span></summary><p>${esc(AIDE[k])}</p></details>`).join('')}` : ''; }).join('')}</div>`;
   document.body.append(d); $('#fa').onclick = fermerAide;
 }
-function demanderCode(msg = '') { ecran(`<h2>Le code affiché sur l'écran</h2>${msg ? `<p>${msg}</p>` : ''}<input id="k" maxlength="4" autocapitalize="characters" autocomplete="off" aria-label="Code du salon" value="${esc(code)}"><button class="b j" id="go">Rejoindre</button>`); $('#go').onclick = () => { code = $('#k').value.toUpperCase().trim(); if (code.length === 4) { history.replaceState(null, '', '#' + code); connecter(); } }; }
+function demanderCode(msg = '') { ecran(`<h2>Le code affiché sur l'écran</h2>${msg ? `<p>${msg}</p>` : ''}<input id="k" maxlength="4" autocapitalize="characters" autocomplete="off" aria-label="Code du salon" value="${esc(code)}"><button class="b j" id="go">Rejoindre</button>${document.body.classList.contains('duo2') ? '' : '<a class="b s" style="text-decoration:none;display:grid;place-items:center" href="ecran.html">Je joue à distance, avec l\'écran ici</a>'}`); $('#go').onclick = () => { code = $('#k').value.toUpperCase().trim(); if (code.length === 4) { history.replaceState(null, '', '#' + code); connecter(); } }; }
 function connecter() {
   clearTimeout(connecter.t); if (!window.Peer) return ecran('<h2>Pas de réseau</h2><p>Vérifie ta connexion, puis recharge la page.</p>');
   if (!dernier && !edit) ecran(`<h2>Connexion au salon ${esc(code)}…</h2>`);
@@ -25,16 +26,16 @@ function connecter() {
   const retry = () => { if (p !== peer) return; clearTimeout(connecter.t); if (++essai > 3 && !moiOk) return demanderCode('Salon introuvable. Vérifie le code, et que l\'écran de jeu est ouvert.'); if (moiOk) bandeau('Reconnexion…'); connecter.t = setTimeout(connecter, 1500); };
   connecter.t = setTimeout(() => { if (!ouvert) retry(); }, 11000);
   p.on('error', retry);
-  p.on('open', () => { const c = conn = p.connect('laroche-party-' + code, {reliable: true}); c.on('open', () => { ouvert = true; essai = 0; vu = Date.now(); clearTimeout(connecter.t); bandeau(''); if (moi && moi.code === code) send({t: 'hello', ...moi}); else send({t: 'qui'}); }); c.on('data', recu); c.on('close', retry); });
+  p.on('open', () => { const c = conn = p.connect('laroche-party-' + code, {reliable: true}); c.on('open', () => { ouvert = true; essai = 0; vu = Date.now(); clearTimeout(connecter.t); bandeau(''); if (moi && moi.code === code) send({t: 'hello', ...moi, loin}); else send({t: 'qui'}); }); c.on('data', recu); c.on('close', retry); });
 }
-let moiOk = false;
-setInterval(() => { if (conn?.open && Date.now() - vu > 12000) { vu = Date.now(); conn.close(); connecter(); } }, 3000);
+let moiOk = false, batt = Date.now();
+setInterval(() => { const t = Date.now(), gele = t - batt > 6000; batt = t; if (gele) vu = t; /* la page chargeait : ce n'est pas une coupure */ if (conn?.open && t - vu > 12000) { vu = Date.now(); conn.close(); connecter(); } }, 3000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { veille(); if (code.length === 4 && moiOk && (!conn?.open || Date.now() - vu > 7000)) connecter(); } });
 const veille = () => navigator.wakeLock?.request('screen').catch(() => {});
 function bandeau(t) { let b = $('#band'); if (!t) return b?.remove(); if (!b) { b = document.createElement('div'); b.id = 'band'; b.className = 'boite'; b.style.cssText = 'position:fixed;left:16px;right:16px;bottom:20px;text-align:center;z-index:9'; document.body.append(b); } b.textContent = t; }
 
 function recu(d) {
-  vu = Date.now(); if (!d) return; if (d.t === 'ping') return send({t: 'pong'});
+  vu = Date.now(); if (!d) return; if (d.t === 'ping') return send({t: 'pong', h: d.h});
   if (d.t === 'salle') { salle = d; if (!moiOk && !edit) choisirProfil(); }
   if (d.t === 'ok') { moiOk = true; moi = {id: d.id, nom: d.nom, look: clean(d.look), code}; ls.set('moi', moi); document.body.style.setProperty('--c', d.c); $('#tete').innerHTML = `<img alt="" src="${portrait(moi.look)}"><b>${esc(moi.nom)}</b><button class="b s" id="perso" style="width:auto;font-size:15px;min-height:44px">Mon perso</button>`; $('#perso').onclick = () => editeur(moi, true); boutonAide(); }
   if (d.t === 'scr') { dernier = d; document.body.classList.toggle('salon', d.k === 'lobby'); if (d.n === -1) edit = false; if (!edit || d.k !== 'wait' && d.k !== 'lobby') { edit = false; jouer(d); } }
@@ -64,7 +65,7 @@ function editeur(p, dedans) {
   m.querySelector('.onglets').onclick = ev => { const b = ev.target.closest('[data-k]'); if (b) { tab = b.dataset.k; paint(); } };
   $('#ch').onclick = ev => { const b = ev.target.closest('[data-v]'); if (b) { e.look[tab] = +b.dataset.v; if (tab !== 'skin') e.look.skin = 0; maj(); paint(); } };
   $('#has').onclick = () => { e.look = hasard(); maj(); paint(); };
-  $('#ok').onclick = () => { const nom = $('#nom').value.trim(); if (!nom) { $('#nom').focus(); return; } edit = false; veille(); moi = {id: e.id, nom, look: e.look, code}; send({t: 'hello', ...moi}); if (dernier) jouer(dernier); else ecran('<h2>C\'est parti…</h2>'); };
+  $('#ok').onclick = () => { const nom = $('#nom').value.trim(); if (!nom) { $('#nom').focus(); return; } edit = false; veille(); moi = {id: e.id, nom, look: e.look, code}; send({t: 'hello', ...moi, loin}); if (dernier) jouer(dernier); else ecran('<h2>C\'est parti…</h2>'); };
   maj(); paint();
 }
 /* ---------- Écrans de jeu ---------- */

@@ -1,8 +1,8 @@
 /* Les animaux, les véhicules, les passants, Lila : tout ce qui bouge sur une carte. */
 import * as T from 'three';
-import {peupler} from './foule.js?v=7';
-import {PI, TAU, al, ss, mix, M} from './decor.js?v=7';
-import {piece, ecrit, modele, perso} from './objets.js?v=7';
+import {peupler} from './foule.js?v=8';
+import {PI, TAU, al, ss, mix, M} from './decor.js?v=8';
+import {piece, ecrit, modele, perso} from './objets.js?v=8';
 /* Véhicule sur une ligne : aller simple en boucle */
 export function ligne(W, pts, nom, v, {y = null, boucle = true, dec = 0, s = 1, rails} = {}) { const cu = new T.CatmullRomCurve3(pts.map(p => new T.Vector3(p[0], p[2] ?? 0, p[1])), boucle, 'centripetal'), L = cu.getLength(), o = modele(nom, W.k); o.scale.setScalar(s); W.g.add(o); const H = p => y ?? (pts[0][2] != null ? p.y : Math.max(W.hauteur(p.x, p.z), W.niv)) + .06; if (rails) { const R = []; for (let l = 0; l < L; l += .9) { const p = cu.getPointAt(l / L), q = cu.getTangentAt(l / L), a = Math.atan2(q.x, q.z); if (y == null && W.eau && W.hauteur(p.x, p.z) < W.niv) continue; for (const d of [-.55, .55]) R.push(['b', rails, p.x + Math.cos(a) * d, H(p) - .03, p.z - Math.sin(a) * d, [.08, .06, .94], [0, a, 0]]); } W.g.add(piece(R)); } const b = new T.Vector3(); W.tics.push(t => { const u = ((t * v + dec) / L) % 1, p = cu.getPointAt(u); o.position.set(p.x, H(p), p.z); b.copy(cu.getPointAt(Math.min(boucle ? (u + .012) % 1 : .9999, (u + .012)))); o.rotation.y = Math.atan2(b.x - p.x, b.z - p.z); o.userData.tick(t, 1); o.visible = boucle || (u > .01 && u < .985); }); return cu; }
 export const panneau = (W, i, cote, txt, c = '#fff', f = '#1f4f9f', av = 0, w = 2.6, h = .62, y = 2.1) => { const [x, z, a] = W.pres(i, cote, av), o = W.poser([['c', '#4a525c', -w * .4, y / 2, 0, [.05, y, .05]], ['c', '#4a525c', w * .4, y / 2, 0, [.05, y, .05]], ['b', '#f3f3f0', 0, y + h / 2, 0, [w + .14, h + .14, .07]]], x, z, a + PI); for (const s of [0, PI]) { const e = ecrit(txt, c, f, w, h); e.position.set(0, y + h / 2, s ? -.05 : .05); e.rotation.y = s; e.material.side = T.FrontSide; o.add(e); } W.reserver(x, z, 1.2); return o; };

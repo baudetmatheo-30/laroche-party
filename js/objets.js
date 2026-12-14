@@ -1,8 +1,8 @@
 /* Animaux, véhicules et catastrophes : petits modèles fabriqués avec des formes simples, fusionnées en un seul objet. */
 import * as T from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
-import {makePerso, SKINS} from './perso.js?v=7';
-import {bete} from './lila.js?v=7';
+import {makePerso, SKINS} from './perso.js?v=8';
+import {bete} from './lila.js?v=8';
 const PI = Math.PI, MV = new T.MeshStandardMaterial({vertexColors: true, roughness: .75}), ML = new T.MeshStandardMaterial({vertexColors: true, roughness: .5, emissive: '#ffffff', emissiveIntensity: 1});
 ML.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader.replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance = vColor * 1.3;'); }; ML.customProgramCacheKey = () => 'lum';
 const FO = {

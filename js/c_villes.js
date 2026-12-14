@@ -1,11 +1,11 @@
 /* Les deux villes : Paris et Besançon */
 import * as T from 'three';
-import {socle, fumee, toile, al, entre, un, ss, mix, fbm, bruit, M, cyl, box, PI, TAU} from './decor.js?v=7';
-import {photo, poserScan, semerScan} from './rendu.js?v=7';
-import {chantier, tourEiffel, mats} from './bati.js?v=7';
-import {ligne, panneau, gens, danseurs} from './vie.js?v=7';
-import {piece, ecrit, modele, perso} from './objets.js?v=7';
-import {C, BP, BS, ROC, maille, bord, neon, rosace, faubourg} from './pieces.js?v=7';
+import {socle, fumee, toile, al, entre, un, ss, mix, fbm, bruit, M, cyl, box, PI, TAU} from './decor.js?v=8';
+import {photo, poserScan, semerScan} from './rendu.js?v=8';
+import {chantier, tourEiffel, mats} from './bati.js?v=8';
+import {ligne, panneau, gens, danseurs} from './vie.js?v=8';
+import {piece, ecrit, modele, perso} from './objets.js?v=8';
+import {C, BP, BS, ROC, maille, bord, neon, rosace, faubourg} from './pieces.js?v=8';
 
 /* Des quais en pierre le long d'une rivière : L = suite de points [x, z, angle] */
 function quais(W, L, m, haut) { const A = [], B = []; L.forEach(([x, z, r, l]) => { if (Math.max(Math.abs(x), Math.abs(z)) > 71 || W.dist(x, z) < 1.75) return; A.push({x, y: haut - 1.9, z, r, s: [l, 4.2, .55]}); B.push({x, y: haut + .28, z, r, s: [l, .22, .75]}); }); W.inst(box(1, 1, 1), m, A); W.inst(box(1, 1, 1), m, B); }

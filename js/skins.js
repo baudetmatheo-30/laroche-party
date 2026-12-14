@@ -1,5 +1,5 @@
-import {GENS} from './gens.js?v=7';
-import {VEDETTES} from './vedettes.js?v=7';
+import {GENS} from './gens.js?v=8';
+import {VEDETTES} from './vedettes.js?v=8';
 /* Les skins tout faits : des personnages originaux. Chacun part d'un corps (humain ou bestiole) et ajoute ses pièces. */
 import * as T from 'three';
 const Y = 1.78, PI = Math.PI;

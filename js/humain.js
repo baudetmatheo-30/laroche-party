@@ -2,9 +2,9 @@
    Même interface que perso.js : un groupe avec userData.tete et userData.tick(temps, joie, marche). */
 import * as T from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
-import {GESTES, HABITUDES, chef} from './gestes.js?v=7';
-import {enAplats, encrer} from './fauve.js?v=7';
-import {beteJoueur} from './lila.js?v=7';
+import {GESTES, HABITUDES, chef} from './gestes.js?v=8';
+import {enAplats, encrer} from './fauve.js?v=8';
+import {beteJoueur} from './lila.js?v=8';
 const PI = Math.PI, TAU = PI * 2, {sin, cos, abs, min, max, sqrt, exp} = Math, lis = (a, b, x) => { x = min(1, max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); }, mel = (a, b, t) => a + (b - a) * t;
 let gr = 1; const al = () => { gr = (gr * 16807) % 2147483647; return (gr - 1) / 2147483646; }, semer = n => { gr = (n * 7919 + 13) % 2147483646 + 1; }, entre = (a, b) => a + (b - a) * al();
 const toile = (w, h, f) => { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d'), w, h); return c; };
