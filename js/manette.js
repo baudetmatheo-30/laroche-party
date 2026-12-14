@@ -1,0 +1,71 @@
+/* Le téléphone : une manette. Il affiche ce que l'écran de jeu lui demande et renvoie les appuis. */
+import * as T from 'three';
+import {makePerso, dispose, lumieres, OPT, KEYS, clean, hasard, portrait} from './perso.js';
+const $ = s => document.querySelector(s), m = $('#m'), esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ls = {get(k) { try { return JSON.parse(localStorage.getItem('lpm-' + k)); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem('lpm-' + k, JSON.stringify(v)); } catch (e) {} }};
+let code = location.hash.slice(1).toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4), peer, conn, moi = ls.get('moi'), salle = null, dernier = null, edit = false, vu = 0, essai = 0;
+const send = o => { try { conn?.open && conn.send(o); } catch (e) {} };
+const ecran = (h, c = '') => { if (v3) fermer3d(); m.className = c; m.innerHTML = h; m.scrollTop = 0; };
+
+function demanderCode(msg = '') { ecran(`<h2>Le code affiché sur l'écran</h2>${msg ? `<p>${msg}</p>` : ''}<input id="k" maxlength="4" autocapitalize="characters" autocomplete="off" aria-label="Code du salon" value="${esc(code)}"><button class="b j" id="go">Rejoindre</button>`); $('#go').onclick = () => { code = $('#k').value.toUpperCase().trim(); if (code.length === 4) { history.replaceState(null, '', '#' + code); connecter(); } }; }
+function connecter() {
+  clearTimeout(connecter.t); if (!window.Peer) return ecran('<h2>Pas de réseau</h2><p>Vérifie ta connexion, puis recharge la page.</p>');
+  if (!dernier && !edit) ecran(`<h2>Connexion au salon ${esc(code)}…</h2>`);
+  try { peer?.destroy(); } catch (e) {} peer = new window.Peer(); const p = peer; let ouvert = false;
+  const retry = () => { if (p !== peer) return; clearTimeout(connecter.t); if (++essai > 3 && !moiOk) return demanderCode('Salon introuvable. Vérifie le code, et que l\'écran de jeu est ouvert.'); if (moiOk) bandeau('Reconnexion…'); connecter.t = setTimeout(connecter, 1500); };
+  connecter.t = setTimeout(() => { if (!ouvert) retry(); }, 11000);
+  p.on('error', retry);
+  p.on('open', () => { const c = conn = p.connect('laroche-party-' + code, {reliable: true}); c.on('open', () => { ouvert = true; essai = 0; vu = Date.now(); clearTimeout(connecter.t); bandeau(''); if (moi && moi.code === code) send({t: 'hello', ...moi}); else send({t: 'qui'}); }); c.on('data', recu); c.on('close', retry); });
+}
+let moiOk = false;
+setInterval(() => { if (conn?.open && Date.now() - vu > 12000) { vu = Date.now(); conn.close(); connecter(); } }, 3000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { veille(); if (code.length === 4 && moiOk && (!conn?.open || Date.now() - vu > 7000)) connecter(); } });
+const veille = () => navigator.wakeLock?.request('screen').catch(() => {});
+function bandeau(t) { let b = $('#band'); if (!t) return b?.remove(); if (!b) { b = document.createElement('div'); b.id = 'band'; b.className = 'boite'; b.style.cssText = 'position:fixed;left:16px;right:16px;bottom:20px;text-align:center;z-index:9'; document.body.append(b); } b.textContent = t; }
+
+function recu(d) {
+  vu = Date.now(); if (!d) return; if (d.t === 'ping') return send({t: 'pong'});
+  if (d.t === 'salle') { salle = d; if (!moiOk && !edit) choisirProfil(); }
+  if (d.t === 'ok') { moiOk = true; moi = {id: d.id, nom: d.nom, look: clean(d.look), code}; ls.set('moi', moi); document.body.style.setProperty('--c', d.c); $('#tete').innerHTML = `<img alt="" src="${portrait(moi.look)}"><b>${esc(moi.nom)}</b><button class="b s" id="perso" style="width:auto;font-size:15px;min-height:44px">Mon perso</button>`; $('#perso').onclick = () => editeur(moi, true); }
+  if (d.t === 'scr') { dernier = d; if (!edit || d.k !== 'wait' && d.k !== 'lobby') { edit = false; jouer(d); } }
+}
+/* ---------- Choix du joueur ---------- */
+function choisirProfil() {
+  ecran(`<h2>Tu es qui ?</h2><div class="duo">${salle.profils.map((p, i) => `<button class="b" data-i="${i}">${esc(p.nom)}${p.la ? '<br><small style="font:700 14px Nunito">déjà là</small>' : ''}</button>`).join('')}</div><button class="b j" id="new">Quelqu'un d'autre</button>`, salle.profils.length > 8 ? 'h' : '');
+  m.querySelectorAll('[data-i]').forEach(b => { b.onclick = () => editeur(salle.profils[b.dataset.i]); }); $('#new').onclick = () => editeur({nom: '', look: hasard()});
+}
+/* ---------- Éditeur de personnage ---------- */
+let v3 = null;
+function fermer3d() { if (!v3) return; v3.r.setAnimationLoop(null); dispose(v3.p); v3.r.dispose(); v3 = null; }
+function editeur(p, dedans) {
+  const e = {id: p.id, nom: p.nom, look: clean(p.look)}; let tab = 'coupe'; ecran(`<canvas id="vue3d" aria-label="Ton personnage"></canvas><input id="nom" maxlength="12" placeholder="Ton prénom" aria-label="Prénom" value="${esc(e.nom)}"><div class="onglets">${KEYS.map(k => `<button data-k="${k}">${OPT[k].nom}</button>`).join('')}</div><div class="choix" id="ch"></div><div class="duo"><button class="b" id="has">Au hasard</button><button class="b r" id="ok">${dedans ? 'Enregistrer' : 'Je joue !'}</button></div>`, 'h');
+  edit = true;
+  const cv = $('#vue3d'), r = new T.WebGLRenderer({canvas: cv, antialias: true, alpha: true}), s = new T.Scene(), c = new T.PerspectiveCamera(26, 1, .1, 30); r.toneMapping = T.ACESFilmicToneMapping; r.setPixelRatio(Math.min(devicePixelRatio, 2)); r.setSize(cv.clientWidth, cv.clientHeight, false); c.aspect = cv.clientWidth / cv.clientHeight; c.updateProjectionMatrix(); c.position.set(0, 1.85, 7.2); c.lookAt(0, 1.42, 0); lumieres(s);
+  v3 = {r, p: null}; let rot = .3, glisse = null; const ck = new T.Clock();
+  const maj = () => { if (v3.p) dispose(v3.p); v3.p = makePerso(e.look); s.add(v3.p); };
+  cv.onpointerdown = ev => { glisse = ev.clientX; cv.setPointerCapture(ev.pointerId); }; cv.onpointermove = ev => { if (glisse != null) { rot += (ev.clientX - glisse) * .012; glisse = ev.clientX; } }; cv.onpointerup = () => { glisse = null; };
+  r.setAnimationLoop(() => { if (!v3?.p) return; v3.p.rotation.y = rot; v3.p.userData.tick(ck.getElapsedTime()); r.render(s, c); });
+  const paint = () => { m.querySelectorAll('.onglets button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === tab)); const o = OPT[tab]; $('#ch').innerHTML = (o.c || o.v).map((x, i) => `<button class="${o.c ? 'p' : 'v'}" data-v="${i}" aria-pressed="${e.look[tab] === i}" ${o.c ? `style="background:${x}" aria-label="${o.nom} ${i + 1}"` : ''}>${o.c ? '' : x}</button>`).join(''); };
+  m.querySelector('.onglets').onclick = ev => { const b = ev.target.closest('[data-k]'); if (b) { tab = b.dataset.k; paint(); } };
+  $('#ch').onclick = ev => { const b = ev.target.closest('[data-v]'); if (b) { e.look[tab] = +b.dataset.v; maj(); paint(); } };
+  $('#has').onclick = () => { e.look = hasard(); maj(); paint(); };
+  $('#ok').onclick = () => { const nom = $('#nom').value.trim(); if (!nom) { $('#nom').focus(); return; } edit = false; veille(); moi = {id: e.id, nom, look: e.look, code}; send({t: 'hello', ...moi}); if (dernier) jouer(dernier); else ecran('<h2>C\'est parti…</h2>'); };
+  maj(); paint();
+}
+/* ---------- Écrans de jeu ---------- */
+let taps = 0, fin = 0;
+function jouer(d) {
+  clearInterval(fin); const rep = v => { navigator.vibrate?.(25); send({t: 'in', n: d.n, v}); }, ch = d.sec ? `<div class="chrono"><i style="animation-duration:${d.sec}s"></i></div>` : '', tt = `${d.t2 ? `<h2>${esc(d.t2)}</h2>` : ''}${d.s ? `<p>${esc(d.s)}</p>` : ''}`;
+  if (d.vib) navigator.vibrate?.([60, 50, 60]);
+  if (d.k === 'wait') return ecran(tt);
+  if (d.k === 'lobby') { ecran(`${tt}${d.b.map(b => `<button class="b ${b.c || ''}" data-v="${esc(b.i)}">${esc(b.l)}</button>`).join('')}`, d.b.length > 5 ? 'h' : ''); m.querySelectorAll('[data-v]').forEach(b => { b.onclick = () => { rep(b.dataset.v); b.classList.add('pris'); }; }); return; }
+  if (d.k === 'big') { ecran(`${tt}<button class="b gros ${d.c || 'r'}" id="g">${esc(d.l)}</button>${ch}`); $('#g').onpointerdown = () => { rep(1); ecran(`<h2>${esc(d.ap || 'Envoyé !')}</h2>`); }; return; }
+  if (d.k === 'tap') { taps = 0; ecran(`${tt}<button class="b gros" id="g">0</button>${ch}`); $('#g').onpointerdown = ev => { ev.preventDefault(); $('#g').textContent = ++taps; navigator.vibrate?.(8); }; fin = setTimeout(() => { rep(taps); ecran(`<h2>${taps} appuis !</h2>`); }, d.sec * 1000); return; }
+  if (d.k === 'secret') { ecran(`${tt}<div class="boite"><h2 id="sec">••••</h2></div><button class="b j" id="voir">Garde appuyé pour voir</button><button class="b" id="lu">${esc(d.l || 'C\'est vu')}</button>`); const v = $('#voir'), on = () => { $('#sec').textContent = d.mot; }, off = () => { $('#sec').textContent = '••••'; }; v.onpointerdown = on; v.onpointerup = v.onpointerleave = v.onpointercancel = off; $('#lu').onclick = () => { rep(1); ecran(`<h2>Attends les autres</h2><p>Tu as oublié ? Garde appuyé.</p><div class="boite"><h2 id="sec">••••</h2></div><button class="b j" id="voir">Revoir mon mot</button>`); const w = $('#voir'); w.onpointerdown = on; w.onpointerup = w.onpointerleave = w.onpointercancel = off; }; return; }
+  if (d.k === 'mot') { ecran(`${ch}<div class="boite"><p>${esc(d.s || '')}</p><h2>${esc(d.mot)}</h2></div><button class="b j" style="min-height:120px;font-size:32px" data-v="ok">Trouvé !</button>${d.pass ? '<button class="b" data-v="pass">Passer</button>' : ''}`); m.querySelectorAll('[data-v]').forEach(b => { b.onclick = () => { m.querySelectorAll('button').forEach(x => { x.disabled = true; }); rep(b.dataset.v); }; }); return; }
+  // boutons
+  const K = ['#d6336c', '#1c7ed6', '#c77700', '#2b8a3e', '#6741d9', '#0b7285', '#a61e4d', '#495057'];
+  ecran(`${tt}${d.b.map((b, i) => `<button class="b k" style="--k:${b.k || K[i % 8]}" data-v="${esc(b.i)}">${esc(b.l)}</button>`).join('')}${ch}`, d.b.length > 5 ? 'h' : '');
+  m.querySelectorAll('[data-v]').forEach(b => { b.onclick = () => { rep(b.dataset.v); ecran(`<h2>${esc(d.ap || 'Réponse envoyée')}</h2><p>Regarde l'écran.</p>`); }; });
+}
+if (code.length === 4) connecter(); else demanderCode();

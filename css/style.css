@@ -1,0 +1,74 @@
+:root{--nuit:#071a24;--eau:#0f4a5c;--rouge:#ff4d2e;--brique:#c42a10;--or:#ffc83d;--ocre:#c48a00;--papier:#fffaf0;--encre:#0b2a38;--doux:#4b6570;--c:#ff4d2e;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--nuit);color:var(--encre);font:700 18px/1.4 Nunito,system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,.t,.b,.nb{font-family:"Titan One","Arial Black",sans-serif;font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
+p{margin:0}button{font:inherit;color:inherit;cursor:pointer}[hidden]{display:none!important}
+.b{border:0;border-radius:18px;padding:13px 24px 15px;font-size:20px;background:var(--papier);color:var(--encre);box-shadow:0 6px 0 #c9bfa8;min-height:54px;touch-action:manipulation}
+.b:hover{filter:brightness(1.05)}.b:active{transform:translateY(5px);box-shadow:0 1px 0 #0005}.b:focus-visible{outline:4px solid var(--or);outline-offset:3px}
+.b.r{background:var(--rouge);color:#fff;box-shadow:0 6px 0 var(--brique)}.b.j{background:var(--or);box-shadow:0 6px 0 var(--ocre)}.b:disabled{opacity:.4;cursor:default}
+.b.s{font-size:16px;min-height:44px;padding:8px 16px 10px;border-radius:14px;box-shadow:0 4px 0 #c9bfa8}
+.rang{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:center}
+/* écran de jeu */
+#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+#haut{position:fixed;top:14px;left:18px;right:18px;display:flex;gap:10px;align-items:center;z-index:3}
+#haut .code{background:var(--papier);border-radius:14px;padding:8px 16px;font-size:17px}#haut .code b{font:400 22px "Titan One",sans-serif;color:var(--brique);letter-spacing:2px}
+#haut .sp{flex:1}
+#hud{position:fixed;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:10px;z-index:2;padding:0 14px;pointer-events:none}
+.jo{display:grid;grid-template-columns:58px auto;align-items:center;gap:2px 8px;background:var(--papier);border-radius:18px;padding:5px 16px 5px 6px;border:4px solid transparent;line-height:1.15;position:relative}
+.jo img,.jo .pf{width:58px;height:58px;border-radius:13px;background:var(--c);grid-row:1/3;object-fit:cover}
+.jo.on{border-color:var(--or);transform:translateY(-12px) scale(1.06)}.jo.off{opacity:.55}
+.jo b{font-size:17px}.jo span{font-size:15px;color:var(--doux);display:flex;align-items:center;gap:5px}
+.jo svg{width:34px;height:34px}.jo i.ok{position:absolute;right:-6px;top:-8px;width:24px;height:24px;border-radius:50%;background:#2fae66;border:3px solid #fff}
+#scene{position:fixed;inset:70px 0 100px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 24px;z-index:2;pointer-events:none}#scene>*{pointer-events:auto}
+.carte{background:var(--papier);border-radius:30px;padding:28px 38px 32px;width:min(980px,100%);text-align:center;box-shadow:0 10px 0 #d8ccb0,0 24px 60px #0008;max-height:100%;overflow:auto}
+.carte h2{font-size:clamp(26px,3.3vw,46px)}.carte .sur{display:inline-block;background:var(--c);color:#fff;border-radius:12px;padding:5px 16px;margin-bottom:14px;font-size:18px}
+.carte p{font-size:20px;color:var(--doux);margin-top:10px}
+.rep{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.rep div{border-radius:18px;padding:15px 18px;font-size:clamp(18px,1.9vw,25px);color:#fff;text-align:left;display:flex;gap:14px;align-items:center;background:var(--k)}
+.rep div b{font:400 26px "Titan One",sans-serif;background:#fff;color:var(--k);border-radius:10px;width:42px;height:42px;display:grid;place-items:center;flex:none}
+.rep .non{opacity:.22}.rep .oui{outline:6px solid var(--or)}
+.chrono{height:14px;background:#e9dfc8;border-radius:8px;margin-top:20px;overflow:hidden}.chrono i{display:block;height:100%;background:var(--rouge);width:100%;transform-origin:left;animation:ch linear forwards}@keyframes ch{to{transform:scaleX(0)}}
+.bandeau{background:var(--rouge);color:#fff;border-radius:22px;padding:12px 36px 16px;font-size:clamp(30px,4.6vw,62px);box-shadow:0 8px 0 var(--brique);text-align:center}
+#scene.bas{justify-content:flex-end}#scene.hautp{justify-content:flex-start}
+.tetes{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:18px}.tete{width:108px;text-align:center;font-size:17px}.tete img{width:96px;height:96px;border-radius:22px;background:var(--c);display:block;margin:0 auto 4px}.tete small{display:block;color:var(--doux);font-size:15px}.tete.x{opacity:.3}
+#local{position:fixed;right:16px;top:74px;z-index:5;display:grid;gap:10px;width:min(330px,90vw);max-height:calc(100vh - 190px);overflow:auto}
+#local .bl{background:var(--papier);border-radius:18px;padding:12px 14px;box-shadow:0 8px 24px #0007}#local .bl b{display:block;margin-bottom:8px}#local .bl .rang{justify-content:flex-start;gap:8px}
+/* accueil */
+#accueil{position:fixed;inset:0;z-index:2;pointer-events:none;display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:18px;padding:74px 22px 24px}
+#accueil>*{pointer-events:auto}
+#qr{grid-column:2;background:var(--papier);border-radius:26px;padding:16px;text-align:center;align-self:start;box-shadow:0 8px 0 #d8ccb0}#qr svg{width:100%;height:auto;display:block;border-radius:10px;background:#fff}#qr .nb{font-size:40px;color:var(--brique);letter-spacing:4px}#qr p{font-size:16px;line-height:1.25}#qr small{display:block;font-size:13px;overflow-wrap:anywhere;color:var(--doux)}
+#jeux{grid-column:1/-1;align-self:end;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px}
+#jeux button{border:0;border-radius:20px;background:var(--papier);padding:14px 14px 16px;text-align:left;box-shadow:0 7px 0 #d8ccb0;font-size:14.500px;line-height:1.25;color:var(--doux);display:flex;flex-direction:column;gap:6px}
+#jeux button b{font:400 20px/1.05 "Titan One",sans-serif;color:var(--encre)}#jeux button:first-child{background:var(--or);box-shadow:0 7px 0 var(--ocre);color:var(--encre)}#jeux button:nth-child(2){background:var(--rouge);box-shadow:0 7px 0 var(--brique);color:#fff}#jeux button:nth-child(2) b{color:#fff}
+#jeux button:hover{transform:translateY(-5px)}#jeux button:active{transform:translateY(4px)}#jeux button:disabled{opacity:.55}#jeux button:focus-visible{outline:4px solid #fff}
+dialog{border:0;border-radius:28px;background:var(--papier);color:var(--encre);padding:26px 30px;width:min(660px,calc(100vw - 28px));max-height:92vh;overflow:auto}dialog::backdrop{background:#071a24c9}
+dialog h3{font-size:20px;margin:18px 0 9px}.op{display:flex;flex-wrap:wrap;gap:8px}.op button{border:3px solid #dccfb4;background:#fff;border-radius:13px;padding:8px 15px;min-height:44px;font-size:16px}.op button[aria-pressed=true]{background:var(--encre);border-color:var(--encre);color:#fff}
+.lig{display:grid;grid-template-columns:54px minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:8px 0;border-bottom:2px solid #eee3cb}.lig img{width:54px;height:54px;border-radius:12px;background:var(--c)}
+.portrait{display:none}
+/* manette */
+.tel{background:var(--c);transition:background .3s;height:100dvh;display:flex;flex-direction:column;overflow:hidden;user-select:none;-webkit-user-select:none}
+.tel header{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#0002;color:#fff;min-height:64px}.tel header img{width:46px;height:46px;border-radius:12px;background:#fff3}.tel header b{flex:1;font:400 21px "Titan One",sans-serif}
+.tel main{flex:1;display:flex;flex-direction:column;gap:13px;padding:18px 16px calc(18px + env(safe-area-inset-bottom));overflow:auto;justify-content:center;text-align:center}
+.tel main.h{justify-content:flex-start}
+.tel h2{color:#fff;font-size:clamp(25px,7.4vw,36px)}.tel main>p{color:#fff;font-size:19px}
+.tel .b{width:100%;font-size:21px;min-height:66px;text-align:center;overflow-wrap:anywhere}.tel .b.k{background:var(--k);color:#fff;box-shadow:0 6px 0 #0006;border:3px solid #fff}
+.tel .gros{flex:1;max-height:430px;border-radius:40px;font-size:42px;box-shadow:0 14px 0 var(--brique)}.tel .gros.j{box-shadow:0 14px 0 var(--ocre)}
+.tel .b.pris{opacity:.4}
+.tel .boite{background:var(--papier);border-radius:26px;padding:20px 18px}.tel .boite h2{color:var(--encre);font-size:38px;overflow-wrap:anywhere}
+.tel .duo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tel .chrono{background:#0003;margin:0;flex:none}.tel .chrono i{background:#fff}
+#vue3d{height:34vh;min-height:210px;width:100%;display:block;touch-action:none}
+.onglets{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;flex:none;scrollbar-width:none}.onglets button{flex:none;border:0;border-radius:13px;padding:10px 15px;background:#fff3;color:#fff;font-size:16px;min-height:44px}.onglets button[aria-pressed=true]{background:#fff;color:var(--encre)}
+.choix{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;background:var(--papier);border-radius:22px;padding:15px;flex:none;min-height:150px;align-content:center}.choix .v{border:3px solid #dccfb4;background:#fff;border-radius:13px;padding:9px 13px;min-height:44px;font-size:16px}.choix .v[aria-pressed=true]{background:var(--encre);color:#fff;border-color:var(--encre)}
+.choix .p{width:48px;height:48px;border-radius:50%;border:4px solid #fff;box-shadow:0 0 0 2px #dccfb4}.choix .p[aria-pressed=true]{box-shadow:0 0 0 5px var(--encre)}
+.tel input{width:100%;font:400 24px "Titan One",sans-serif;text-align:center;border:0;border-radius:18px;padding:14px;color:var(--encre);background:#fff;user-select:text;-webkit-user-select:text}
+@media(max-width:1150px){#jeux{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:760px),(max-height:560px){#jeux{grid-template-columns:1fr 1fr}#accueil{grid-template-columns:minmax(0,1fr) 150px;padding:68px 12px 12px;overflow:auto}#qr p{display:none}#qr .nb{font-size:26px}.rep{grid-template-columns:1fr}.carte{padding:20px}.jo{grid-template-columns:40px auto;padding-right:8px}.jo img{width:40px;height:40px}#hud{overflow:auto;justify-content:flex-start}}
+@media(prefers-reduced-motion:no-preference){.carte,.bandeau{animation:pop .28s cubic-bezier(.2,1.6,.4,1)}@keyframes pop{from{transform:scale(.8);opacity:0}}}
+.tel .duo .b{font-size:19px;padding-inline:8px;overflow-wrap:normal}
+.tel #ok,.tel #has{min-height:58px}.tel main.h>.duo:last-child{position:sticky;bottom:0;margin-top:auto;padding-top:6px}
+body.salon #hud{display:none}
+@media(min-width:1151px){#jeux:has([data-j=reprise]){grid-template-columns:repeat(8,minmax(0,1fr))}}
+#jeux button[data-j=reprise]{background:#2f7d4f;box-shadow:0 7px 0 #1f5a37;color:#fff}#jeux button[data-j=reprise] b{color:#fff}
+@media(min-width:900px){body:has(#local .bl) #scene{right:350px;width:auto}body:has(#local .bl) .bandeau{font-size:clamp(26px,3.2vw,46px)}}
