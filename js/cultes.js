@@ -1,7 +1,7 @@
 /* Les personnages cultes de la bande, et les seconds rôles des cartes. Les personnalités publiques sont des caricatures pour rire : le jeu affiche « Parodie ». */
 import * as T from 'three';
-import {PI, capuche, cape, ceinture, tablier, chapeau, veste, col, collier, lunettes, taches, ROBE} from './gens.js?v=9';
-import {deux, robe, fourrure, matPelage, feuille, tas, bulle} from './fauve.js?v=9';
+import {PI, capuche, cape, ceinture, tablier, chapeau, veste, col, collier, lunettes, taches, ROBE} from './gens.js?v=10';
+import {deux, robe, fourrure, matPelage, feuille, tas, bulle} from './fauve.js?v=10';
 const {sin, cos, abs, max, min} = Math, V = (x, y, z) => new T.Vector3(x, y, z), S0 = (r, n = 22) => new T.SphereGeometry(r, n, Math.round(n * .7));
 const tombe = (l, o = {}) => ({n: 1500, larg: .0095, ep: .004, l: v => l + max(0, v.y) * .2, grav: 1.9, colle: .02, desordre: .05, seg: 6, sens: v => V((v.x > .02 ? .75 : -.75) * (v.y > .5 ? 1 : .25), v.y > .55 ? .1 : -2.4, -.3), ...o});
 const dessin = (w, h, f) => { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d'), w, h); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 4; return t; };

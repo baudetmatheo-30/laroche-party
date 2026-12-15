@@ -1,6 +1,6 @@
 /* L'écran à distance : il reçoit les ordres de l'écran de jeu et les rejoue ici, avec sa propre 3D et son propre son. */
-import * as A from './scene.js?v=9';
-import {bruitages, PISTES} from './son.js?v=9';
+import * as A from './scene.js?v=10';
+import {bruitages, mettrePiste, PISTES} from './son.js?v=10';
 const $ = s => document.querySelector(s), code = location.hash.slice(1).toUpperCase().replace(/[^A-Z]/g, '').slice(0, 4), dehors = m => { if (parent !== window) parent.postMessage({lp: 1, ...m}, location.origin); };
 document.body.classList.add('miroir');
 
@@ -9,7 +9,7 @@ let ac = null, gFx = null, muet = false, air = null, piste = null, ex = null; co
 const mu = new Audio(), au = new Audio(); mu.loop = true; au.preload = 'auto'; const {note, son} = bruitages(() => ({ac, gFx}));
 let refus = false; const alerte = () => { $('#sonko').hidden = muet || !!ac && ac.state === 'running' && !refus; };
 const lire = e => e.play().then(() => { refus = false; alerte(); }, x => { if (x.name === 'NotAllowedError') { refus = true; alerte(); } });
-function musique(k) { air = k; if (!k || !PISTES[k]) return mu.pause(); if (piste !== k) { piste = k; mu.src = PISTES[k][2]; } mu.volume = VOL.mus; mu.muted = muet; if (ac) lire(mu); }
+function musique(k) { air = k; if (!k || !PISTES[k]) return mu.pause(); if (piste !== k) { piste = k; mettrePiste(mu, k, () => { if (ac) lire(mu); }); } mu.volume = VOL.mus; mu.muted = muet; if (ac && mu.getAttribute('src')) lire(mu); }
 function extrait(d) { ex = d && {...d, recu: performance.now()}; if (!d?.u || !d.j) return au.pause(); if (au.src !== d.u) au.src = d.u; au.volume = VOL.ext; au.muted = muet; const caler = () => { const p = d.p + (performance.now() - ex.recu) / 1000; if (Math.abs(au.currentTime - p) > .6) try { au.currentTime = p; } catch (e) {} }; if (au.readyState) caler(); else au.addEventListener('loadedmetadata', caler, {once: true}); if (ac) lire(au); }
 /* Les tablettes n'autorisent le son qu'après un appui : on réveille tout d'un coup à ce moment-là */
 const RIEN = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=';

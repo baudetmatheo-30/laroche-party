@@ -2,9 +2,9 @@
 import * as T from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
-import {MONDES, casesDe, CN, CC} from './mondes.js?v=9';
-import {piece} from './objets.js?v=9';
-import {U, photo, matiereSol, ciel, mer, image, tx, FEUILLES} from './rendu.js?v=9';
+import {MONDES, casesDe, CN, CC} from './mondes.js?v=10';
+import {piece} from './objets.js?v=10';
+import {U, photo, matiereSol, ciel, mer, image, tx, FEUILLES} from './rendu.js?v=10';
 export {U};
 export const PI = Math.PI, TAU = PI * 2, NB = 80, DIM = 144, G = 240, FONT = '"Titan One","Arial Black",sans-serif';
 let gr = 7; export const graine = n => { gr = n; }, al = () => { gr = (gr + 0x6D2B79F5) | 0; let t = Math.imul(gr ^ gr >>> 15, 1 | gr); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }, entre = (a, b) => a + al() * (b - a), un = a => a[Math.floor(al() * a.length)];

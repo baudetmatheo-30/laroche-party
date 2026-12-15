@@ -1,8 +1,8 @@
 /* Le téléphone : une manette. Il affiche ce que l'écran de jeu lui demande et renvoie les appuis. */
 import * as T from 'three';
-import {makePerso, dispose, lumieres, OPT, KEYS, SKINS, VITRINE, clean, hasard, portrait} from './perso.js?v=9';
-import {ico} from './icones.js?v=9';
-import {ROLES, CAMPS, AIDE, REGLES} from './roles.js?v=9';
+import {makePerso, dispose, lumieres, OPT, KEYS, SKINS, VITRINE, clean, hasard, portrait} from './perso.js?v=10';
+import {ico} from './icones.js?v=10';
+import {ROLES, CAMPS, AIDE, REGLES} from './roles.js?v=10';
 const $ = s => document.querySelector(s), m = $('#m'), esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ls = {get(k) { try { return JSON.parse(localStorage.getItem('lpm-' + k)); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem('lpm-' + k, JSON.stringify(v)); } catch (e) {} }};
 let code = location.hash.slice(1).toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4), peer, conn, moi = ls.get('moi'), salle = null, dernier = null, edit = false, vu = 0, essai = 0;

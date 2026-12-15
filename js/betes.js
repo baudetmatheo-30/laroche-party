@@ -1,10 +1,10 @@
 /* Les bêtes entières : un vrai corps d'animal du museau à la queue, jamais une tête posée sur un costume.
    Un plan décrit le tronc, les membres et la tête ; le constructeur en tire une bête articulée qui marche, respire et fait ses gestes. */
 import * as T from 'three';
-import {matiere, iris, calotte, poils, matPoil, souder, sph, cyl, cap, box, tor, cone, tube} from './humain.js?v=9';
-import {GESTES, chef} from './gestes.js?v=9';
-import {deux, champ, peau, robe, fourrure, matPelage, crane, oeil, oreilles, trait, moustaches, souple, feuille, tas, meche, bulle} from './fauve.js?v=9';
-const PI = Math.PI, {sin, cos, abs, max, min} = Math, V = (x, y, z) => new T.Vector3(x, y, z), S0 = (r, n = 16) => new T.SphereGeometry(r, n, Math.round(n * .7)), mel = (a, b, t) => a + (b - a) * t, lis = (a, b, x) => { x = min(1, max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
+import {matiere, iris, calotte, poils, matPoil, souder, sph, cyl, cap, box, tor, cone, tube} from './humain.js?v=10';
+import {GESTES, chef} from './gestes.js?v=10';
+import {deux, champ, peau, robe, fourrure, matPelage, crane, oeil, oreilles, trait, moustaches, souple, feuille, tas, meche, bulle} from './fauve.js?v=10';
+const PI = Math.PI, TAU = PI * 2, {sin, cos, abs, max, min} = Math, V = (x, y, z) => new T.Vector3(x, y, z), S0 = (r, n = 16) => new T.SphereGeometry(r, n, Math.round(n * .7)), mel = (a, b, t) => a + (b - a) * t, lis = (a, b, x) => { x = min(1, max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
 /* Les formes coûtent cher à sculpter : on ne le fait qu'une fois par espèce */
 const MEM = {}, garde = (k, f) => MEM[k] ||= f();
 const tirage = n => { let k = n; return () => (k = (k * 16807) % 2147483647) / 2147483647; };
@@ -153,3 +153,39 @@ export const CORPS = {
 };
 export const BETES = [LOUP, BOKUTO];
 export const gestesPigeon = PIGEON.gestes;
+
+/* ================= Les singes ailés de Wicked : de vrais singes, des ailes d'aigle, l'armure des gardes du Magicien ================= */
+/* Une grande aile d'aigle : rémiges écartées au bout. Elle bat fort quand la bête vole (userData.vol), sinon elle reste pliée */
+const aigle = (x, {p, l = 1.3, c, bouts, n = 15}) => deux(s => { const A = new T.Group(); A.position.set(s * p[0], p[1], p[2]); x.tronc.add(A); const B = new T.Group(); B.position.x = s * l * .42; A.add(B); const r = tirage(11);
+  const rang = (k, g) => garde(x.S.n + 'aigle' + k + s, () => { const L = []; for (let i = 0; i < n; i++) { const u = i / (n - 1), long = [1, .62, .36][k] * l * (g ? (.55 + u * .45) : (.9 - u * .5)) * .62, q = feuille(long, [.11, .1, .085][k], {creux: .2, pointe: 0, base: .75}); q.rotateX(PI); q.rotateZ((r() - .5) * .08); q.rotateY(PI / 2); q.rotateX(g ? (.35 + u * .55) : (.15 + u * .9)); q.translate(s * (.02 + k * .015), -k * .025, (g ? .12 : .2) - u * (g ? .5 : .62)); q.rotateZ(s * (g ? -.12 : .3)); L.push(q); } return tas(L); });
+  [A, B].forEach((G, g) => [0, 1, 2].forEach(k => x.au(G, rang(k, g), x.matiere([bouts, c[0], c[1]][k], 'poil', {side: T.DoubleSide}), g ? 0 : s * l * .2, 0, 0, [1, 1, 1], [0, 0, s * (g ? .1 : .02)])));
+  x.au(A, garde(x.S.n + 'epaule', () => fourrure(new T.SphereGeometry(.16, 16, 12), robe(c[1]), {n: 600, l: .06, larg: .016, couche: .85, grav: .4, nez: [0, .3, 1]})), matPelage(), s * .1, 0, .05, [1.5, .6, 1.2]);
+  x.anim.push((t, j, m) => { const v = x.g.userData.vol || 0, w = sin(t * 9 + s * 0), plie = 1 - v; A.rotation.set(-.35 * plie, s * (plie * 1.55), s * (v ? .25 + w * .7 : .12 + sin(t * .6) * .03)); B.rotation.set(0, s * plie * .45, s * (v ? -.15 - w * .35 : -.1)); }); });
+const VS = robe('#4c3a2e', [['#2a201a', 0, .25, -.2, .35, .3, .4, .6, .8], ['#7a6250', 0, -.25, .3, .25, .25, .25, .6, .5]], .14), PS = '#bfa08a';
+const tetesSinge = (co, ch) => x => {
+  const C = robe(co, [[PS, 0, -.035, .15, .1, .1, .09, .35], [PS, .05, .05, .13, .05, .045, .06, .4], ['#3a2c24', 0, .16, .04, .1, .06, .12, .5, .7]], .08);
+  const H = crane(x, {P: [['s', 0, .05, -.03, .155, .15, .16], ['S', .05, .075, .1, .07, .03, .05], ['s', 0, -.055, .1, .1, .085, .1], ['s', 0, -.1, .06, .085, .05, .08], ['S', .1, -.02, .02, .06, .07, .08]], k: .05, n: 72, coul: C, poil: {n: 5200, l: p => .02 + .035 * max(0, min(1, (.08 - p.z) / .1)) + (p.y < -.06 ? .02 : 0), larg: .0055, couche: .7, grav: .3, nez: [0, .1, .4], masque: p => p.z > .05 && p.y < .1 && abs(p.x) < .1 ? .0 : 1}});
+  oeil(x, H, {d: [.045, .055, .14], r: .022, iris: '#6a3a14', fond: '#140a06', paup: '#7a5848', ouv: .85, inc: .12, sort: .3, lueur: ch ? .25 : 0});
+  const pe = x.matiere(PS, 'vernis', {roughness: .55}), no = x.matiere('#2a1a14', 'vernis');
+  deux(s => { x.ha(S0(.012, 8), no, s * .014, -.04, H.pr(0, -.04, .3).z + .004, [1, .7, .6]); const q = new T.Group(); q.position.set(s * .155, .03, -.02); q.rotation.y = s * .4; x.head.add(q); x.au(q, S0(.05, 16), pe, 0, 0, 0, [.35, 1, .85]); x.au(q, S0(.036, 12), x.matiere('#8a6a5a', 'vernis'), s * .006, 0, .004, [.3, .8, .7]); });
+  trait(x, H, [[-.05, -.095, .17], [-.02, -.105, .18], [.02, -.105, .18], [.05, -.095, .17]], .004, no);
+  if (ch) { trait(x, H, [[.07, .12, .1], [.085, .07, .125], [.09, .02, .13]], .0045, x.matiere('#e0b0a0', 'vernis')); const K = new T.Group(); K.position.set(0, .09, -.03); x.head.add(K); const or = x.or, ac = x.matiere('#3a5a46', 'metal'); x.au(K, new T.SphereGeometry(.17, 30, 14, 0, TAU, 0, PI / 2), ac, 0, 0, 0, [1, .8, 1.05]); x.au(K, x.tor(.17, .012), or, 0, 0, 0, [1, 1.05, 1], [PI / 2, 0, 0]); for (let i = 0; i < 9; i++) x.au(K, x.box(.012, .09 - abs(i - 4) * .012, .05), or, 0, .14 + (4 - abs(i - 4)) * .006, -.13 + i * .035, 1, [0, 0, 0]); }
+  else { const K = new T.Group(); K.position.set(0, .14, -.01); x.head.add(K); x.au(K, x.cyl(.075, .08, .05, 24), x.matiere('#2f6a4a', 'soie'), 0, 0, 0); x.au(K, x.cyl(.083, .083, .012, 24), x.or, 0, -.022, 0); x.au(K, S0(.015, 8), x.or, 0, .035, 0); }
+};
+const corpsSinge = (ch) => ({h: .92, z: -.05, taille: ch ? 1.08 : .92, zoom: 1.1, vise: 1.6, dandine: .07, allure: 7.5, robe: VS, k: .12, ray: 1.3,
+  P: [['s', 0, -.12, 0, .26, .3, .22], ['s', 0, .2, .04, .29, .26, .24], ['s', 0, .36, .1, .12, .1, .1]], poil: {n: 7600, l: .06, larg: .0085, couche: .65, grav: .45, nez: [0, .8, .3], frise: .003},
+  membres: [{p: [.15, .58, .0], poil: {n: 700, l: .05}, seg: [{l: .3, r: .1, r2: .075, a: -.45}, {l: .3, r: .07, r2: .05, a: .55}], pied: main('#3a2c24', .075, '#1c1512', .0)}, {bras: 1, ecart: .3, p: [.3, 1.3, .1], poil: {n: 800, l: .055}, seg: [{l: .4, r: .085, r2: .065}, {l: .4, r: .065, r2: .05}], pied: main('#3a2c24', .08, '#1c1512', .0)}],
+  tete: [0, 1.6, .2, 1.45, .12], tetes: tetesSinge('#4c3a2e', ch),
+  f: x => { const ac = x.matiere(ch ? '#3a5a46' : '#2c4a3a', 'metal', {roughness: .35}), or = x.or;
+    /* l'armure des gardes : plastron, épaulières, ceinturon, et les plaques ouvertes dans le dos pour les ailes */
+    x.add(S0(.3, 28), ac, 0, .2, .1, [.96, .92, .62]); x.add(x.tor(.2, .016), or, 0, .45, .1, [1, .8, 1], [PI / 2, 0, 0]); for (let i = 0; i < 3; i++) x.add(x.box(.26 - i * .04, .012, .02), or, 0, .26 - i * .1, .3 - i * .006); x.add(S0(.05, 12), or, 0, .33, .29);
+    deux(s => { x.add(S0(.12, 18), ac, s * .29, .36, .05, [1.1, .7, 1.1], [0, 0, s * -.4]); x.add(x.tor(.11, .01), or, s * .29, .33, .05, [1.1, 1.1, 1], [PI / 2, 0, s * -.4]); x.add(x.box(.12, .16, .02), ac, s * .13, .2, -.22, 1, [.2, s * -.4, 0]); });
+    x.add(x.tor(.27, .03), x.matiere('#4a2a1c', 'cuir'), 0, -.12, .0, [1, .82, 1], [PI / 2, 0, 0]); x.add(x.box(.08, .06, .02), or, 0, -.12, .23);
+    if (ch) { const c = x.matiere('#7a1a24', 'velours', {side: T.DoubleSide}); x.add(garde('capeCh', () => { const g = new T.PlaneGeometry(.62, .8, 8, 10), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const X = p.getX(i), Y = p.getY(i); p.setZ(i, -abs(X) * .35 + sin(X * 14) * .025 - (.4 - Y) * .1); } g.computeVertexNormals(); return g; }), c, 0, .02, -.3, 1, [.18, PI, 0]); }
+    aigle(x, {p: [.14, .32, -.2], l: ch ? 1.55 : 1.3, c: ['#3a2a20', '#5a4232'], bouts: '#1a120e'});
+    souple(x, x.tronc, {p: [0, -.3, -.2], r: [1.9, 0, 0], n: 12, l: .1, r0: .04, r1: .018, mat: x.matiere('#3a2c24', 'poil'), f: (t, i) => [i > 6 ? -.18 : .05, sin(t * 1.6 - i * .4) * .12]});
+    bulle(x, ch ? ['Je suis Chester.', 'Vous ne passerez pas.', 'Elle vous attend.'] : ['Hou hou !', 'Hiiii !', 'Ouh ouh ah !'], {f: '#2a2a1e', c: '#e8d8a8', y: 2.4});
+  }});
+const SINGE = {n: 'PNJ singe ailé', x: 1, g: 'PNJ', o: {peau: '#4c3a2e'}, haut: ['#2c4a3a', 'metal'], gestes: ['regarde', 'renifle', 'danse', 'regarde'], crea: corpsSinge(0)};
+const CHESTER = {n: 'Chester', g: 'Les dingos', o: {peau: '#4c3a2e'}, haut: ['#3a5a46', 'metal'], gestes: ['rugit', 'regarde', 'renifle', 'regarde'], crea: corpsSinge(1)};
+export const SINGES = [SINGE, CHESTER];

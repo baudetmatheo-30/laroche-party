@@ -10,6 +10,11 @@ export function bruitages(sortie) {
 /* Musique : morceaux de Kevin MacLeod (incompetech.com), licence CC BY 3.0, lus depuis Wikimedia Commons. */
 const MW = 'https://upload.wikimedia.org/wikipedia/commons/', PISTES = {
   bossa: ['Bossa Antigua', 'Posée', MW + '6/60/Bossa_Antigua_%28ISRC_USUAN1700069%29.mp3'], lobby: ['Lobby Time', 'Jazz d\'hôtel', MW + 'e/e9/Lobby_Time_%28ISRC_USUAN1600054%29.mp3'], local: ['Local Forecast - Elevator', 'Ascenseur', MW + '9/9f/Local_Forecast_-_Elevator_%28ISRC_USUAN1300012%29.mp3'],
-  lent: ['Local Forecast - Slower', 'Très calme', MW + '0/04/Local_Forecast_-_Slower_%28ISRC_USUAN1300011%29.mp3'], carefree: ['Carefree', 'Joyeuse', MW + 'f/f5/Carefree_%28ISRC_USUAN1400037%29.mp3'], canard: ['Fluffing a Duck', 'Dessin animé', MW + '2/27/Fluffing_a_Duck_%28ISRC_USUAN1100768%29.mp3']
-}, MODES = {salon: 'bossa', jeu: 'lent', show: 'lobby', ile: 'carefree', manoir: 'lent', besancon: 'local', paris: 'bossa', montagne: 'carefree', chine: 'local', wicked: 'bossa', nuit: 'lent'};
+  lent: ['Local Forecast - Slower', 'Très calme', MW + '0/04/Local_Forecast_-_Slower_%28ISRC_USUAN1300011%29.mp3'], carefree: ['Carefree', 'Joyeuse', MW + 'f/f5/Carefree_%28ISRC_USUAN1400037%29.mp3'], canard: ['Fluffing a Duck', 'Dessin animé', MW + '2/27/Fluffing_a_Duck_%28ISRC_USUAN1100768%29.mp3'], wicked: ['Wicked', 'La comédie musicale', null]
+}, MODES = {salon: 'bossa', jeu: 'lent', show: 'lobby', ile: 'carefree', manoir: 'lent', besancon: 'local', paris: 'bossa', montagne: 'carefree', chine: 'local', wicked: 'wicked', nuit: 'lent'};
+/* La carte Wicked chante : les extraits officiels (Apple Music, 30 s) des chansons du film, les uns après les autres */
+const LISTES = {wicked: [1772364493, 1772364495, 1772364643, 1772364626, 1772364779, 1772364795]}, LUES = {};
+const liste = k => LUES[k] ||= fetch(`https://itunes.apple.com/lookup?country=FR&id=${LISTES[k].join(',')}`).then(x => x.json()).then(r => LISTES[k].map(id => r.results.find(x => x.trackId === id)?.previewUrl).filter(Boolean)).catch(() => (delete LUES[k], []));
+/* met la piste k dans le lecteur ; jouer() relance la lecture quand c'est permis */
+export function mettrePiste(mu, k, jouer) { mu.onended = null; mu.dataset.k = k; const ids = LISTES[k]; mu.loop = !ids; if (!ids) { mu.src = PISTES[k][2]; return; } mu.removeAttribute('src'); liste(k).then(L => { if (mu.dataset.k !== k || !L.length) return; let n = rnd(L.length); const suite = () => { if (mu.dataset.k !== k) return; mu.src = L[n]; n = (n + 1) % L.length; jouer(); }; mu.onended = suite; suite(); }); }
 export {PISTES, MODES};

@@ -1,11 +1,11 @@
 /* La montagne et la Chine */
 import * as T from 'three';
-import {socle, fumee, feu, crete, al, entre, un, ss, mix, fbm, bruit, M, cyl, box, toile, PI, TAU} from './decor.js?v=9';
-import {photo, poserScan, semerScan} from './rendu.js?v=9';
-import {chantier, mats} from './bati.js?v=9';
-import {ligne, panneau, gens} from './vie.js?v=9';
-import {piece, ecrit, modele} from './objets.js?v=9';
-import {C, BP, BS, ROC, maille, ruban, cascade, coffre, bord, neon} from './pieces.js?v=9';
+import {socle, fumee, feu, crete, al, entre, un, ss, mix, fbm, bruit, M, cyl, box, toile, PI, TAU} from './decor.js?v=10';
+import {photo, poserScan, semerScan} from './rendu.js?v=10';
+import {chantier, mats} from './bati.js?v=10';
+import {ligne, panneau, gens} from './vie.js?v=10';
+import {piece, ecrit, modele} from './objets.js?v=10';
+import {C, BP, BS, ROC, maille, ruban, cascade, coffre, bord, neon} from './pieces.js?v=10';
 
 /* ---------- LE MONT LAROCHE ---------- */
 export function montagne() {

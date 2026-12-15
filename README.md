@@ -34,7 +34,7 @@ Jeux : Le Grand Plateau (sept cartes), Le Grand Show, Quiz éclair, Blind test, 
 - `js/gestes.js` : les petites animations de chacun
 - `js/roles.js` : les rôles du Loup-garou, leurs textes, leurs couleurs et le mode d'emploi lu sur le téléphone
 
-Musique de fond : morceaux de Kevin MacLeod (incompetech.com), licence Creative Commons BY 3.0, lus depuis Wikimedia Commons.
+Musique de fond : morceaux de Kevin MacLeod (incompetech.com), licence Creative Commons BY 3.0, lus depuis Wikimedia Commons. Sur la carte Wicked, extraits officiels de 30 secondes des chansons du film (catalogue Apple), rien n’est hébergé ici.
 
 Les personnalités politiques et les célébrités du jeu sont des parodies : leurs scènes et leurs répliques sont inventées.
 
