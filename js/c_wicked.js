@@ -1,13 +1,14 @@
 /* WICKED : du village des Munchkins au château d'Elphaba, par la route de brique jaune.
    Quatre lieux (village, Shiz, Cité d'Émeraude, château) et, entre chacun, la même route, brique par brique. */
+import {scenes} from './noir.js?v=11';
 import * as T from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
-import {socle, fumee, feu, crete, toile, al, entre, un, ss, mix, fbm, M, cyl, box, PI, TAU} from './decor.js?v=10';
-import {photo} from './rendu.js?v=10';
-import {chantier, mats} from './bati.js?v=10';
-import {panneau} from './vie.js?v=10';
-import {modele, piece} from './objets.js?v=10';
-import {C, maille, bord, ROC, BS, BP, neon} from './pieces.js?v=10';
+import {socle, fumee, feu, crete, toile, al, entre, un, ss, mix, fbm, M, cyl, box, PI, TAU} from './decor.js?v=11';
+import {photo} from './rendu.js?v=11';
+import {chantier, mats} from './bati.js?v=11';
+import {panneau} from './vie.js?v=11';
+import {modele, piece} from './objets.js?v=11';
+import {C, maille, bord, ROC, BS, BP, neon} from './pieces.js?v=11';
 const {sin, cos, hypot, abs, max, min, round, floor, atan2, asin} = Math;
 const VI = [-44, 44], SH = [26, 21], EM = [36, -23], CH = [-47.4, -59.5];
 const tour = (P, n = 28, deforme = null) => { const g = new T.LatheGeometry(new T.SplineCurve(P.map(p => new T.Vector2(...p))).getPoints(P.length * 4).map(p => new T.Vector2(max(0, p.x), p.y)), n); if (deforme) { const p = g.attributes.position; for (let i = 0; i < p.count; i++) p.setXYZ(i, ...deforme(p.getX(i), p.getY(i), p.getZ(i))); g.computeVertexNormals(); } return g; };
@@ -129,6 +130,7 @@ export function wicked() {
   K.finir();
 
   /* ---------- La forêt sombre, puis la campagne d'Oz ---------- */
+  scenes(W);
   const ROCN = ROC('rock_face', {teinte: '#7c7688', clair: .9}), aut = (x, z) => W.libre(x, z, 1.05) && W.vide(x, z, 1.1); { const L = W.semer(70, (x, y, z, d, p) => d > 3 && sombre(x, z) > .45 && p < 1.2 && aut(x, z) && dC(x, z) > 11, () => ({s: entre(.6, 1.05), rz: entre(-.12, .12)})), m = fl.eChene.clone(); m.onBeforeCompile = fl.eChene.onBeforeCompile; m.customProgramCacheKey = fl.eChene.customProgramCacheKey; m.color.set('#6a6072'); [0, 1, 2].forEach(i => W.inst(fl.chene[i].bois, m, L.filter((_, k) => k % 3 === i))); L.forEach(p => W.reserver(p.x, p.z, 1)); }
   W.planter(W.semer(60, (x, y, z, d, p) => d > 3 && sombre(x, z) > .25 && p < 1 && aut(x, z) && dC(x, z) > 12, () => ({s: entre(.7, 1.1)})), {f: 'sapin', m: fl.mPin, e: fl.ePin, t: ['#8a9a9a', '#7a7f96', '#9a90a8']}); W.rochers(60, (x, y, z, d) => d > 3 && sombre(x, z) > .3 && W.libre(x, z, .7) && W.vide(x, z, .5), ROCN, 2.4);
   for (const [i, c] of [[62, 3], [67, -3], [72, 3.2], [76, -3]]) { const [x, y, z] = bord(W, i, c); fumee(W, [x, y, z], {n: 6, haut: 1.4, large: 2.4, r0: 2, r1: 5, v: .05, c: '#8a78b0', op: .22, vx: .6}); }

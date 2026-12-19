@@ -1,11 +1,12 @@
 /* L'île Laroche : volcan, cascade, jungle, plage, phare */
+import {scenes} from './noir.js?v=11';
 import * as T from 'three';
-import {socle, flore, fumee, feu, crete, toile, al, entre, un, graine, ss, mix, fbm, bruit, hs, M, cyl, box, U, PI, TAU, FONT} from './decor.js?v=10';
-import {photo, poserScan, semerScan, image} from './rendu.js?v=10';
-import {chantier, tourEiffel, mats} from './bati.js?v=10';
-import {ligne, panneau, gens, place, enseigne, danseurs, habiller} from './vie.js?v=10';
-import {piece, ecrit, modele, perso} from './objets.js?v=10';
-import {C, BP, BS, ROC, maille, ruban, LAVE, cascade, bateau, coffre} from './pieces.js?v=10';
+import {socle, flore, fumee, feu, crete, toile, al, entre, un, graine, ss, mix, fbm, bruit, hs, M, cyl, box, U, PI, TAU, FONT} from './decor.js?v=11';
+import {photo, poserScan, semerScan, image} from './rendu.js?v=11';
+import {chantier, tourEiffel, mats} from './bati.js?v=11';
+import {ligne, panneau, gens, place, enseigne, danseurs, habiller} from './vie.js?v=11';
+import {piece, ecrit, modele, perso} from './objets.js?v=11';
+import {C, BP, BS, ROC, maille, ruban, LAVE, cascade, bateau, coffre} from './pieces.js?v=11';
 /* ---------- L'ÎLE ---------- */
 export function ile() {
     const VX = -8, VZ = -20, VH = 39, cote = a => 60 + 3 * Math.sin(a * 3 + .4) + 2.2 * Math.sin(a * 7 + 1) + 1.3 * Math.sin(a * 13), riv = (x, z) => { const t = ss(10, 62, z), c = -20 + Math.sin(z * .16) * 2.2 - t * 9; return z < 11 ? Math.hypot(x + 20, z - 11) - 2.2 : Math.abs(x - c) - 2.1 - t * 1.6; };
@@ -37,6 +38,7 @@ export function ile() {
     { const [x, z, a] = pres(59, 0), y = W.pts[59].y, A = new T.Group(), K = ['#e8452c', '#ffc83d', '#1f9fb0', '#fff5e0', '#c0379a']; A.position.set(x, y, z); A.rotation.y = a; g.add(A); for (const s of [-1, 1]) { maille(A, cyl(.1, .15, 6, 10), BS(), s * 2.2, 2.6, 0); for (let i = 0; i < 4; i++) { const f = maille(A, new T.PlaneGeometry(1.9, .62, 12, 1).translate(.95, 0, 0), M(K[(i + (s > 0 ? 2 : 0)) % 5], {side: T.DoubleSide}), s * 2.2, 5.2 - i * .85, 0), p = f.geometry.attributes.position, b = p.array.slice(); W.tics.push(t => { for (let k = 0; k < p.count; k++) p.setZ(k, Math.sin(b[k * 3] * 3.4 - t * 8 + i) * .2 * b[k * 3]); p.needsUpdate = true; f.rotation.y = .3 + Math.sin(t * .7 + i) * .12; }); } } }
     CH.finir();
     /* végétation : jungle dense, palmiers au bord de l'eau */
+  scenes(W);
     const ok = (x, z, m = 1.1) => W.libre(x, z, m) && W.vide(x, z, 1.2), pal = W.semer(120, (x, y, z, d, p) => y > .9 && y < 5 && d > 5.2 && p < .8 && ok(x, z) && !(z > 36 && Math.abs(x + 1) < 9) && (y < 3.2 || al() < .2)); for (const [x, z, s] of [[-13, 53, 1.25], [-17, 49.5, 1.1], [12.8, 47, 1.2], [18, 49, 1.3], [6.8, 43.5, 1.15], [-8, 42, 1.2]]) pal.push({x, z, y: hauteur(x, z), s}); W.palmiers(pal.filter(p => W.dist(p.x, p.z) > 4.6));
     W.planter(W.semer(260, (x, y, z, d, p) => y > 3 && d > 3.3 && p < 1.15 && pv(x, z) > 17 && ok(x, z, 1.25) && fbm(x * .07 + 3, z * .07) > .36, () => ({s: entre(.62, 1.12)})), {t: ['#ffffff', '#d4e8a8', '#f0f0b0', '#b9d696']});
     W.planter(W.semer(90, (x, y, z, d, p) => y > 2.4 && d > 2.8 && p < 1 && pv(x, z) > 20 && ok(x, z), () => ({s: entre(.5, .85)})), {f: 'jeune', m: fl.mFrene});

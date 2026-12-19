@@ -2,10 +2,10 @@
    Même interface que perso.js : un groupe avec userData.tete et userData.tick(temps, joie, marche). */
 import * as T from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
-import {GESTES, HABITUDES, chef} from './gestes.js?v=10';
-import {enAplats, encrer} from './fauve.js?v=10';
-import {beteJoueur} from './lila.js?v=10';
-import {creature} from './betes.js?v=10';
+import {GESTES, HABITUDES, chef} from './gestes.js?v=11';
+import {enAplats, encrer} from './fauve.js?v=11';
+import {beteJoueur} from './lila.js?v=11';
+import {creature} from './betes.js?v=11';
 const PI = Math.PI, TAU = PI * 2, {sin, cos, abs, min, max, sqrt, exp} = Math, lis = (a, b, x) => { x = min(1, max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); }, mel = (a, b, t) => a + (b - a) * t;
 let gr = 1; const al = () => { gr = (gr * 16807) % 2147483647; return (gr - 1) / 2147483646; }, semer = n => { gr = (n * 7919 + 13) % 2147483646 + 1; }, entre = (a, b) => a + (b - a) * al();
 const toile = (w, h, f) => { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d'), w, h); return c; };
@@ -47,11 +47,17 @@ export const tube = (P, r, n = 8) => new T.TubeGeometry(new T.CatmullRomCurve3(P
 /* ---------- Tête sculptée (rayon ~ .23, centre à l'origine, regard vers +z) ---------- */
 const g2 = (x, y, a, b) => exp(-(x * x) / (a * a) - (y * y) / (b * b));
 const OX = .078, OY = .022; /* position des yeux */
+/* Le contour du visage : des joues pleines jusqu'à l'angle de la mâchoire, puis un menton arrondi, jamais une pointe.
+   Renvoie [largeur à cette hauteur, resserrement vers le bas] */
+const COT = [[0, 1], [.25, .97], [.43, .885], [.6, .775], [.78, .63], [.9, .5], [1, .4]];
+const contour = (y, o) => { if (y >= 0) return [sqrt(max(.0004, 1 - y * y)), 1]; const u = min(1, -y), m = o.masc ?? .5; let i = 1; while (i < COT.length - 1 && COT[i][0] < u) i++; const [a, A] = COT[i - 1], [b, B] = COT[i], t = (u - a) / (b - a), w = A + (B - A) * t * t * (3 - 2 * t) * .5 + (B - A) * t * .5; return [max(.02, (w + lis(.2, .65, u) * ((m - .5) * .1 + (o.carre || 0) * .06 + (o.gros || 0) * .14 - (o.fin || 0) * .035)) * sqrt(max(0, 1 - u ** 9))), 1]; };
+/* Le bas du visage est plus court que le haut : de la bouche au menton, il y a moins que des yeux à la bouche */
+const MB = .76, descend = Y => Y > -.1 ? Y : -.1 + (Y + .1) * MB, remonte = Y => Y > -.1 ? Y : -.1 + (Y + .1) / MB;
 function sculpter(v, o) {
   /* v : direction unitaire → point de la peau */
   let {x, y, z} = v; const f = lis(-.1, .45, z), gros = o.gros || 0, fin = o.fin || 0, age = o.age || 0, masc = o.masc ?? .5;
-  let px = x * .188, py = y * .25, pz = z * .222; if (z < 0) pz *= 1.05;
-  const bas = lis(.1, -.95, y), joue = 1 - bas * (.36 - masc * .1 - gros * .16 + fin * .05); px *= joue; pz *= 1 - bas * .1 * (1 - f); if (y > .2) px *= 1 + .05 * lis(.2, .7, y); py += y < -.55 ? -.012 * masc * f : 0;
+  const [ct, joue] = contour(y, o), pl = ct / max(.02, sqrt(max(0, 1 - y * y))), bas = lis(.1, -.95, y); let px = x * .188 * pl * joue, py = descend(y * .25), pz = z * .222 * mel(1, pl, lis(-.35, .25, z)); if (z < 0) pz *= 1.05;
+  pz *= 1 - bas * .1 * (1 - f); if (y > .2) px *= 1 + .05 * lis(.2, .7, y); py += y < -.55 ? -.012 * masc * f : 0;
   const X = px, Y = py, sX = abs(X); let d = 0;
   d += f * (.014 + masc * .009) * g2(sX - .065, Y - .062, .06, .021); /* arcade */
   d -= f * .029 * g2(sX - OX, Y - OY, .036, .026); /* orbite */
@@ -62,7 +68,7 @@ function sculpter(v, o) {
   const nl = o.nez ?? 1, nt = lis(.065, -.04, Y) * lis(-.085, -.048, Y); d += f * nl * (.052 * nt * exp(-(X * X) / (.0155 + .01 * nt) ** 2) + .012 * g2(X, Y + .046, .024, .018) + .019 * g2(sX - .021, Y + .052, .011, .012)); /* nez, narines */
   d += f * .011 * g2(X, Y + .108, .062, .036); /* bouche */
   const le = o.levres ?? .6, ym = Y + .107; d += f * le * (.012 * g2(sX - .012, ym - .0095, .026, .0075) + .015 * g2(X, ym + .0115, .027, .0095)) - f * .011 * exp(-(ym * ym) / .0032 ** 2) * lis(.052, .035, sX); d -= f * .004 * g2(X, Y + .079, .006, .012);
-  d -= f * .006 * g2(X, Y + .145, .035, .009); d += f * (.014 + masc * .009) * g2(X, Y + .182, .04, .028); d += masc * .010 * f * g2(sX - .085, Y + .155, .035, .035); /* menton, mâchoire */
+  d -= f * .006 * g2(X, Y + .145, .035, .009); d += f * (.013 + masc * .007) * g2(X, Y + .19, .034, .022); d += (.004 + masc * .012) * f * g2(sX - .105, Y + .13, .03, .026); d -= .007 * g2(sX - .16, Y - .07, .04, .045); /* menton, mâchoire */
   if (age) { d -= f * age * .006 * g2(sX - .058 - (Y + .07) * -.35, Y + .078, .006, .035); d -= f * age * .0045 * g2(sX - OX, Y + .012, .034, .005); d += age * f * .002 * sin(Y * 420) * lis(.085, .11, Y) * lis(.12, .05, sX); }
   if (o.ouvre) { const b = f * o.ouvre * exp(-(((X) / .036) ** 4) - (((Y + .118) / .036) ** 4)); d -= b * .075; }
   const n = Math.hypot(x * 1.15, y, z); return new T.Vector3(px + d * x * .55 / n, py + d * y * .25 / n, pz + d * max(.3, z) / n);
@@ -73,12 +79,12 @@ function tete(o) {
   for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const a = j * (nx + 1) + i, b = a + nx + 1; I.push(a, b, a + 1, b, b + 1, a + 1); } const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(U, 2)); g.setIndex(I); g.computeVertexNormals(); return g;
 }
 /* La peau est peinte dans l'espace du visage : X, Y en mètres → pixels */
-const inv = (X, Y) => { /* direction approchée d'un point du visage */ const y = max(-.98, min(.98, Y / .25)), bas = lis(.1, -.95, y), x = X / (.188 * (1 - bas * .3)), s = sqrt(1 - y * y); return [.5 + Math.asin(max(-1, min(1, x / s))) / TAU, 1 - Math.acos(y) / PI]; };
+const inv = (X, Y, o) => { /* direction approchée d'un point du visage */ const y = max(-.98, min(.98, remonte(Y) / .25)), [s, k] = contour(y, o), x = X / (.188 * k); return [.5 + Math.asin(max(-1, min(1, x / s))) / TAU, 1 - Math.acos(y) / PI]; };
 function teint(o) {
   const W = 1024, H = 1024, c0 = new T.Color(o.peau), hx = (c, k, m = null) => { const q = c.clone(); if (m) q.lerp(new T.Color(m), .35); q.multiplyScalar(k); return '#' + q.getHexString(); };
   const c = toile(W, H, g => {
     g.fillStyle = o.peau; g.fillRect(0, 0, W, H); for (let i = 0; i < 900; i++) { g.globalAlpha = .05; g.fillStyle = hx(c0, i % 2 ? .82 : 1.12); g.beginPath(); g.arc(al() * W, al() * H, entre(6, 40), 0, 7); g.fill(); } for (let i = 0; i < 5000; i++) { g.globalAlpha = .08; g.fillStyle = i % 2 ? '#000' : '#fff'; g.fillRect(al() * W, al() * H, 1.4, 1.4); } g.globalAlpha = 1;
-    const pt = (X, Y) => { const [u, v] = inv(X, Y); return [u * W, (1 - v) * H]; }, ech = W / (TAU * .19), flou = (X, Y, rx, ry, col, a = 1) => { const [x, y] = pt(X, Y); g.save(); g.translate(x, y); g.scale(rx * ech, ry * H / (PI * .25)); const q = g.createRadialGradient(0, 0, 0, 0, 0, 1); q.addColorStop(0, col); q.addColorStop(1, col.slice(0, 7) + '00'); g.globalAlpha = a; g.fillStyle = q; g.beginPath(); g.arc(0, 0, 1, 0, 7); g.fill(); g.restore(); };
+    const pt = (X, Y) => { const [u, v] = inv(X, Y, o); return [u * W, (1 - v) * H]; }, ech = W / (TAU * .19), flou = (X, Y, rx, ry, col, a = 1) => { const [x, y] = pt(X, Y); g.save(); g.translate(x, y); g.scale(rx * ech, ry * H / (PI * .25)); const q = g.createRadialGradient(0, 0, 0, 0, 0, 1); q.addColorStop(0, col); q.addColorStop(1, col.slice(0, 7) + '00'); g.globalAlpha = a; g.fillStyle = q; g.beginPath(); g.arc(0, 0, 1, 0, 7); g.fill(); g.restore(); };
     const ro = o.rose || '#d9483b', sang = .16 + (o.couperose || 0) * .35; for (const s of [-1, 1]) { flou(s * .098, -.045, .055, .04, ro, sang); flou(s * OX, OY, .05, .034, o.cernes || hx(c0, .55, '#5a2a30'), o.fatigue ? .5 : .28); flou(s * .18, -.0, .03, .05, ro, .2); } flou(0, -.048, .03, .022, ro, sang + .06); flou(0, .13, .1, .05, hx(c0, 1.15), .25); flou(0, -.185, .05, .03, ro, .1);
     if (o.fard) for (const s of [-1, 1]) { flou(s * OX, OY + .018, .046, .024, o.fard, .85); flou(s * (OX + .02), OY + .018, .03, .02, o.fard, .6); }
     if (o.blush) for (const s of [-1, 1]) flou(s * .1, -.035, .045, .028, o.blush, .5);
@@ -97,8 +103,8 @@ export const iris = (c, scl = '#f3efe9', fente = 0) => { const t = new T.CanvasT
 
 /* ---------- Cheveux : des mèches qui suivent le crâne ---------- */
 /* racines(v) dit si une mèche pousse là ; chemin(v) donne la direction de coiffage */
-export function poils({o, n = 420, seg = 7, larg = .016, ep = .007, l = .2, grav = .5, racine, sens, boucle = 0, desordre = .12, colle = .012, fin = 0, graine = 3}) {
-  n = Math.round(n * .98); larg *= .94; seg = min(seg, 6); semer(graine); const G = []; let i = 0, essais = 0; const or = new T.Vector3(), t1 = new T.Vector3(), no = new T.Vector3(), bi = new T.Vector3();
+export function poils({o, n = 420, seg = 7, larg = .016, ep = .007, l = .2, grav = .5, racine, sens, boucle = 0, desordre = .12, colle = .012, fin = 0, graine = 3, segMax = 6}) {
+  n = Math.round(n * .98); larg *= .94; seg = min(seg, segMax); semer(graine); const G = []; let i = 0, essais = 0; const or = new T.Vector3(), t1 = new T.Vector3(), no = new T.Vector3(), bi = new T.Vector3();
   while (i < n && essais++ < n * 14) {
     const y = 1 - 2 * al(), a = al() * TAU, s = sqrt(1 - y * y), v = new T.Vector3(sin(a) * s, y, cos(a) * s), pr = racine(v); if (!pr || al() > pr) continue; i++;
     const P = []; let p = sculpter(v, o), L = (typeof l === 'function' ? l(v) : l) * entre(.8, 1.15), h = colle * entre(.5, 1.5); or.copy(v); p.addScaledVector(v, h * .5); const dir = sens(v).clone(); dir.x += (al() - .5) * desordre * 2; dir.y += (al() - .5) * desordre * 2; dir.z += (al() - .5) * desordre * 2; dir.addScaledVector(v, -dir.dot(v) * .8).normalize(); const ph = al() * TAU;
@@ -131,7 +137,7 @@ export const COUPES = {
 const BARBES = {
   courte: {n: 900, larg: .006, ep: .004, l: .03, grav: .4, seg: 3}, pleine: {n: 800, larg: .011, ep: .006, l: .09, grav: .5, seg: 5}, longue: {n: 820, larg: .014, ep: .008, l: .24, grav: .5, seg: 8, boucle: .004}, bouc: {n: 220, larg: .010, ep: .006, l: .1, grav: .5, seg: 5}, moustache: {n: 130, larg: .010, ep: .007, l: .07, grav: .28, seg: 5}, favoris: {n: 360, larg: .011, ep: .007, l: .06, grav: .35, seg: 4}
 };
-const zoneB = (k, v) => { const p = {x: abs(v.x) * .17, y: v.y * .25}, mou = v.z > .55 && p.y < -.066 && p.y > -.098 && p.x < .05, men = v.z > .2 && p.y < -.128 - (p.x < .04 ? .006 : -.03 * lis(.05, .12, p.x)) && v.y > -.95, jo = v.z > .1 && v.z < .85 && p.x > .085 && p.y < -.035 && v.y > -.85; return k === 'moustache' ? mou : k === 'bouc' ? (v.z > .6 && p.x < .035 && p.y < -.128 && v.y > -.93) || mou : k === 'favoris' ? jo && p.x > .1 : mou || men || jo; };
+const zoneB = (k, v) => { const p = {x: abs(v.x) * .17 * contour(v.y, {})[0] / max(.02, sqrt(max(0, 1 - v.y * v.y))), y: descend(v.y * .25)}, mou = v.z > .55 && p.y < -.066 && p.y > -.098 && p.x < .05, men = v.z > .2 && p.y < -.128 - (p.x < .04 ? .006 : -.03 * lis(.05, .12, p.x)) && v.y > -.95, jo = v.z > .1 && v.z < .85 && p.x > .085 && p.y < -.035 && v.y > -.85; return k === 'moustache' ? mou : k === 'bouc' ? (v.z > .6 && p.x < .035 && p.y < -.128 && v.y > -.93) || mou : k === 'favoris' ? jo && p.x > .1 : mou || men || jo; };
 
 /* ---------- Le personnage ---------- */
 /* Corps de référence : sol = 0, hanches 1.28, épaules 2.02, tête centrée à 2.42, sommet 2.68 */
@@ -188,21 +194,24 @@ export function makeHumain(S) {
   const api = {g, body, tronc, head, bras, legs, add, ha, au, me, matiere, gaine, sph, cyl, cap, box, tor, cone, tube, sk, or, acier, H, B, C, o, c, lg, anim, poils, matPoil, sculpter, peauA: (x, y, z) => sculpter(V3(x, y, z).normalize(), o), tenir(i, f) { const h = new T.Group(); h.position.set(0, -.06, .0); bras[i].userData.main.add(h); f(h, (geo, m, ...r) => au(h, geo, typeof m === 'string' ? matiere(m, 'brut') : m, ...r)); bras[i].userData.tient = 1; return h; }};
   S.f?.(api);
   const taille = S.taille || 1; body.scale.setScalar(taille); g.userData.tete = (TE + ab) * taille; g.userData.zoom = .78; g.userData.humain = 1;
+  /* Chaque articulation suit sa cible avec un peu d'inertie : les bouts (avant-bras) arrivent après les racines (épaules) */
+  const suivi = [], suivre = (q, k) => suivi.push({q, k, r: q.rotation.clone()}); let tav = null, yav = 0;
+  const fluide = t => { const dt = tav == null ? 1 : t - tav; tav = t; const net = dt < 0 || dt > .2; for (const j of suivi) { const a = j.q.rotation, b = j.r; if (net) b.copy(a); else { const f = 1 - exp(-dt * j.k); b.x += (a.x - b.x) * f; b.y += (a.y - b.y) * f; b.z += (a.z - b.z) * f; a.copy(b); } } yav = net ? body.position.y : yav + (body.position.y - yav) * (1 - exp(-dt * 22)); body.position.y = yav; };
   const geste = chef(S.gestes || (HABITUDES[S.n] || 'regarde').split(' ')); let blink = 1.5 + Math.random() * 3; const ph = Math.random() * 6, pose = S.pose || [];
   const faire = g.userData.corps = (q, k) => { if (q.tete) { head.rotation.x += q.tete[0] * k; head.rotation.y = mel(head.rotation.y, q.tete[1], k); head.rotation.z += q.tete[2] * k; } [q.g, q.d].forEach((P, i) => { const b = bras[i], A = b.userData.coude, s = i ? 1 : -1; if (!P || (b.userData.tient && !S.libre)) return; b.rotation.x = mel(b.rotation.x, P[0], k); b.rotation.z = mel(b.rotation.z, s * P[1], k); A.rotation.x = mel(A.rotation.x, P[2], k); A.rotation.z = mel(A.rotation.z, P[3] || 0, k); }); if (!assis) { body.position.y += (q.y || 0) * k * taille; body.rotation.y += (q.tour || 0) * k; body.rotation.x += (q.pli || 0) * k; tronc.rotation.z += (q.hanche || 0) * k; } };
   g.userData.tick = (t, joie = 0, marche = 0) => {
-    const w = t * 8.6 + ph, bal = sin(w), re = sin(t * 1.9 + ph); body.position.y = (assis ? 0 : joie ? abs(sin(t * 6.5 + ph)) * .26 : marche ? abs(cos(w)) * .045 : 0) * taille; body.rotation.x = marche && !assis ? .05 : 0; body.rotation.y = marche ? bal * .06 : 0; tronc.rotation.z = marche ? bal * .018 : re * .004; torse.scale.z = 1 + re * .012;
-    head.rotation.set(sin(t * .7 + ph) * .04 + (S.penche || 0), sin(t * .55 + ph) * .18, sin(t * .9 + ph) * .03);
-    legs.forEach((l, i) => { const q = i ? 1 : -1; l.rotation.x = marche ? -bal * q * .56 : joie ? -.1 : 0; l.userData.g.rotation.x = marche ? max(0, cos(w) * q) * .9 + .06 : joie ? abs(cos(t * 6.5 + ph)) * .3 : 0; l.rotation.z = marche ? 0 : q * .035; });
-    bras.forEach((b, i) => { const q = i ? 1 : -1, P = pose[i], A = b.userData.coude; if (joie && !(b.userData.tient && S.calme)) { b.rotation.set(0, 0, q * (2.55 + sin(t * 11 + i) * .2)); A.rotation.x = -.35; } else if (P) { b.rotation.set(P[0] + (marche ? bal * q * .2 : 0), 0, q * P[1] + re * .01); A.rotation.x = P[2]; A.rotation.z = P[3] || 0; } else { b.rotation.set(marche ? bal * q * .55 : .04, 0, q * (.13 + re * .012)); A.rotation.x = marche ? -.45 : -.16; } });
+    const w = t * 8.2 + ph, bal = sin(w), re = sin(t * 1.9 + ph), po = sin(t * .53 + ph * 1.7) + .4 * sin(t * 1.21 + ph); body.position.y = (assis ? 0 : joie ? sin(t * 6.5 + ph) ** 2 * .26 : marche ? cos(w) ** 2 * .05 : 0) * taille; body.rotation.x = marche && !assis ? .06 + cos(w * 2) * .012 : 0; body.rotation.y = marche ? bal * .1 : po * .03; body.rotation.z = marche || assis ? 0 : po * .011; tronc.rotation.z = marche ? -cos(w) * .035 : re * .004 - po * .02; tronc.rotation.y = marche ? -bal * .07 : po * .015; tronc.rotation.x = joie || marche ? 0 : re * .007; torse.scale.z = 1 + re * .012;
+    { const c = t * .24 + ph, n = Math.floor(c), al2 = q => { const x = sin(q * 78.233 + ph) * 43758.5; return x - Math.floor(x) - .5; }, e = lis(.0, .22, c - n); head.rotation.set(sin(t * .7 + ph) * .03 + mel(al2(n), al2(n + 1), e) * .1 + (S.penche || 0) + (marche ? -.04 : 0), marche ? -bal * .05 : mel(al2(n + .3), al2(n + 1.3), e) * .62, sin(t * .9 + ph) * .025 + (marche ? cos(w) * .03 : mel(al2(n + .6), al2(n + 1.6), e) * .09)); }
+    legs.forEach((l, i) => { const q = i ? 1 : -1; const u = cos(w - .35) * q; l.rotation.x = marche ? -bal * q * .54 - max(0, u) * .16 : joie ? -.1 - cos(t * 6.5 + ph) ** 2 * .18 : 0; l.userData.g.rotation.x = marche ? (u > 0 ? u * u * (3 - 2 * u) : 0) * .95 + .07 : joie ? cos(t * 6.5 + ph) ** 2 * .42 : .015; l.rotation.z = marche ? 0 : q * .035 + po * .012; });
+    bras.forEach((b, i) => { const q = i ? 1 : -1, P = pose[i], A = b.userData.coude; if (joie && !(b.userData.tient && S.calme)) { b.rotation.set(sin(t * 6.5 + i) * .18, 0, q * (2.5 + sin(t * 8.5 + i * 1.3) * .2)); A.rotation.x = -.4 + sin(t * 8.5 + i * 1.3 - .7) * .25; } else if (P) { b.rotation.set(P[0] + (marche ? bal * q * .2 : 0), 0, q * P[1] + re * .01); A.rotation.x = P[2]; A.rotation.z = P[3] || 0; } else { b.rotation.set(marche ? bal * q * .5 : .04 + sin(t * .8 + ph + i * 2) * .035, 0, q * (.13 + re * .012) + po * .012); A.rotation.x = marche ? -.5 - sin(w - .5) * -q * .24 : -.2 + sin(t * .8 + ph + i * 2 - .6) * .06; } b.userData.main.rotation.set(marche ? sin(w - .9) * q * .16 : sin(t * .8 + ph + i * 2 - 1.2) * .06, 0, 0); });
     const G = geste(t, joie || marche); if (G.w) faire(GESTES[G.nom](t, G.u), G.w);
-    if (t > blink + .13) blink = t + 2 + Math.random() * 3.4; const f = t > blink; pau.forEach(q => { if (!q.f) q.hau.rotation.x = f ? .3 : -q.r0; }); const rx = sin(t * .43 + ph) * .13, ry = sin(t * .31 + ph * 2) * .05; yx.forEach(y => y.rotation.set(ry, rx, 0)); anim.forEach(f2 => f2(t, joie, marche, bal, G));
-  };
+    if (t > blink + .13) blink = t + 2 + Math.random() * 3.4; const f = t > blink; pau.forEach(q => { if (!q.f) q.hau.rotation.x = f ? .3 : -q.r0; }); const rx = sin(t * .43 + ph) * .13, ry = sin(t * .31 + ph * 2) * .05; yx.forEach(y => y.rotation.set(ry, rx, 0)); anim.forEach(f2 => f2(t, joie, marche, bal, G)); fluide(t);
+  }; suivre(head, 11); suivre(tronc, 14); suivre(body, 16); bras.forEach(b => { suivre(b, 13); suivre(b.userData.coude, 9.5); suivre(b.userData.main, 8); }); legs.forEach(l => { suivre(l, 22); suivre(l.userData.g, 20); });
   if (S.toon) enAplats(g); souder(g); if (S.toon) encrer(g); g.updateMatrixWorld(true); const ec = new T.Vector3(); g.traverse(o => { if (!o.isMesh || !o.castShadow) return; if (!o.geometry.boundingSphere) o.geometry.computeBoundingSphere(); o.getWorldScale(ec); if (o.geometry.boundingSphere.radius * Math.max(ec.x, ec.y, ec.z) < .085) o.castShadow = false; }); /* les petits détails n'ont pas besoin d'ombre */ return g;
 }
 /* Un groupe : plusieurs personnages en formation, qui dansent ensemble */
 function bande(S) {
-  const g = new T.Group(), L = S.groupe.map((q, i) => { const m = makeHumain({...q, n: S.n + i, gestes: []}), [x, z, e] = [[0, .12, .94], [-.52, -.34, .86], [.52, -.34, .86]][i]; m.position.set(x, 0, z); m.scale.setScalar(e); m.userData.x = x; g.add(m); return m; }), geste = chef(S.gestes); g.userData.tete = L[0].userData.tete * .94; g.userData.zoom = 1.05; g.userData.humain = 1; const B = L.map(m => m.userData.corps);
+  const g = new T.Group(), L = S.groupe.map((q, i) => { const m = makeHumain({...q, n: S.n + i, gestes: []}), [x, z, e] = [[0, .12, .94], [-(S.ecart || .52), -.34, .86], [S.ecart || .52, -.34, .86]][i]; m.position.set(x, 0, z); m.scale.setScalar(e); m.userData.x = x; g.add(m); return m; }), geste = chef(S.gestes); g.userData.tete = L[0].userData.tete * .94; g.userData.zoom = 1.05; g.userData.humain = 1; const B = L.map(m => m.userData.corps);
   g.userData.tick = (t, joie = 0, marche = 0) => { L.forEach((m, i) => m.userData.tick(t, joie, marche)); const G = geste(t, joie || marche); if (!G.w) return; const q = GESTES[G.nom](t, G.u); B.forEach(b => b(q, G.w)); };
   return g;
 }

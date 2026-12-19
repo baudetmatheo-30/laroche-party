@@ -1,9 +1,9 @@
 /* Les bêtes entières : un vrai corps d'animal du museau à la queue, jamais une tête posée sur un costume.
    Un plan décrit le tronc, les membres et la tête ; le constructeur en tire une bête articulée qui marche, respire et fait ses gestes. */
 import * as T from 'three';
-import {matiere, iris, calotte, poils, matPoil, souder, sph, cyl, cap, box, tor, cone, tube} from './humain.js?v=10';
-import {GESTES, chef} from './gestes.js?v=10';
-import {deux, champ, peau, robe, fourrure, matPelage, crane, oeil, oreilles, trait, moustaches, souple, feuille, tas, meche, bulle} from './fauve.js?v=10';
+import {matiere, iris, calotte, poils, matPoil, souder, sph, cyl, cap, box, tor, cone, tube} from './humain.js?v=11';
+import {GESTES, chef} from './gestes.js?v=11';
+import {deux, champ, peau, robe, fourrure, matPelage, crane, oeil, oreilles, trait, moustaches, souple, feuille, tas, meche, bulle} from './fauve.js?v=11';
 const PI = Math.PI, TAU = PI * 2, {sin, cos, abs, max, min} = Math, V = (x, y, z) => new T.Vector3(x, y, z), S0 = (r, n = 16) => new T.SphereGeometry(r, n, Math.round(n * .7)), mel = (a, b, t) => a + (b - a) * t, lis = (a, b, x) => { x = min(1, max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
 /* Les formes coûtent cher à sculpter : on ne le fait qu'une fois par espèce */
 const MEM = {}, garde = (k, f) => MEM[k] ||= f();

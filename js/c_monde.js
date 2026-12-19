@@ -1,11 +1,12 @@
 /* La montagne et la Chine */
+import {scenes} from './noir.js?v=11';
 import * as T from 'three';
-import {socle, fumee, feu, crete, al, entre, un, ss, mix, fbm, bruit, M, cyl, box, toile, PI, TAU} from './decor.js?v=10';
-import {photo, poserScan, semerScan} from './rendu.js?v=10';
-import {chantier, mats} from './bati.js?v=10';
-import {ligne, panneau, gens} from './vie.js?v=10';
-import {piece, ecrit, modele} from './objets.js?v=10';
-import {C, BP, BS, ROC, maille, ruban, cascade, coffre, bord, neon} from './pieces.js?v=10';
+import {socle, fumee, feu, crete, al, entre, un, ss, mix, fbm, bruit, M, cyl, box, toile, PI, TAU} from './decor.js?v=11';
+import {photo, poserScan, semerScan} from './rendu.js?v=11';
+import {chantier, mats} from './bati.js?v=11';
+import {ligne, panneau, gens} from './vie.js?v=11';
+import {piece, ecrit, modele} from './objets.js?v=11';
+import {C, BP, BS, ROC, maille, ruban, cascade, coffre, bord, neon} from './pieces.js?v=11';
 
 /* ---------- LE MONT LAROCHE ---------- */
 export function montagne() {
@@ -33,6 +34,7 @@ export function montagne() {
   for (const [i, c] of [[2, 2.6], [12, 2.1], [34, -2.6], [46, 2.6], [61, -2.4], [73, 2.4]]) { const [x, y, z] = bord(W, i, c), p = K.en(x, Math.max(y, W.pts[i].y - .3), z); p('c', BS(), 0, 0, 0, [.07, 1.6, .07]); feu(W, x, Math.max(y, W.pts[i].y - .3) + 1.6, z, .5, i % 4 ? 0 : 14); }
   /* sapins, sous la neige en altitude */
   const pn = fl.mPin.clone(); pn.onBeforeCompile = fl.mPin.onBeforeCompile; pn.customProgramCacheKey = fl.mPin.customProgramCacheKey; pn.color.setRGB(2.6, 1.75, 5.4);
+  scenes(W);
   const sa = W.semer(560, (x, y, z, d, p) => d > 3 && p < 1.3 && y < 27 && W.libre(x, z, 1.05) && W.vide(x, z, 1.1) && fbm(x * .08, z * .08 + 8) > .38, () => ({s: entre(.55, 1.15)})); W.planter(sa.filter(p => neige(p.x, p.z, p.y) < .5), {f: 'sapin', m: fl.mPin, e: fl.ePin, t: ['#ffffff', '#d0e0c0', '#e8e8c8']}); W.planter(sa.filter(p => neige(p.x, p.z, p.y) >= .5), {f: 'sapin', m: pn, e: fl.ePin, t: ['#ffffff']});
   W.planter(W.semer(60, (x, y, z, d, p) => d > 3 && p < .9 && y < 9 && W.libre(x, z, 1) && W.vide(x, z, 1), () => ({s: entre(.6, .9)})), {f: 'jeune', m: fl.mOr, e: fl.eBouleau, t: ['#fff2c0', '#ffe08a', '#f0f0b0']});
   W.rochers(190, (x, y, z, d) => d > 2.7 && W.libre(x, z, .7) && W.vide(x, z, .5), roc, 2); W.herbe(9500, (x, y, z, d) => d > 1.5 && neige(x, z, y) < .25 && W.vide(x, z, .1)); W.fleurs(900, (x, y, z, d, p) => d > 1.8 && p < .9 && y < 13 && W.vide(x, z, .2));
@@ -76,6 +78,7 @@ export function chine() {
   K.finir();
   /* pitons karstiques */
   { const L = []; for (let i = 0; i < 46; i++) { const a = al() * TAU, r = entre(62, 190), x = Math.cos(a) * r, z = Math.sin(a) * r, h = entre(13, 34) * (1 + r / 260), w = entre(4.5, 9) * (1 + r / 300); if (W.dist(x, z) < 11 || riv(x, z) < 8 || Math.hypot(x - 84, z - 12) < 16 || (x > 50 && z < 10 && z > -100)) continue; L.push({x, z, yy: 2, s: [w, h, w], r: al() * 6}); } W.rocher(L, photo('mossy_rock', {mode: 'tri', k: .05, teinte: '#dfe0cc', mousse: '#5f8a3a', clair: 1.2})); }
+  scenes(W);
   /* forêt de bambous */
   { const B = [], F = [], N = [], ti = cyl(.07, .1, 1, 8); for (const p of W.semer(760, (x, y, z, d, p) => d > 2.3 && p < 1.1 && Math.hypot(x + 34, z - 2) < 29 && W.libre(x, z, .7) && W.vide(x, z, .4), () => ({h: entre(4.8, 8.4)}))) { const rx = entre(-.06, .06), rz = entre(-.06, .06); B.push({...p, y: p.y + p.h / 2 - .2, s: [1, p.h, 1], rx, rz, c: un(['#8fb84a', '#a5c45a', '#7aa63f', '#c4c46a'])}); for (let k = 0; k < 3; k++) F.push({x: p.x + entre(-.35, .35), y: p.y + p.h * (.5 + k * .17), z: p.z + entre(-.35, .35), s: [.75, 1.15, .75], c: un(['#f0ffc0', '#d8f0a0', '#ffffc8'])}); for (let k = 1; k < 5; k++) N.push({x: p.x, y: p.y + k * p.h / 6, z: p.z, r: 0}); } W.inst(ti, M('#fff', {roughness: .45}), B); W.inst(fl.buis, fl.mFrene, F); W.inst(cyl(.105, .105, .04, 8), M('#dfe6a8'), N, false); }
   const ok = (x, z) => W.libre(x, z, 1.05) && W.vide(x, z, 1.2) && Math.hypot(x + 34, z - 2) > 27; W.planter(W.semer(90, (x, y, z, d, p) => d > 2.9 && p < 1 && ok(x, z), () => ({s: entre(.6, .95)})), {m: fl.mPetale, t: ['#ffffff', '#ffd8e4', '#ffe9ee']}); W.planter(W.semer(90, (x, y, z, d, p) => d > 3 && p < 1 && ok(x, z), () => ({s: entre(.6, 1)})), {m: fl.mOr, t: ['#ffb070', '#ff8a50', '#ffd080']}); W.planter(W.semer(60, (x, y, z, d, p) => d > 3 && p < 1 && ok(x, z), () => ({s: entre(.6, 1)})), {f: 'sapin', m: fl.mPin, e: fl.ePin});

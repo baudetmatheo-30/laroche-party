@@ -17,6 +17,8 @@ export const GESTES = {
   salue: (t, u) => ({d: [-.8, .02, -1.5], g: [.3, .5, -.2], tete: [.25, 0, 0], pli: .42}),
   etire: t => ({g: [-.1, 2.85, -.25], d: [-.1, 2.85, -.25], tete: [-.3, 0, sin(t * 2) * .1], y: .015}),
   hausse: t => ({g: [-.35, .42, -1.45, -.5], d: [-.35, .42, -1.45, .5], tete: [0, 0, .2]}),
+  couronne: t => ({g: [-.55, 2.45 + sin(t * 3) * .05, -1.75, .2], d: [-.55, 2.45 + sin(t * 3) * .05, -1.75, -.2], tete: [-.12, sin(t * 2) * .22, sin(t * 4) * .05], hanche: sin(t * 4) * .06}),
+  ajuste: t => ({g: [-1.15, -.02, -1.75 + sin(t * 5) * .06, .25], d: [-1.15, -.02, -1.75 - sin(t * 5) * .06, -.25], tete: [-.07, sin(t * 2) * .16, .06]}),
   boxe: t => ({g: [-1.25 - max(0, sin(t * 11)) * .3, .04, -1.9 + max(0, sin(t * 11)) * 1.8], d: [-1.25 - max(0, -sin(t * 11)) * .3, .04, -1.9 + max(0, -sin(t * 11)) * 1.8], tete: [.1, sin(t * 11) * .12, 0], tour: sin(t * 11) * .16, y: abs(sin(t * 11)) * .02}),
   chant: t => ({g: [-.45 + sin(t * 3) * .12, 1.35, -.35], d: [-1.4, .02, -1.85], tete: [-.2, sin(t * 2.2) * .15, sin(t * 4.4) * .07], hanche: sin(t * 4.4) * .05}),
   pouce: () => ({d: [-1.15, .12, -.75], tete: [.08, .12, .1]}),
@@ -42,5 +44,5 @@ const doux = x => { x = Math.min(1, max(0, x)); return x * x * (3 - 2 * x); };
 /* Un chef d'orchestre par personnage : dit quel geste faire, et à quelle force */
 export function chef(noms) {
   const L = noms.filter(n => GESTES[n]), G = {w: 0, u: 0, nom: '', force: null}; let debut = 2 + Math.random() * 6, i = Math.floor(Math.random() * 9), duree = 2.4, av = 0;
-  return (t, occupe) => { if (!L.length) return G; if (t < av - 1 || t > debut + duree + 12) debut = t + 1 + Math.random() * 4; av = t; if (occupe) { G.w = 0; if (t > debut) debut = t + 2.5 + Math.random() * 4; return G; } if (t < debut) { G.w = 0; return G; } if (t > debut + duree) { debut = t + 3.5 + Math.random() * 6; i++; G.w = 0; return G; } G.nom = L[i % L.length]; G.u = (t - debut) / duree; G.w = doux(G.u / .16) * doux((1 - G.u) / .18); return G; };
+  return (t, occupe) => { if (!L.length) return G; if (t < av - 1 || t > debut + duree + 12) debut = t + 1 + Math.random() * 4; av = t; if (occupe) { G.w = 0; if (t > debut) debut = t + 2.5 + Math.random() * 4; return G; } if (t < debut) { G.w = 0; return G; } if (t > debut + duree) { debut = t + 3.5 + Math.random() * 6; i++; G.w = 0; return G; } G.nom = L[i % L.length]; G.u = (t - debut) / duree; G.w = doux(G.u / .24) * doux((1 - G.u) / .26); return G; };
 }

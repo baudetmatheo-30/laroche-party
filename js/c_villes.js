@@ -1,11 +1,12 @@
 /* Les deux villes : Paris et Besançon */
+import {scenes} from './noir.js?v=11';
 import * as T from 'three';
-import {socle, fumee, toile, al, entre, un, ss, mix, fbm, bruit, M, cyl, box, PI, TAU} from './decor.js?v=10';
-import {photo, poserScan, semerScan} from './rendu.js?v=10';
-import {chantier, tourEiffel, mats} from './bati.js?v=10';
-import {ligne, panneau, gens, danseurs} from './vie.js?v=10';
-import {piece, ecrit, modele, perso} from './objets.js?v=10';
-import {C, BP, BS, ROC, maille, bord, neon, rosace, faubourg} from './pieces.js?v=10';
+import {socle, fumee, toile, al, entre, un, ss, mix, fbm, bruit, M, cyl, box, PI, TAU} from './decor.js?v=11';
+import {photo, poserScan, semerScan} from './rendu.js?v=11';
+import {chantier, tourEiffel, mats} from './bati.js?v=11';
+import {ligne, panneau, gens, danseurs} from './vie.js?v=11';
+import {piece, ecrit, modele, perso} from './objets.js?v=11';
+import {C, BP, BS, ROC, maille, bord, neon, rosace, faubourg} from './pieces.js?v=11';
 
 /* Des quais en pierre le long d'une rivière : L = suite de points [x, z, angle] */
 function quais(W, L, m, haut) { const A = [], B = []; L.forEach(([x, z, r, l]) => { if (Math.max(Math.abs(x), Math.abs(z)) > 71 || W.dist(x, z) < 1.75) return; A.push({x, y: haut - 1.9, z, r, s: [l, 4.2, .55]}); B.push({x, y: haut + .28, z, r, s: [l, .22, .75]}); }); W.inst(box(1, 1, 1), m, A); W.inst(box(1, 1, 1), m, B); }
@@ -54,6 +55,7 @@ export function paris() {
   const ha = {mur: PA, pierre: BL, couv: ZI, toit: 'mansarde', teintes: ['#fff4de', '#f4e6ca', '#fff9ea', '#eaddc2', '#f7e2cc'], socle: '#f0e6d0', moulure: '#fff6e2', chaine: '#e6d8bc', balcon: 1, ch: '#f2e2c6', nuit: .14, tuiles: ['#ffffff', '#dfe8f0', '#c9d4de']};
   W.n = K.quartier({de: 5, fin: 18, plus: 1800, ok: (x, z) => parc(x, z) < .3 && Math.hypot(x, z) < 67 && cite(x, z) > 1.7, styles: [{...ha, et: [4, 5], w: [4.6, 6.6], he: 1.95, bout: .8}, {...ha, et: [3, 4], w: [4.4, 6], he: 2.05, bout: .9, volets: ['#8fa3b0', '#e9e6dc']}, {...ha, et: [4, 5], w: [3.4, 4.6], he: 1.95, bout: .7}]});
   faubourg(W, 420, 76, 230, {murs: ['#d8c9a8', '#cbbb98', '#dccfb2', '#c4b592'], toits: ['#8b98a6', '#7a8794', '#9aa7b4'], h: [8, 12], ok: (x, z) => Math.abs(z - ax(x)) > 13 && Math.hypot(x - 84, z - 12) > 11});
+  scenes(W);
   const pl = W.semer(130, (x, y, z, d, p) => d > 2.7 && p < .9 && W.libre(x, z, .9) && W.vide(x, z, 1.1) && (parc(x, z) > .5 || Math.abs(W.eau(x, z) - 2.6) < 1 || al() < .12) && Math.hypot(x - TX, z - TZ) > 13, () => ({s: entre(.62, .95)})); W.planter(pl, {f: 'jeune', m: fl.mChene, t: ['#ffffff', '#e6f0b8', '#ffe9b0']}); W.herbe(5200, (x, y, z, d) => parc(x, z) > .6 && d > 1.9 && W.vide(x, z, .1), {t: ['#7fa045', '#93b050'], s: .6}); W.fleurs(420, (x, y, z, d, p) => parc(x, z) > .6 && d > 2 && W.vide(x, z, .2));
   K.finir(); gens(W, 44, {chapeau: 'casquette', part: .12});
   /* bateaux-mouches et métro aérien */
@@ -102,6 +104,7 @@ export function besancon() {
   const rang = []; for (const [r, l] of [[25.4, 4.2], [41, 4.6]]) for (let a = 0; a < TAU; a += l / r) rang.push([6 + Math.cos(a) * r, 4 + Math.sin(a) * r, PI / 2 - a + (r > 30 ? PI : 0), l + .04]);
   W.n = K.quartier({de: 10, fin: 62, plus: 1800, rang, ok: (x, z) => Math.hypot(x - 45, z - 40) > 22 && Math.hypot(x, z) < 58 && W.eau(x, z) > 2.2, styles: [{...st, et: [3, 4], w: [4.2, 5.6], he: 1.95, bout: .55}, {...st, et: [2, 3], w: [4, 5.4], he: 2, bout: .4}, {...st, et: [3, 4], w: [3.2, 4.2], he: 1.9, bout: .6}]});
   faubourg(W, 120, 76, 130, {murs: ['#e9dcba', '#cfd6d8', '#e2d4b0'], toits: ['#9a5a40', '#8a4e38', '#a5684a'], h: [4, 6.5], ok: (x, z) => x < 10 && z > -30 && Math.hypot(x - 84, z - 12) > 12});
+  scenes(W);
   const ok = (x, z) => W.libre(x, z, 1.1) && W.vide(x, z, 1.2); W.planter(W.semer(230, (x, y, z, d, p) => d > 3.4 && p < 1 && ok(x, z) && (vert(x, z) > .5 || (Math.abs(W.eau(x, z) - 2.2) < .9 && al() < .4)) && Math.hypot(x - 45, z - 40) > 12, () => ({s: entre(.65, 1.15)})), {t: ['#ffffff', '#d9e8a8', '#f5e6a0', '#c4d89a']}); W.buissons(220, (x, y, z, d, p) => d > 2.6 && p < 1.4 && vert(x, z) > .6 && W.vide(x, z, .4)); W.herbe(11000, (x, y, z, d) => d > 1.7 && vert(x, z) > .6 && W.vide(x, z, .1), {s: .8}); W.fleurs(600, (x, y, z, d, p) => d > 2 && p < .9 && vert(x, z) > .6 && W.vide(x, z, .2)); W.rochers(60, (x, y, z, d, p) => d > 3 && p > .3 && W.vide(x, z, .4), ROC('rock_face_03', {k: .2, teinte: '#d6d2c6', mousse: '#5d7a2e'}), 1.6);
   K.finir(); ligne(W, [[-54, 40], [-47, 20], [-38, 4], [-40, -20], [-52, -30], [-66, -10], [-67, 25]], 'tram', 5, {rails: '#5a626a', s: .72}); gens(W, 36, {chapeau: 'casquette', part: .1});
   W.roder = [['vache', 6, 0, 1.15], ['canard', 12, 'eau', 1.6], ['mouton', 5], ['pigeon', 10], ['mouette', 4, 6]]; return W;

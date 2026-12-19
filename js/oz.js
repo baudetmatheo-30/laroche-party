@@ -1,8 +1,8 @@
 /* Les personnages de la carte Wicked. Costumes et visages dessinés pour ce jeu, à partir des figures du conte : aucun n'est le portrait d'une actrice ou d'un acteur. */
 import * as T from 'three';
-import {PI, cape, ceinture, chapeau, veste, col, collier, ROBE} from './gens.js?v=10';
-import {deux, robe, fourrure, matPelage, crane, oeil, oreilles, moustaches, tas, bulle} from './fauve.js?v=10';
-import {SINGES} from './betes.js?v=10';
+import {PI, cape, ceinture, chapeau, veste, col, collier, ROBE} from './gens.js?v=11';
+import {deux, robe, fourrure, matPelage, crane, oeil, oreilles, moustaches, tas, bulle} from './fauve.js?v=11';
+import {SINGES} from './betes.js?v=11';
 const {sin, cos, abs, max, min} = Math, TAU = PI * 2, V = (x, y, z) => new T.Vector3(x, y, z), S0 = (r, n = 22) => new T.SphereGeometry(r, n, Math.round(n * .7));
 const tombe = (l, o = {}) => ({n: 1700, larg: .0095, ep: .004, l: v => l + max(0, v.y) * .2, grav: 1.9, colle: .022, desordre: .06, seg: 8, sens: v => V((v.x > .02 ? .75 : -.75) * (v.y > .5 ? 1 : .25), v.y > .55 ? .1 : -2.4, -.3), ...o});
 const toile = (w, h, f, rx = 1, ry = 1) => { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d'), w, h); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(rx, ry); t.anisotropy = 4; return t; };

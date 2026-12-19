@@ -4,18 +4,18 @@ import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
 import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
-import {preparerEnv, env, pret, Finition} from './rendu.js?v=10';
-import {creerStudio, logo3D} from './studio.js?v=10';
-import {peupler} from './foule.js?v=10';
+import {preparerEnv, env, pret, Finition} from './rendu.js?v=11';
+import {creerStudio, logo3D} from './studio.js?v=11';
+import {peupler} from './foule.js?v=11';
 import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
 import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
-import {makePerso, dispose, SKINS} from './perso.js?v=10';
-import {creerCarte, activer} from './cartes.js?v=10';
-import {modele, piece} from './objets.js?v=10';
-import {icoURL} from './icones.js?v=10';
-import {village} from './village.js?v=10';
+import {makePerso, dispose, SKINS} from './perso.js?v=11';
+import {creerCarte, activer} from './cartes.js?v=11';
+import {modele, piece} from './objets.js?v=11';
+import {icoURL} from './icones.js?v=11';
+import {village} from './village.js?v=11';
 
-const FONT = '"Titan One","Arial Black",sans-serif';
+const FONT = '"Bricolage Grotesque","Arial Black",sans-serif';
 let R, S, C, comp, plateau, studio, pions = {}, anims = new Set(), marques = [], bulbs = [], ambiance, clock = new T.Clock(), joie = new Set(), wall, beams = [], foule;
 let fini, ENVS; export const interne = () => ({S, C, cam, R, fini, comp, get mer() { return mer; }, pions});
 const cam = {p: new T.Vector3(0, 6, 20), l: new T.Vector3(0, 2, 0), P: new T.Vector3(0, 6, 20), L: new T.Vector3(0, 2, 0), suivi: null, tour: 0, fov: 40};
@@ -90,7 +90,7 @@ export async function chauffer() { try { const g = new T.Group(); [{max: 6}, {ma
 function eviter(a) { for (let i = 1; i <= 14; i++) { const q = i / 14, x = a.x + (cam.P.x - a.x) * q, z = a.z + (cam.P.z - a.z) * q; if (mer.mur(x, z)) { const k = Math.max(.3, (i - 1.6) / 14); cam.P.x = a.x + (cam.P.x - a.x) * k; cam.P.z = a.z + (cam.P.z - a.z) * k; cam.P.y = Math.max(cam.P.y - 1.2 * (1 - k), a.y + 1.7); return; } } }
 /* ---------- Plateaux ---------- */
 function vider() { if (FILM) finFilm(); if (chef) { dispose(chef); chef = null; } if (mer) mer.g.visible = false; mer = null; if (vil) finVillage(); Object.keys(pions).forEach(id => etats(id)); ambiance.visible = studio.visible = true; S.background = new T.Color('#071a24'); S.fog = new T.Fog('#071a24', 34, 75); S.environment = ENVS; S.environmentIntensity = .75; R.toneMappingExposure = 1; TV = null; if (plateau) { Object.values(pions).forEach(p => S.add(p.g)); dispose(plateau); } plateau = new T.Group(); plateau.userData.tourne = []; S.add(plateau); marquer([]); }
-const label = (txt, c = '#fff', bg = null) => tex(512, 256, (g, w, h) => { g.textAlign = 'center'; g.textBaseline = 'middle'; let s = 150; g.font = `${s}px ${FONT}`; while (g.measureText(txt).width > w - 40) { s -= 6; g.font = `${s}px ${FONT}`; } if (bg) { g.lineWidth = 26; g.lineJoin = 'round'; g.strokeStyle = bg; g.strokeText(txt, w / 2, h / 2); } g.fillStyle = c; g.fillText(txt, w / 2, h / 2); });
+const label = (txt, c = '#fff', bg = null) => tex(512, 256, (g, w, h) => { g.textAlign = 'center'; g.textBaseline = 'middle'; let s = 150; g.font = `800 ${s}px ${FONT}`; while (g.measureText(txt).width > w - 40) { s -= 6; g.font = `800 ${s}px ${FONT}`; } if (bg) { g.lineWidth = 26; g.lineJoin = 'round'; g.strokeStyle = bg; g.strokeText(txt, w / 2, h / 2); } g.fillStyle = c; g.fillText(txt, w / 2, h / 2); });
 function poserTexte(txt, x, y, z, w, rot = 0, c = '#fff') { const m = new T.Mesh(new T.PlaneGeometry(w, w / 2), new T.MeshBasicMaterial({map: label(txt, c), transparent: true, depthWrite: false})); m.rotation.set(-Math.PI / 2, 0, rot); m.position.set(x, y, z); plateau.add(m); return m; }
 
 /* La grande île est construite une seule fois puis réutilisée (salon et jeu de plateau). */
@@ -264,7 +264,7 @@ export function fete(id, ms = 1800) { joie.add(id); setTimeout(() => joie.delete
 /* ---------- Marques, caméra ---------- */
 export function marquer(list) {
   marques.forEach(m => dispose(m)); marques = [];
-  list.forEach(({n, t, c}) => { const s = new T.Sprite(new T.SpriteMaterial({map: tex(256, 256, (g, w) => { g.beginPath(); g.arc(128, 128, 108, 0, 7); g.fillStyle = '#fff'; g.fill(); g.lineWidth = 22; g.strokeStyle = c || '#ff4d2e'; g.stroke(); g.fillStyle = '#0b2a38'; g.font = `140px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(t, 128, 136); }), depthTest: false})); s.scale.setScalar(1.35); s.position.copy(n.p); s.userData.y = n.p.y + 1.5; s.renderOrder = 9; S.add(s); marques.push(s); });
+  list.forEach(({n, t, c}) => { const s = new T.Sprite(new T.SpriteMaterial({map: tex(256, 256, (g, w) => { g.beginPath(); g.arc(128, 128, 108, 0, 7); g.fillStyle = '#fff'; g.fill(); g.lineWidth = 22; g.strokeStyle = c || '#ff4d2e'; g.stroke(); g.fillStyle = '#0b2a38'; g.font = `800 140px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(t, 128, 136); }), depthTest: false})); s.scale.setScalar(1.35); s.position.copy(n.p); s.userData.y = n.p.y + 1.5; s.renderOrder = 9; S.add(s); marques.push(s); });
 }
 export function vue(v) {
   cam.suivi = null; cam.tour = 0; cam.dx = 0; cam.orbite = 0; cam.face = 0; cam.fov = 40;
@@ -351,7 +351,7 @@ export async function grappin(id, key, N, cible) {
 export async function tourbillon(a, ka, b, kb, N) { const L = [a, b].map(i => pions[i]), Y0 = L.map(p => p?.g.position.y); if (!L[0] || !L[1]) return; const mon = async (k, id) => { vue(id); const p = L[k]; eclats(p.g.position, {c: ['#ff7ad9', '#5fd0ff', '#ffffff'], n: 40, v: 2.4, haut: 5, ms: 1200}); await anim(850, q => { p.g.position.y = Y0[k] + q * q * 8; p.g.rotation.y += .5; p.g.scale.setScalar(ech(p) * (1 - q * .7)); }); p.g.visible = false; }; await mon(0, a); await mon(1, b); placer(a, ka, N); placer(b, kb, N); for (const [k, id] of [[1, b], [0, a]]) { const p = L[k], y = p.g.position.y; p.g.visible = true; vue(id); cam.coupe = 1; await anim(750, q => { p.g.position.y = y + (1 - q) ** 2 * 7; p.g.scale.setScalar(ech(p) * (.3 + q * .7)); p.g.rotation.y = Math.atan2(p.dir.x, p.dir.z) + (1 - q) * 9; }); eclats(p.g.position, {c: ['#ff7ad9', '#5fd0ff'], n: 26}); await wait(350); } }
 /* Compteur de cases au-dessus de la tête */
 let CPT = null; const NT = {};
-const numTex = (n, c = '#ff4d2e') => NT[n + c] ||= tex(256, 256, (g, w) => { const q = g.createLinearGradient(0, 0, 0, w); q.addColorStop(0, '#' + new T.Color(c).lerp(new T.Color('#fff'), .28).getHexString()); q.addColorStop(1, c); g.fillStyle = q; g.fillRect(0, 0, w, w); g.strokeStyle = '#ffffffcc'; g.lineWidth = 14; g.beginPath(); g.roundRect(22, 22, w - 44, w - 44, 34); g.stroke(); g.font = `${String(n).length > 1 ? 128 : 160}px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round'; g.lineWidth = 24; g.strokeStyle = '#0b2a38'; g.strokeText(n, 128, 138); g.fillStyle = '#fff'; g.fillText(n, 128, 138); });
+const numTex = (n, c = '#ff4d2e') => NT[n + c] ||= tex(256, 256, (g, w) => { const q = g.createLinearGradient(0, 0, 0, w); q.addColorStop(0, '#' + new T.Color(c).lerp(new T.Color('#fff'), .28).getHexString()); q.addColorStop(1, c); g.fillStyle = q; g.fillRect(0, 0, w, w); g.strokeStyle = '#ffffffcc'; g.lineWidth = 14; g.beginPath(); g.roundRect(22, 22, w - 44, w - 44, 34); g.stroke(); g.font = `800 ${String(n).length > 1 ? 128 : 160}px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round'; g.lineWidth = 24; g.strokeStyle = '#0b2a38'; g.strokeText(n, 128, 138); g.fillStyle = '#fff'; g.fillText(n, 128, 138); });
 export function compteur(id, n) { if (CPT) { jeter(CPT.s); CPT = null; } if (n == null || n <= 0 || !pions[id]) return; const s = new T.Sprite(new T.SpriteMaterial({map: label(String(n), '#fff', '#0b2a38'), depthTest: false, toneMapped: false})); s.scale.set(1.7, .85, 1); s.renderOrder = 19; S.add(s); CPT = {s, id}; }
 /* Dés : un dé classique à points, un dé bonus doré à dix faces, un dé de verre bleu pour l'ivresse.
    On les lance pour de vrai : ils rebondissent sur une piste, et les résultats s'additionnent en l'air. */
@@ -425,7 +425,7 @@ export function plateauTV(list) {
 }
 function peindrePupitre(p) {
   const g = p.c.getContext('2d'), W = 512, H = 384, B = {bon: '#16a34a', faux: '#b3203a', out: '#26343c'}[p.etat] || '#0b2a38'; g.fillStyle = B; g.fillRect(0, 0, W, H); const q = g.createLinearGradient(0, 0, 0, H); q.addColorStop(0, 'rgba(255,255,255,.22)'); q.addColorStop(.5, 'rgba(255,255,255,0)'); g.fillStyle = q; g.fillRect(0, 0, W, H); g.strokeStyle = p.etat === 'pret' ? '#ffc83d' : p.col; g.lineWidth = 26; g.strokeRect(13, 13, W - 26, H - 26); g.textAlign = 'center'; g.textBaseline = 'middle';
-  let s = 78; g.font = `${s}px ${FONT}`; while (g.measureText(p.nom).width > 420) g.font = `${s -= 4}px ${FONT}`; g.fillStyle = p.etat === 'out' ? '#8fa3ad' : '#fff'; g.fillText(p.nom, W / 2, 92); s = 170; const v = String(Math.round(p.v)); g.font = `${s}px ${FONT}`; while (g.measureText(v).width > 430) g.font = `${s -= 6}px ${FONT}`; g.fillStyle = p.etat === 'out' ? '#8fa3ad' : '#ffd23d'; g.fillText(v, W / 2, 242); p.t.needsUpdate = true;
+  let s = 78; g.font = `800 ${s}px ${FONT}`; while (g.measureText(p.nom).width > 420) g.font = `800 ${s -= 4}px ${FONT}`; g.fillStyle = p.etat === 'out' ? '#8fa3ad' : '#fff'; g.fillText(p.nom, W / 2, 92); s = 170; const v = String(Math.round(p.v)); g.font = `800 ${s}px ${FONT}`; while (g.measureText(v).width > 430) g.font = `800 ${s -= 6}px ${FONT}`; g.fillStyle = p.etat === 'out' ? '#8fa3ad' : '#ffd23d'; g.fillText(v, W / 2, 242); p.t.needsUpdate = true;
 }
 /* Score qui grimpe, état du pupitre et points gagnés au-dessus de la tête */
 export function pupitre(id, o) { const p = TV?.P[id]; if (!p) return; if (o.etat != null) { p.etat = o.etat; p.neon.material.emissiveIntensity = o.etat === 'out' ? .05 : o.etat ? 3 : 1.6; peindrePupitre(p); } if (o.v != null && o.v !== p.but) { const a = p.v, b = o.v; p.but = b; anim(950, q => { p.v = a + (b - a) * (1 - (1 - q) ** 3); peindrePupitre(p); }); } if (o.plus) { const s = new T.Sprite(new T.SpriteMaterial({map: label('+' + o.plus, '#ffd23d', '#0b2a38'), depthTest: false, toneMapped: false, transparent: true})); s.scale.set(2.3, 1.15, 1); s.renderOrder = 20; plateau.add(s); const a = pions[id].g.position; anim(1700, q => { s.position.set(a.x, a.y + 3 + (1 - (1 - q) ** 3) * 1.1, a.z + .6); s.material.opacity = q > .7 ? (1 - q) / .3 : 1; if (q >= 1) { s.material.map.dispose(); jeter(s); } }); eclats(a.clone().setY(a.y + 2.6), {c: [p.col, '#ffd23d', '#fff'], n: 22, v: 2.6}); } }
@@ -477,7 +477,7 @@ export function villageLG(list) {
   vider(); plateau.userData.type = 'village'; vil = village(list.length); if (!vil.g.parent) S.add(vil.g); vil.g.visible = true; studio.visible = false; ambiance.visible = false; S.background = null; S.fog = new T.Fog('#b9d0dc', 40, 190); env(vil.env[0], x => { if (vil) S.environment = x; }); joueurs(list); vil.nuit(0); vil.E.vN = 0; vil.loups(0); vil.sortilege(null);
   const n = list.length, M = vil.portes.map((p, i) => ({...p, i, e: Math.abs(Math.atan2(Math.sin(p.a + PIx / 2), Math.cos(p.a + PIx / 2)))})).sort((a, b) => a.e - b.e).slice(0, n).map(p => ({...p, s: Math.atan2(Math.sin(p.a + PIx / 2), Math.cos(p.a + PIx / 2))})).sort((a, b) => a.s - b.s), ou = n > 8 ? 2.6 : Math.min(2.3, .52 * n);
   list.forEach((p, i) => { const a = -PIx / 2 + (n > 1 ? i / (n - 1) - .5 : 0) * ou, r = n > 8 ? 6.6 : 5.4, q = new T.Vector3(Math.cos(a) * r, 0, Math.sin(a) * r * .8), o = pions[p.id]; place[p.id] = {q, porte: M[i], r: Math.atan2(-q.x * .55, 9 - q.z)}; o.g.position.copy(q); o.g.rotation.y = place[p.id].r; o.g.scale.setScalar(1.15); o.n = null; o.socle(false); o.g.visible = true;
-    const e = new T.Sprite(new T.SpriteMaterial({map: tex(512, 128, (c, w, h) => { c.font = `70px ${FONT}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineWidth = 18; c.lineJoin = 'round'; c.strokeStyle = '#0b1226'; c.strokeText(p.nom, w / 2, h / 2 + 4); c.fillStyle = p.c; c.fillText(p.nom, w / 2, h / 2 + 4); c.fillStyle = '#ffffff66'; c.fillText(p.nom, w / 2, h / 2 + 4); }), depthWrite: false, toneMapped: false})); e.scale.set(2.2, .55, 1); e.position.y = 2.95; o.g.add(e); o.ombreNom = e; });
+    const e = new T.Sprite(new T.SpriteMaterial({map: tex(512, 128, (c, w, h) => { c.font = `800 70px ${FONT}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineWidth = 18; c.lineJoin = 'round'; c.strokeStyle = '#0b1226'; c.strokeText(p.nom, w / 2, h / 2 + 4); c.fillStyle = p.c; c.fillText(p.nom, w / 2, h / 2 + 4); c.fillStyle = '#ffffff66'; c.fillText(p.nom, w / 2, h / 2 + 4); }), depthWrite: false, toneMapped: false})); e.scale.set(2.2, .55, 1); e.position.y = 2.95; o.g.add(e); o.ombreNom = e; });
   vueLG('place', 1);
 }
 export function vueLG(v, coupe) { cam.suivi = null; cam.orbite = 0; cam.face = 0; cam.tour = 0; cam.dx = 0; cam.fov = 40; const P = place[v?.split?.(':')[1]];

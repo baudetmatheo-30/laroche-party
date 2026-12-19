@@ -1,11 +1,12 @@
 /* Les animaux, les véhicules, les passants, Lila : tout ce qui bouge sur une carte. */
 import * as T from 'three';
-import {peupler} from './foule.js?v=10';
-import {PI, TAU, al, ss, mix, M} from './decor.js?v=10';
-import {piece, ecrit, modele, perso} from './objets.js?v=10';
+import {peupler} from './foule.js?v=11';
+import {PI, TAU, al, ss, mix, M} from './decor.js?v=11';
+import {piece, ecrit, modele, perso} from './objets.js?v=11';
 /* Véhicule sur une ligne : aller simple en boucle */
 export function ligne(W, pts, nom, v, {y = null, boucle = true, dec = 0, s = 1, rails} = {}) { const cu = new T.CatmullRomCurve3(pts.map(p => new T.Vector3(p[0], p[2] ?? 0, p[1])), boucle, 'centripetal'), L = cu.getLength(), o = modele(nom, W.k); o.scale.setScalar(s); W.g.add(o); const H = p => y ?? (pts[0][2] != null ? p.y : Math.max(W.hauteur(p.x, p.z), W.niv)) + .06; if (rails) { const R = []; for (let l = 0; l < L; l += .9) { const p = cu.getPointAt(l / L), q = cu.getTangentAt(l / L), a = Math.atan2(q.x, q.z); if (y == null && W.eau && W.hauteur(p.x, p.z) < W.niv) continue; for (const d of [-.55, .55]) R.push(['b', rails, p.x + Math.cos(a) * d, H(p) - .03, p.z - Math.sin(a) * d, [.08, .06, .94], [0, a, 0]]); } W.g.add(piece(R)); } const b = new T.Vector3(); W.tics.push(t => { const u = ((t * v + dec) / L) % 1, p = cu.getPointAt(u); o.position.set(p.x, H(p), p.z); b.copy(cu.getPointAt(Math.min(boucle ? (u + .012) % 1 : .9999, (u + .012)))); o.rotation.y = Math.atan2(b.x - p.x, b.z - p.z); o.userData.tick(t, 1); o.visible = boucle || (u > .01 && u < .985); }); return cu; }
 export const panneau = (W, i, cote, txt, c = '#fff', f = '#1f4f9f', av = 0, w = 2.6, h = .62, y = 2.1) => { cote = Math.sign(cote) * Math.max(Math.abs(cote), w / 2 + 1.6); const [x, z, a] = W.pres(i, cote, av), o = W.poser([['c', '#4a525c', -w * .4, y / 2, 0, [.05, y, .05]], ['c', '#4a525c', w * .4, y / 2, 0, [.05, y, .05]], ['b', '#f3f3f0', 0, y + h / 2, 0, [w + .14, h + .14, .07]]], x, z, a + PI); for (const s of [0, PI]) { const e = ecrit(txt, c, f, w, h); e.position.set(0, y + h / 2, s ? -.05 : .05); e.rotation.y = s; e.material.side = T.FrontSide; o.add(e); } W.reserver(x, z, 1.2); return o; };
+import {noir} from './noir.js?v=11';
 /* Les passants : visages, cheveux, chapeaux du pays */
 export const gens = (W, n, o = {}) => { const L = []; for (let k = 0; k < n; k++) { const i = 2 + Math.floor(al() * 76), s = al() < .5 ? -1 : 1, q = W.pres(i, s * (2.15 + al() * .7), al()); const y = W.hauteur(q[0], q[1]); if (y < W.pts[i].y - 1.2 || y > W.pts[i].y + 1.2 || !W.vide(q[0], q[1], .3)) continue; L.push({x: q[0], y, z: q[1], r: al() * TAU, s: .92 + al() * .2}); W.reserver(q[0], q[1], .6); } const f = peupler(W.g, L, {fixe: 1, ...o}); W.tics.push(t => f.maj(t, 0)); };
 
@@ -31,6 +32,7 @@ function perdu(W) {
 
 /* Les animaux qui se baladent, et Lila */
 export function habiller(W) {
+  noir(W);
   const rod = W.roder || [['crabe', 10], ['perroquet', 6, 4.5, 1.5], ['singe', 6], ['tortue', 5], ['requin', 4, 'eau', 1], ['mouette', 4, 8, 1.5]], tics = [];
   for (const [nom, n, air, s = 1] of rod) for (let k = 0; k < n; k++) {
     let x, z, i, ok = 0; for (let e = 0; e < 60 && !ok; e++) { i = 1 + Math.floor(al() * 78); if (air === 'eau') { x = (al() - .5) * (W.k === 'ile' ? 150 : 124); z = (al() - .5) * (W.k === 'ile' ? 150 : 124); ok = W.hauteur(x, z) < (W.niv ?? 0) - (nom === 'requin' ? 2.5 : 1) && (W.k !== 'ile' || Math.hypot(x, z) < 78); continue; } const p = W.pts[i], d = W.vue[i], c = (al() < .5 ? -1 : 1) * (2.6 + al() * 3.6); x = p.x + d.z * c; z = p.z - d.x * c; ok = air > 0 || (Math.abs(W.hauteur(x, z) - p.y) < 1.8 && (!W.vide || W.vide(x, z, .8))); if (ok && W.peut && !W.peut(nom, x, z)) ok = 0; } if (!ok) continue;
@@ -40,7 +42,7 @@ export function habiller(W) {
   const L = modele('lila', W.k), ville = W.k === 'manoir' ? 2.5 : ['besancon', 'paris'].includes(W.k) ? 3.7 : 4.8, EL = ville < 3 ? .6 : .85; L.scale.setScalar(EL); W.g.add(L); const q = {l: W.long * .18, s: 1, t: 0, y: null}; W.lila = L;
   tics.push(t => { const dt = Math.min(.1, t - q.t); q.t = t; q.l += dt * q.s * 1.5; if (q.l > W.long - 12) q.s = -1; if (q.l < 8) q.s = 1; const p = W.enL(q.l), n = W.enL(q.l + .5 * q.s), a = Math.atan2(n.x - p.x, n.z - p.z), x = p.x + Math.cos(a) * ville * q.s, z = p.z - Math.sin(a) * ville * q.s, h = W.hauteur(x, z), y = h < p.y - 1.3 || h > p.y + 1.8 ? p.y : h; q.y = q.y == null ? y : q.y + (y - q.y) * .06; L.position.set(x, q.y, z); if (ville !== 2.5) { q.e = (q.e ?? 1) + ((W.mur?.(x, z) || W.dist(x, z) < ville * .78 || !W.vide(x, z, .1) ? 0 : 1) - (q.e ?? 1)) * .08; L.scale.setScalar(Math.max(.001, EL * q.e)); } let d = a - L.rotation.y; d = Math.atan2(Math.sin(d), Math.cos(d)); L.rotation.y += d * .04; L.userData.tick(t, .9); });
   /* Jean-Mi rôde de l'autre côté du chemin, et il hurle */
-  { const J = perso('Jean-Mi'), b = {l: W.long * .55, s: -1, t: 0, y: null}; J.scale.setScalar(.62); J.traverse(o => { if (o.isMesh && o.geometry.attributes.position.count < 200) o.castShadow = false; }); W.g.add(J); W.jeanmi = J;
+  { const J = modele('p:Jean-Mi', W.k), b = {l: W.long * .55, s: -1, t: 0, y: null}; J.scale.setScalar(.62); J.traverse(o => { if (o.isMesh && o.geometry.attributes.position.count < 200) o.castShadow = false; }); W.g.add(J); W.jeanmi = J;
     tics.push(t => { if (!J.visible) return; const dt = Math.min(.1, t - b.t); b.t = t; b.l += dt * b.s * 1.9; if (b.l > W.long - 10) b.s = -1; if (b.l < 10) b.s = 1; const p = W.enL(b.l), n = W.enL(b.l + .5 * b.s), a = Math.atan2(n.x - p.x, n.z - p.z), c = -(ville * .86) * b.s, x = p.x + Math.cos(a) * c * b.s, z = p.z - Math.sin(a) * c * b.s, h = W.hauteur(x, z), y = h < p.y - 1.3 || h > p.y + 1.8 ? p.y : h; b.y = b.y == null ? y : b.y + (y - b.y) * .08; J.position.set(x, b.y, z); let d = a - J.rotation.y; d = Math.atan2(Math.sin(d), Math.cos(d)); J.rotation.y += d * .05; J.userData.tick(t, 1); }); }
   perdu(W); const t0 = W.tick; W.tick = t => { t0(t); tics.forEach(f => f(t)); }; W.pos = q; return W;
 }

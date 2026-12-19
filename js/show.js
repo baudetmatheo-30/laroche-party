@@ -181,7 +181,7 @@ mots: {
   musique: ['DJ, mon amour, monte le son ! On ferme les yeux, on ouvre les oreilles.', 'Si tu ne trouves pas, au moins danse bien.'],
   pouces: ['On échauffe les pouces, on garde le dos droit !', 'Plus besoin de cerveau. Ça en arrange certains, je les vois.'],
   foule: ['Le public a toujours raison. Sauf pour les sandales avec des chaussettes.', 'Vote comme les autres. Pour une fois, l\'originalité, non merci !'],
-  finale: ['La finale ! Soixante secondes, on rentre le ventre et on fonce !', 'Dernier défilé, mes chéris. Tout peut encore basculer !'],
+  finale: ['Le défilé ! Dix pas, des talons, et personne pour vous rattraper.', 'Dernier passage, mes chéris. On choisit sa chaussure, et on assume la chute !'],
   bon: ['Ma-gni-faïk !', 'Sublime, ma chérie !', 'Mais c\'est qu\'il y a quelque chose dans cette tête !', 'Le public est debout !', 'J\'ai des frissons, et pourtant j\'ai un manteau.'],
   rien: ['Personne ? Oh non, non, non, mes chéris.', 'C\'est comme un pantalon trop court : on voit tout, et ce n\'est pas beau.', 'On coupera au montage.', 'Même Lila le savait. Lila !'],
   tete: ['{p} est en tête, et ça lui va très bien au teint !', '{p} mène la danse. Les autres, on se redresse !', 'Devant, c\'est {p}. Derrière… on va dire que c\'est vintage.']

@@ -2,7 +2,7 @@
 
 Site de jeux de soirée entre adultes : l'ordinateur (ou la télé) affiche le jeu, les téléphones scannent le QR code et servent de manettes.
 
-Jeux : Le Grand Plateau (sept cartes), Le Grand Show, Quiz éclair, Blind test, Cartes de soirée, L'Imposteur, Loup-garou.
+Jeux : Le Grand Plateau (sept cartes), Le Grand Show, Blind test (chansons et répliques), Qui suis-je ?, Cartes de soirée, L'Imposteur, Loup-garou.
 
 - `index.html` : l'écran de jeu
 - `manette.html` : le téléphone
@@ -18,6 +18,12 @@ Jeux : Le Grand Plateau (sept cartes), Le Grand Show, Quiz éclair, Blind test, 
 - `js/show.js` : grilles, classements et questions du Grand Show
 - `js/questions.js`, `js/plus.js`, `js/plus2.js` : les questions
 - `js/soiree.js`, `js/soiree2.js`, `js/hot.js` : cartes, dilemmes, mots et questions pour adultes
+- `js/paquets.js` : les cartes de soirée
+- `js/niche.js` : questions plus pointues
+- `js/quisuisje.js` : identités de « Qui suis-je ? » et mots de L'Imposteur
+- `js/repliques.js` : répliques de films et de séries
+- `js/noir.js` : petites scènes d'humour noir au bord des chemins
+- `js/stars.js` : stars parodiques
 - `js/blind.js` : liste des morceaux (extraits officiels du catalogue Apple, rien n'est hébergé ici)
 - `img/` : vignettes des sept cartes
 - `js/perso.js`, `js/skins.js` : personnages et skins
@@ -34,11 +40,11 @@ Jeux : Le Grand Plateau (sept cartes), Le Grand Show, Quiz éclair, Blind test, 
 - `js/gestes.js` : les petites animations de chacun
 - `js/roles.js` : les rôles du Loup-garou, leurs textes, leurs couleurs et le mode d'emploi lu sur le téléphone
 
-Musique de fond : morceaux de Kevin MacLeod (incompetech.com), licence Creative Commons BY 3.0, lus depuis Wikimedia Commons. Sur la carte Wicked, extraits officiels de 30 secondes des chansons du film (catalogue Apple), rien n’est hébergé ici.
+Musique de fond : extraits officiels de 30 secondes du catalogue Apple, choisis selon la carte ou le jeu, rien n’est hébergé ici.
 
 Les personnalités politiques et les célébrités du jeu sont des parodies : leurs scènes et leurs répliques sont inventées.
 
-Crédits des décors : matières, ciels et objets scannés de Poly Haven (CC0), feuillages de EZ-Tree (MIT), three.js (MIT), police Titan One (OFL). Ils sont lus en ligne au moment de jouer.
+Crédits des décors : matières, ciels et objets scannés de Poly Haven (CC0), feuillages de EZ-Tree (MIT), three.js (MIT), polices Bricolage Grotesque, Figtree, Archivo Black, Nunito et Titan One (OFL). Ils sont lus en ligne au moment de jouer.
 
 La présentatrice est elle aussi une parodie : toutes ses répliques sont inventées.
 

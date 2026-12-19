@@ -1,11 +1,12 @@
 /* Le manoir : un jardin hanté, puis onze pièces dans lesquelles on entre pour de vrai */
+import {scenes} from './noir.js?v=11';
 import * as T from 'three';
-import {socle, fumee, feu, toile, al, entre, un, ss, mix, fbm, M, cyl, box, PI, TAU, FONT} from './decor.js?v=10';
-import {photo, poserScan, semerScan} from './rendu.js?v=10';
-import {chantier, mats} from './bati.js?v=10';
-import {panneau} from './vie.js?v=10';
-import {piece, ecrit, modele} from './objets.js?v=10';
-import {C, BP, BS, ROC, maille, coffre, neon} from './pieces.js?v=10';
+import {socle, fumee, feu, toile, al, entre, un, ss, mix, fbm, M, cyl, box, PI, TAU, FONT} from './decor.js?v=11';
+import {photo, poserScan, semerScan} from './rendu.js?v=11';
+import {chantier, mats} from './bati.js?v=11';
+import {panneau} from './vie.js?v=11';
+import {piece, ecrit, modele} from './objets.js?v=11';
+import {C, BP, BS, ROC, maille, coffre, neon} from './pieces.js?v=11';
 
 const HP = 5.4, X0 = -44.6, X1 = 44.6, Z0 = -33.6, Z1 = 33.6;
 /* Hauteur du sol, pièce par pièce, escaliers compris */
@@ -101,6 +102,7 @@ export function manoir() {
     for (const [x, r, h] of [[X0 - .5, 2.9, 13], [-25.5, 2, 11.4], [X1 + .5, 3.1, 15], [10, 1.9, 11.8]]) { p('c', FA, x, -1, .3, [r, h, r]); p('c', FA, x, h - 1.4, .3, [r * 1.14, .5, r * 1.14]); p('k', AR, x, h - .9, .3, [r * 1.32, r * 2.5, r * 1.32]); p('s', OR, x, h - .9 + r * 2.5, .3, .16); p('c', FE, x, h - .9 + r * 2.5, .3, [.03, 1.2, .03]); for (const v of [3.4, 7.4]) { p('O', mats.allumee(), x, v, .3 + r * .99, [.8, 1.7, .12], null, null, false); p('b', FE, x, v + .85, .32 + r * .99 + .05, [.05, 1.7, .05]); } } void y; lampe(-33, 4, Z1 + 4, '#ffb060', 34, 16); for (const s of [-1, 1]) { feu(W, -33 + s * 3.9, 4.1, Z1 + 1.9, .7, 0); K.en(-33 + s * 3.9, 3.2, Z1 + 1.7)('v', FE, 0, 0, 0, [.2, .7, .2], [PI, 0, 0]); } }
   poserScan(g, 'large_castle_door', -35.9, 1.15, Z1 + 1.2, {h: 4.2, ry: 1.2}); poserScan(g, 'large_iron_gate', W.pts[2].x, W.pts[2].y - .1, W.pts[2].z, {h: 4.6, ry: Math.atan2(W.vue[2].x, W.vue[2].z)});
   { const p = K.en(0, 0, 0), bl = []; for (let i = 0; i < 46; i++) { const x = -66 + i * 2.9, z = 63 + Math.sin(i) * .2; if (W.dist(x, z) < 3.2) continue; const y = hauteur(x, z); p('B', FA, x, y - .5, z, [.5, 1.3, .5]); p('k', FA, x, y + .8, z, [.4, .5, .4]); for (let k = 1; k < 8; k++) { p('c', FE, x + k * .36, y, z, [.03, 1.5, .03]); p('k', FE, x + k * .36, y + 1.5, z, [.06, .2, .06]); } p('b', FE, x + 1.45, y + 1.3, z, [2.5, .05, .05]); p('b', FE, x + 1.45, y + .3, z, [2.5, .05, .05]); }
+  scenes(W);
     for (const t of W.semer(42, (x, y, z, d, pe) => z > 38 && z < 62 && x < 34 && d > 2.6 && pe < .6 && W.vide(x, z, 1.1), () => ({s: entre(.75, 1.15)}))) { W.reserver(t.x, t.z, 1.1); const q = K.en(t.x, t.y - .1, t.z, entre(-.4, .4), t.s), k = al(); if (k < .4) q('C', FA, 0, 0, 0, [.85, 1.25, .2], [entre(-.15, .1), 0, entre(-.1, .1)]); else if (k < .7) { q('b', FA, 0, .75, 0, [.2, 1.6, .2], [0, 0, entre(-.12, .12)]); q('b', FA, 0, 1.05, 0, [.85, .2, .2]); } else { q('B', FA, 0, 0, 0, [.8, .8, .8]); q('y', FA, 0, .8, 0, [.6, 1.5, .6]); } q('b', M('#3a2f28'), 0, .06, 1, [.9, .18, 1.7]); if (al() < .5) bougie(q, .3, .12, .35, .2); bl.push(t); }
     const [fx, fz] = [-14, 50], y = hauteur(fx, fz), q = K.en(fx, y, fz); q('o', FA, 0, -.2, 0, [2.6, .9, 2.6]); q('c', M('#2a4a5a', {roughness: .04}), 0, .66, 0, [2.3, .05, 2.3]); poserScan(g, 'gothic_statue', fx, y + .6, fz, {h: 2.6}); W.reserver(fx, fz, 3.2); for (const [i, c] of [[4, 2.1], [4, -2.1], [8, 2.2], [8, -2.2]]) { const [x, z] = W.pres(i, c), r = K.en(x, Math.max(hauteur(x, z), W.pts[i].y - .2), z); r(K.piece('reverbere'), mats.peint(), 0, 0, 0, .95); r(K.piece('lanterne'), mats.lumiere(), 0, 0, 0, .95, null, null, false); if (c > 0) lampe(x, W.pts[i].y + 3, z, '#ffc070', 22, 13); }
   }

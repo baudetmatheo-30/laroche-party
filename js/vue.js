@@ -1,11 +1,11 @@
 /* L'écran à distance : il reçoit les ordres de l'écran de jeu et les rejoue ici, avec sa propre 3D et son propre son. */
-import * as A from './scene.js?v=10';
-import {bruitages, mettrePiste, PISTES} from './son.js?v=10';
+import * as A from './scene.js?v=11';
+import {bruitages, mettrePiste, PISTES} from './son.js?v=11';
 const $ = s => document.querySelector(s), code = location.hash.slice(1).toUpperCase().replace(/[^A-Z]/g, '').slice(0, 4), dehors = m => { if (parent !== window) parent.postMessage({lp: 1, ...m}, location.origin); };
 document.body.classList.add('miroir');
 
 /* ---------- Son ---------- */
-let ac = null, gFx = null, muet = false, air = null, piste = null, ex = null; const VOL = {mus: .22, fx: .7, ext: .9};
+let ac = null, gFx = null, muet = false, air = null, piste = null, ex = null; const VOL = {mus: .09, fx: .6, ext: .9};
 const mu = new Audio(), au = new Audio(); mu.loop = true; au.preload = 'auto'; const {note, son} = bruitages(() => ({ac, gFx}));
 let refus = false; const alerte = () => { $('#sonko').hidden = muet || !!ac && ac.state === 'running' && !refus; };
 const lire = e => e.play().then(() => { refus = false; alerte(); }, x => { if (x.name === 'NotAllowedError') { refus = true; alerte(); } });
